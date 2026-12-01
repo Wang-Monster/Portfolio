@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>风物长宜 在世界的边缘构建自己的中心</title>
+<meta name="description" content="风物长宜的个人网站——摄影、写诗、找自己">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap">
+<style>
+  /* ===== Tokens (light minimal, per reference) ===== */
+  :root{
+    --paper:#eae8e3;
+    --surface:#f3f2ef;
+    --ink:#1b1a17;
+    --muted:#6f6e67;
+    --rule:#c7c5bc;
+    --inset:#d8d6ce;
+    --shadow:0 1px 2px rgba(27,26,23,.08), 0 8px 24px rgba(27,26,23,.10);
+    --radius:14px;
+    --shell:60rem;
+    --font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-mono:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-serif:"Noto Serif SC","Songti SC",SimSun,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  ul,ol{list-style:none}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+  }
+  main{flex:1 0 auto;width:100%}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:var(--font-mono)}
+  .shell{max-width:var(--shell);margin:0 auto;padding:0 1.5rem}
+
+  /* ===== Header ===== */
+  header.site{
+    position:sticky;top:0;z-index:30;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:flex-end;padding:.9rem 1.5rem;max-width:var(--shell);margin:0 auto}
+  nav.primary{display:flex;gap:1.1rem;font-family:var(--font-mono);font-size:.8rem}
+  nav.primary a{color:var(--muted);transition:color .15s}
+  nav.primary a:hover{color:var(--ink)}
+  @media(max-width:540px){nav.primary{display:none}}
+
+  /* ===== Hero ===== */
+  .hero{padding:4.5rem 0 3rem}
+  .hero h1{font-size:clamp(1.9rem,4.5vw,2.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.15;max-width:22ch}
+  .hero h1 + h1{margin-top:1.6rem}
+  .hero .tag{margin-top:1.4rem;font-size:clamp(1.05rem,2.6vw,1.4rem);font-weight:700;letter-spacing:-.015em;line-height:1.25;color:var(--ink);white-space:nowrap}
+  .hero .bio{margin-top:5.6rem;font-size:.95rem;color:var(--muted);text-align:right;margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:.7rem}
+  .hero .bio p{white-space:nowrap}
+  @media(max-width:640px){.hero .bio p{white-space:normal} .hero .tag{white-space:normal;font-size:1rem}}
+
+  /* ===== Sections ===== */
+  section{padding:2.6rem 0}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+  h2{font-size:.95rem;font-weight:700;letter-spacing:.01em}
+  .section-head a{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+  .section-head a:hover{color:var(--ink);text-decoration:none}
+
+  /* ===== Photo grid (flat) ===== */
+  .photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.5rem}
+  @media(min-width:54rem){.photo-grid{grid-template-columns:repeat(4,1fr)}}
+  .photo-grid figure{margin:0}
+  .photo-grid img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border:1px solid var(--inset);border-radius:6px;box-shadow:var(--shadow)}
+
+  /* ===== Lists (projects / poems / elsewhere) ===== */
+  .fade-list{list-style:none;border-top:1px dotted var(--rule);border-bottom:1px dotted var(--rule);margin-top:1.2rem}
+  .fade-list li + li{border-top:1px dotted var(--rule)}
+  .row{display:flex;gap:.85rem;align-items:flex-start;padding:1.05rem 0;font-family:var(--font-mono)}
+  .row .year{flex:0 0 7rem;font-size:.74rem;color:var(--muted);padding-top:2px}
+  .row .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.25rem}
+  .row .title{font-family:var(--font-sans);font-size:1rem;font-weight:600;line-height:1.35}
+  .row .desc{font-size:.85rem;color:var(--muted);line-height:1.5}
+  .row .arrow{flex:0 0 auto;color:var(--muted);font-size:.95rem}
+
+  /* Bilingual system labels: English sits one size below Chinese */
+  .bi-en{font-size:.85em;font-weight:400;letter-spacing:0;margin-left:.35em}
+  a.row:hover .title{text-decoration:underline;text-underline-offset:3px}
+  a.row:hover{background:var(--surface)}
+
+  /* ===== Poems ===== */
+  .poem .body{gap:.35rem}
+  .poem .excerpt{font-style:italic;font-size:.88rem;color:var(--muted);max-width:52ch}
+
+  /* ===== Postcards ===== */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.2rem}
+  @media(max-width:540px){.cards{grid-template-columns:1fr}}
+  .card{border:1px solid var(--inset);border-radius:var(--radius);padding:1.1rem;display:flex;flex-direction:column;gap:.6rem;background:transparent}
+  .card .meta{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);display:flex;justify-content:space-between;gap:.5rem}
+  .card .note{font-size:.9rem;line-height:1.55}
+  .card .from{font-family:var(--font-mono);font-size:.78rem;font-weight:500}
+
+  /* ===== Contact ===== */
+  .elsewhere{list-style:none;margin-top:1.2rem;border-top:1px dotted var(--rule)}
+  .elsewhere li{border-bottom:1px dotted var(--rule)}
+  .elsewhere a{display:grid;grid-template-columns:1.25rem 1fr auto;align-items:center;gap:1rem;padding:.9rem 0;font-family:var(--font-mono);font-size:.85rem}
+  .elsewhere a small{color:var(--muted)}
+  .elsewhere svg{opacity:.55}
+  .elsewhere a:hover svg{opacity:1}
+
+
+  /* ===== Detail views ===== */
+  .detail{padding:2.2rem 0 4rem;min-height:60vh}
+  .detail-top{display:flex;justify-content:space-between;align-items:center;gap:1rem 1.2rem;flex-wrap:wrap;margin-bottom:1.8rem}
+  .detail-back,.detail-close{font-family:var(--font-mono);font-size:.8rem;color:var(--muted)}
+  .detail-back:hover,.detail-close:hover{color:var(--ink)}
+  .list-title{font-size:.95rem;font-weight:700;letter-spacing:.01em;margin-bottom:1.2rem}
+  .detail-actions{display:flex;align-items:center;gap:1.1rem;font-family:var(--font-mono);font-size:.8rem}
+  .detail-actions a{color:var(--muted);transition:color .15s}
+  .detail-actions a:hover{color:var(--ink)}
+  @media(max-width:540px){.detail-actions{gap:.7rem;font-size:.72rem}}
+
+  /* Calendar / Collections / Equipment */
+  .cal-nav{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:.8rem;color:var(--muted);margin-bottom:1rem}
+  .cal-nav a{color:var(--muted)}
+  .cal-nav a:hover{color:var(--ink)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cal-dow{font-family:var(--font-mono);font-size:.68rem;color:var(--muted);text-align:center;padding-bottom:.4rem}
+  .cal-cell{border:1px solid var(--inset);border-radius:6px;padding:5px;display:flex;flex-direction:column;gap:5px;aspect-ratio:4/5;background:transparent;overflow:hidden}
+  .cal-cell.blank{border:1px solid var(--inset);background-image:repeating-linear-gradient(-45deg,transparent,transparent 4px,var(--rule) 4px,var(--rule) 5px)}
+  .cal-cell .dnum{font-family:var(--font-mono);font-size:.68rem;color:var(--muted)}
+  .cal-cell{position:relative}
+  .cal-cell a{display:flex;flex:1;min-width:0;min-height:0;align-items:center;justify-content:center;padding:.25rem}
+  .cal-cell img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:3px;display:block}
+  .cal-cell .badge{position:absolute;right:6px;bottom:6px;font-family:var(--font-mono);font-size:.62rem;line-height:1;background:var(--surface);border:1px solid var(--inset);border-radius:999px;padding:2px 7px;color:var(--ink)}
+  @media(max-width:54rem){.cal-grid{gap:4px}.cal-cell{padding:3px}}
+  .coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.2rem}
+  @media(max-width:54rem){.coll-grid{grid-template-columns:1fr}}
+  .coll-card{border:1px solid var(--inset);border-radius:var(--radius);overflow:hidden;background:transparent}
+  .coll-card:hover{background:var(--surface)}
+  .coll-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+  .coll-card .coll-body{padding:1rem 1.1rem}
+  .coll-card .coll-title{font-weight:600}
+  .coll-card .coll-meta{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);margin-top:.2rem}
+  .coll-card .coll-desc{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+  .equip-group{margin-top:1.8rem}
+  .equip-group:first-of-type{margin-top:0}
+  .equip-group h3{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);margin-bottom:.5rem}
+  .equip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+  @media(max-width:54rem){.equip-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:40rem){.equip-grid{grid-template-columns:1fr}}
+  .equip-card{border:1px solid var(--inset);border-radius:var(--radius);overflow:hidden;background:transparent}
+  .equip-card:hover{background:var(--surface)}
+  .equip-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+  .equip-card .eq-body{padding:1rem 1.1rem}
+  .equip-card .eq-model{font-weight:600}
+  .equip-card .eq-note{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+  .poem-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.2rem}
+  @media(max-width:54rem){.poem-cards{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:540px){.poem-cards{grid-template-columns:1fr}}
+  .poem-card{border:1px solid var(--inset);border-radius:var(--radius);padding:1.1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;background:transparent;min-height:15rem}
+  .poem-card:hover{background:var(--surface)}
+  .poem-card .pc-meta{font-family:var(--font-mono);font-size:.72rem;display:flex;justify-content:space-between;gap:.6rem;opacity:.85}
+  .poem-card .pc-title{font-family:var(--font-serif);font-weight:500;font-size:1rem;line-height:1.5}
+  .poem-card .pc-excerpt{font-family:var(--font-serif);font-size:.82rem;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.92}
+  /* Poem detail (poementer-style) — centered block, meta/title/body share one left edge */
+  .poem-detail{max-width:42rem;margin:0 auto}
+  .poem-detail h1{font-family:var(--font-serif);font-size:clamp(1.9rem,4vw,2.5rem);font-weight:600;letter-spacing:-.01em;margin:.5rem 0 2rem}
+  .poem-detail .pd-meta{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);display:flex;gap:.8rem}
+  .poem-detail .pd-body{font-family:var(--font-serif);font-size:1.12rem;line-height:1.9;display:flex;flex-direction:column}
+  .poem-detail .pd-body span{display:block}
+  .poem-detail .pd-body .stanza{margin-top:1.4rem}
+  .poem-detail .pd-body .stanza:first-child{margin-top:0}
+  /* Card colors and text colors are assigned per poem in JS (POEM_COLORS + poemCardTheme) */
+  .poem-card{border-color:rgba(0,0,0,.12)}
+
+  /* Poem collections (组诗合集 · 唱片封面) */
+  .vcoll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem 1.6rem;margin-top:1.6rem}
+  @media(max-width:54rem){.vcoll-grid{grid-template-columns:1fr 1fr;gap:1.8rem 1rem}}
+  @media(max-width:34rem){.vcoll-grid{grid-template-columns:1fr}}
+  .vcoll-card{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink)}
+  .vcoll-cover{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+  .vcoll-cover img{width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
+  .vcoll-card:hover .vcoll-cover img{transform:translateY(-.35rem) scale(1.03)}
+  .vcoll-title{font-family:var(--font-serif);font-weight:600;font-size:1.05rem;margin-top:.9rem;opacity:0;transform:translateY(.4rem);transition:opacity .3s ease,transform .3s ease;text-align:center}
+  .vcoll-card:hover .vcoll-title,.vcoll-card:focus-visible .vcoll-title{opacity:1;transform:translateY(0)}
+
+  /* Photo detail (immersive, per robins.photos) — fixed arrows at page vertical midpoint */
+  .photo-stage{position:relative;display:grid;place-items:center;min-height:58vh}
+  .photo-stage img{max-width:min(100%,44rem);max-height:66vh;width:auto;border:1px solid var(--inset);border-radius:6px;box-shadow:var(--shadow);min-width:0}
+  .side-arrow{position:fixed;top:50vh;transform:translateY(-50%);width:2.6rem;height:2.6rem;display:grid;place-items:center;border:1px solid var(--inset);border-radius:50%;background:var(--surface);font-family:var(--font-mono);font-size:1.05rem;color:var(--muted);opacity:0;transition:opacity .25s ease;z-index:20}
+  .side-arrow:hover{color:var(--ink)}
+  .side-arrow.arrow-on{opacity:1}
+  .side-arrow.arrow-on.disabled{opacity:.25;pointer-events:none}
+  .side-arrow:focus-visible{opacity:1}
+  .side-arrow.prev{left:max(1rem, calc(50% - 30rem))}
+  .side-arrow.next{right:max(1rem, calc(50% - 30rem))}
+  @media(max-width:54rem){.side-arrow{width:2.1rem;height:2.1rem;font-size:.9rem}}
+  .photo-meta{max-width:44rem;margin:1.5rem auto 0}
+  .photo-meta h3{font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
+  .photo-meta .date{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);margin-top:.3rem}
+  .photo-meta p.desc{margin-top:.8rem;color:var(--muted);font-size:.92rem;max-width:100%}
+  .exif{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:1.2rem}
+  @media(max-width:54rem){.exif{grid-template-columns:repeat(2,1fr)}}
+  .exif div{background:var(--paper);padding:.45rem .75rem}
+  .exif dt{font-family:var(--font-mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .exif dd{font-family:var(--font-mono);font-size:.82rem;margin-top:.1rem}
+
+  /* Prose detail (poem / project / note) */
+  .prose{max-width:42rem;margin:0 auto}
+  .prose .year{font-family:var(--font-mono);font-size:.78rem;color:var(--muted)}
+  .prose h1{font-size:clamp(1.6rem,3.5vw,2.1rem);font-weight:700;letter-spacing:-.02em;margin:.6rem 0}
+  .poem-lines{margin-top:1.8rem;display:flex;flex-direction:column;gap:.7rem;font-size:1.05rem;line-height:1.7;max-width:44ch}
+  .poem-lines .indent{padding-left:1.5rem}
+  .body-text{margin-top:1.4rem;display:flex;flex-direction:column;gap:1rem;font-size:.98rem;max-width:54ch;color:var(--ink)}
+  .body-text p{color:var(--ink)}
+  .note-text{font-size:1.15rem;line-height:1.7;max-width:46ch;margin-top:1.2rem}
+  .note-from{margin-top:1rem;font-family:var(--font-mono);font-size:.8rem;color:var(--muted)}
+
+  /* Pager (prev / next) */
+  .detail-pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px dotted var(--rule);margin-top:2.5rem;padding-top:1.2rem;font-family:var(--font-mono);font-size:.8rem}
+  .detail-pager a{color:var(--muted);max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .detail-pager a:hover{color:var(--ink)}
+  .detail-pager .next{text-align:right}
+  .detail-pager .disabled{opacity:.3;pointer-events:none}
+
+  /* ===== Reveal on scroll ===== */
+  .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease, transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="site">
+  <div class="header-inner">
+    <nav class="primary" aria-label="Primary">
+      <a href="#/photos">摄影<span class="bi-en">Photography</span></a>
+      <a href="#/poems">诗歌<span class="bi-en">Poetry</span></a>
+      <a href="#/projects">活动<span class="bi-en">Activities</span></a>
+      <a href="#/notes">笔记<span class="bi-en">Notes</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="shell">
+
+  <!-- ===== Home view ===== -->
+  <div id="view-home">
+
+    <!-- Hero -->
+    <section class="hero reveal">
+      <h1>Hey, I am BroadSights.</h1>
+      <h1>你好，我是风物长宜。</h1>
+      <p class="tag">一位徜徉在图像、语言与安静观察交汇处的研究员。</p>
+      <div class="bio">
+        <p>互联网的这个小小角落，是我自己的空间，用来安放从心里长出来的兴趣、热爱与作品。</p>
+        <p>我寄居在北京的边缘，踌躇在庙堂的边缘，徘徊在人群的边缘。</p>
+        <p>在世界的边缘构建自己的中心。</p>
+      </div>
+    </section>
+
+    <!-- Photography -->
+    <section id="photography" class="reveal">
+      <div class="section-head">
+        <h2>摄影<span class="bi-en">Photography</span></h2>
+        <a href="#/photos" class="mono">全部照片<span class="bi-en">All Photos</span> ↗</a>
+      </div>
+      <div class="photo-grid">
+        <a href="#/photo/1"><figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ymubb4jXIokf6Jx6HRvcQWwwn9k" alt="低角度晨光中的铁路高架桥" loading="lazy"></figure></a>
+        <a href="#/photo/2"><figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Zpdxbrnl0ot5U1xU89IcFoPdnqg" alt="棕褐色调山丘上的孤树" loading="lazy"></figure></a>
+        <a href="#/photo/3"><figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WiilbVWx3olLuOxCEsyckZltncf" alt="湖面雾气中渐渐隐去的木栈桥" loading="lazy"></figure></a>
+        <a href="#/photo/4"><figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZXOCbcBdEoNJeUxPrn4c37GxnXd" alt="深色木桌上的香料与碗" loading="lazy"></figure></a>
+      </div>
+    </section>
+
+    <!-- Poetry -->
+    <section id="poetry" class="reveal">
+      <div class="section-head">
+        <h2>诗歌<span class="bi-en">Poetry</span></h2>
+        <a href="#/poems" class="mono">全部诗歌<span class="bi-en">All Poems</span> ↗</a>
+      </div>
+      <ul class="fade-list">
+        <li>
+          <a class="row poem" href="#/poem/1">
+            <span class="year">2026年3月17日</span>
+            <span class="body">
+              <span class="title">电车站的雨</span>
+              <span class="excerpt">大雨落下之前，屋顶还留着最后一点暖意——／陌生人无言地共享它，／那几乎算得上一场交谈。</span>
+            </span>
+            <span class="arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="row poem" href="#/poem/2">
+            <span class="year">2025年9月6日</span>
+            <span class="body">
+              <span class="title">暗处的叶子</span>
+              <span class="excerpt">栅栏后面的某个地方，叶子守着自己的光，／绿叠着绿，／并不要求被看见。</span>
+            </span>
+            <span class="arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="row poem" href="#/poem/3">
+            <span class="year">2025年6月21日</span>
+            <span class="body">
+              <span class="title">小巷，黄昏</span>
+              <span class="excerpt">影子比人先到。／我记下墙的角度，／记下光不肯原谅任何事物的样子。</span>
+            </span>
+            <span class="arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="row poem" href="#/poem/4">
+            <span class="year">2024年11月2日</span>
+            <span class="body">
+              <span class="title">蓝色时刻</span>
+              <span class="excerpt">水下的一切都微微发光，／连本该沉下去的东西也是。／我把最暗的一帧留到最后。</span>
+            </span>
+            <span class="arrow">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <h2>活动<span class="bi-en">Activities</span></h2>
+        <a href="#/projects" class="mono">全部活动<span class="bi-en">All Activities</span> ↗</a>
+      </div>
+      <ul class="fade-list">
+        <li>
+          <a class="row" href="#/project/1">
+            <span class="year">2026</span>
+            <span class="body">
+              <span class="title">田野札记</span>
+              <span class="desc">一本印刷独立刊物，收录街头照片与随之而来的诗。</span>
+            </span>
+            <span class="arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="#/project/2">
+            <span class="year">2025</span>
+            <span class="body">
+              <span class="title">rui.photos</span>
+              <span class="desc">一个安静的静态网站，专门安放摄影档案。</span>
+            </span>
+            <span class="arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="#/project/3">
+            <span class="year">2024</span>
+            <span class="body">
+              <span class="title">页边诗行</span>
+              <span class="desc">一本以活字排版、小批量印刷的小型诗集。</span>
+            </span>
+            <span class="arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="#/project/4">
+            <span class="year">2023</span>
+            <span class="body">
+              <span class="title">安静的信号</span>
+              <span class="desc">为一个小型独立电影夜设计的视觉识别与海报系列。</span>
+            </span>
+            <span class="arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="#/project/5">
+            <span class="year">2021</span>
+            <span class="body">
+              <span class="title">一帧一帧</span>
+              <span class="desc">为期一年的摄影系列：每天一帧，尽量用胶片完成。</span>
+            </span>
+            <span class="arrow">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Reading Notes -->
+    <section id="postcards" class="reveal">
+      <div class="section-head">
+        <h2>笔记<span class="bi-en">Notes</span></h2>
+        <a href="#/notes" class="mono">全部笔记<span class="bi-en">All Notes</span> →</a>
+      </div>
+      <div class="cards">
+        <a class="card" href="#/note/1">
+          <div class="meta"><span>菲律宾</span><span>2026年3月24日</span></div>
+          <p class="note">隔海挥手问好！能遇到这样有个人气息的主页真好。</p>
+          <span class="from">来自<span class="bi-en">From</span>：文森特 ↗</span>
+        </a>
+        <a class="card" href="#/note/2">
+          <div class="meta"><span>美国</span><span>2026年3月21日</span></div>
+          <p class="note">我真的很喜欢这个网站——这么多安静而鼓舞人心的东西。请继续做下去。</p>
+          <span class="from">来自<span class="bi-en">From</span>：肯 ↗</span>
+        </a>
+        <a class="card" href="#/note/3">
+          <div class="meta"><span>法国</span><span>2026年3月19日</span></div>
+          <p class="note">太酷的网站了！能遇到真正属于个人的主页总是让人开心。</p>
+          <span class="from">来自<span class="bi-en">From</span>：伯特 ↗</span>
+        </a>
+        <a class="card" href="#/note/4">
+          <div class="meta"><span>英国</span><span>2026年3月16日</span></div>
+          <p class="note">明信片的想法太棒了——现在我想把它借用到我自己的网站上。</p>
+          <span class="from">来自<span class="bi-en">From</span>：埃尔玛 ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <div class="section-head">
+        <h2>联系<span class="bi-en">Contact</span></h2>
+      </div>
+      <ul class="elsewhere">
+        <li>
+          <a href="mailto:changyifengwu@gmail.com">
+            <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 44H32a12 12 0 0 0-12 12v136a20 20 0 0 0 20 20h176a20 20 0 0 0 20-20V56a12 12 0 0 0-12-12m-30.85 24L128 127.72L62.85 68ZM44 188V83.28l75.89 69.57a12 12 0 0 0 16.22 0L212 83.28V188Z"/></svg>
+            <span>电子邮箱<span class="bi-en">Email</span></span><small>changyifengwu@gmail.com ↗</small>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 36c-52 0-88 34-88 78 0 24 13 45 34 59l-8 31 35-17c8 2 17 3 27 3 52 0 88-34 88-78S180 36 128 36Zm-24 88c-8 0-14-6-14-14s6-14 14-14 14 6 14 14-6 14-14 14Zm48 0c-8 0-14-6-14-14s6-14 14-14 14 6 14 14-6 14-14 14Z"/></svg>
+            <span>新浪微博<span class="bi-en">Weibo</span></span><small>@长白山野生丁香茶 ↗</small>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ===== Detail view (rendered by router) ===== -->
+  <div id="view-detail" hidden></div>
+</main>
+
+
+<script>
+  var POEM_COLORS = ["#000000","#003152","#00a86b","#0b1026","#0d5e3a","#0e100f","#0eb0c9","#0f1423","#0f1a20","#0f59a4","#0f95b0","#101f30","#10aec2","#11659a","#1177b0","#126bae","#126e82","#12a182","#12aa9c","#131124","#131824","#132c33","#134857","#141e1b","#142334","#144a74","#1491a8","#15231b","#15559a","#158bb8","#1661ab","#1677b3","#1772b4","#1781b5","#1a1a1a","#1a3a5f","#1a3b2e","#1a3b32","#1a3e72","#1a6840","#1a94bc","#1ba784","#1c0d1a","#1c2938","#1d1b1c","#1d3f5a","#1e131d","#1e2d4c","#1e5a8f","#1e9eb3","#1f2040","#1f2623","#207f4c","#20894d","#20a162","#21373d","#2177b8","#22202e","#223e36","#229453","#22a2c3","#2376b7","#2474b5","#248067","#2486b9","#253d24","#2775b6","#2983bb","#29b7cb","#2a3c5c","#2a475f","#2a52be","#2a5c82","#2aae6f","#2b1216","#2b312c","#2b333e","#2b3a4f","#2b5f7c","#2b73af","#2bae85","#2c2c2c","#2c9678","#2d0c13","#2d2e36","#2e2014","#2e292b","#2e2a2d","#2e2e2e","#2e317c","#2e3439","#2e4b26","#2e4b3a","#2e5a6f","#2e5a88","#2e5d4a","#2e5d8c","#2e7d32","#2e8b57","#2f2f35","#2f4f4f","#2f90b9","#30161c","#302f4b","#310f1b","#314a43","#3170a7","#322f3b","#33141e","#346c9c","#35333c","#36282b","#36292f","#363433","#373834","#381924","#382129","#393733","#3a5f4b","#3ab08c","#3b3131","#3b3a3e","#3b4f5c","#3b5f3a","#3b7a57","#3b7a5d","#3b7c7f","#3b818c","#3c9566","#3cb371","#3e3841","#3e6a3d","#3eb489","#40a070","#411c35","#41ae3c","#41b349","#424b50","#428675","#43b244","#440e25","#45b787","#461629","#4682b4","#47484c","#474b4c","#475164","#481e1c","#482522","#482936","#483332","#485b4d","#495c69","#497568","#4a4035","#4a6741","#4a6fa6","#4a76a8","#4a7856","#4a8dda","#4a90e2","#4a9d9c","#4b0082","#4b1e2f","#4b2e2b","#4b6c8c","#4b8f8c","#4b9cd3","#4c1f24","#4d1018","#4d4030","#4e2a40","#4e7ca1","#4f383e","#4f4032","#4f84ff","#500a16","#503e2a","#513c20","#51c4d3","#525288","#533c1b","#541e24","#553b18","#55bb8a","#5698c3","#579572","#57c3c2","#584717","#592620","#5a1216","#5a191b","#5a1f1b","#5b423a","#5b4913","#5bae23","#5c1e19","#5c2223","#5c3719","#5c4033","#5c4a43","#5cb3cc","#5d3131","#5d3a6f","#5d3d21","#5d3f51","#5d655f","#5dbe8a","#5e5314","#5e616d","#5e665b","#5e7987","#603d30","#61649f","#617172","#619ac3","#61ac85","#62102e","#621624","#621d34","#624941","#63071c","#63bbd0","#64483d","#645822","#648e93","#652b1c","#66462a","#66a9c9","#66b7d0","#66c18c","#673424","#681752","#685e48","#68b88e","#692a1b","#695e45","#69a794","#6a3a9e","#6a8d8c","#6b3e3c","#6b8e23","#6b8e99","#6b8e9a","#6c9bca","#6cc788","#6d0b1e","#6e4d7e","#6e8b74","#6e8b7d","#704a70","#708090","#70887d","#70c870","#70c8a4","#71361d","#732e12","#73575c","#737c7b","#74759b","#74787a","#753117","#773d31","#7a7374","#7aa35a","#7ab9c1","#7b3f61","#7ba0a5","#7ba4b8","#7bc092","#7c1823","#7cabb1","#7cb9a8","#7e1671","#7e2065","#7ec0ee","#806332","#806d9e","#80766e","#8076a3","#813c85","#815c94","#815f25","#81776e","#82111f","#82202b","#826b48","#835e1d","#83a78d","#83cbac","#847c74","#856d72","#862617","#863020","#867018","#867e76","#869d9d","#86a1a7","#873d24","#876818","#87723e","#87ceeb","#883a1e","#887322","#894276","#894e54","#8a3a3a","#8a4b9c","#8a6913","#8a6e8b","#8a8a8a","#8a988e","#8a9a9c","#8abcd1","#8b2671","#8b4513","#8b5d33","#8b614d","#8b6d47","#8b6d5c","#8b6e4f","#8c4b31","#8c5e53","#8cc269","#8db67a","#8e354a","#8e443d","#8e804b","#8ec4e9","#8fb2c9","#918072","#92b3a5","#93b5cf","#93d5dc","#945833","#951c48","#954416","#964d22","#96c24e","#97846c","#983680","#986524","#9a8878","#9abeaf","#9b1e64","#9b8ae8","#9c8b4d","#9c9ca4","#9d4e5c","#9e2f2f","#9e3b3b","#9eccab","#9fa39a","#a020f0","#a0d6b4","#a0d8d8","#a35c8f","#a49c93","#a4aca7","#a4c2a8","#a4cab6","#a5441b","#a61b29","#a6522c","#a65f2e","#a7535a","#a7a8bd","#a8456b","#a88a6f","#a8c9e4","#a8d865","#aa6a4c","#ab372f","#ac1f18","#ad6598","#ad9e5f","#add5a2","#aed9d4","#b0d4e3","#b0d5df","#b0d8e8","#b14b28","#b2bbbe","#b2c8a0","#b2c9b2","#b2cf87","#b2f0d9","#b34b43","#b4a992","#b57edc","#b598a1","#b5a0c2","#b5aa90","#b6a476","#b6d7a8","#b7511d","#b78b26","#b78d12","#b7a091","#b7a8a5","#b7ae8f","#b7d07a","#b8860b","#b89485","#b8a5d2","#b8a996","#b8c7a0","#b9dec9","#ba2f7b","#baccd9","#bacf65","#bbb5ac","#bc1e46","#bc84a8","#bce5d6","#bdaead","#be7e4a","#bec936","#bf3553","#c02c38","#c04851","#c06f98","#c08eaf","#c09351","#c0c4c3","#c1651a","#c19a6b","#c1b2a3","#c1c8d6","#c21f30","#c27c88","#c2d1e0","#c35691","#c3b787","#c3d7df","#c41e3a","#c45a65","#c48a69","#c4cbcf","#c4d7d6","#c5708b","#c6d7db","#c6dfc8","#c6e3e1","#c6e6e8","#c70039","#c73b44","#c74a4d","#c75a6b","#c79a6a","#c7d2d4","#c83737","#c8a2c8","#c8a58e","#c8adc4","#c8d3d7","#c92b27","#c94a5e","#c9e079","#ca6924","#cad3c3","#cc163a","#cc5595","#ccccd6","#ccff00","#cd6227","#cdd1d3","#cde8f9","#ce5777","#ce5e8a","#cf4813","#cf7543","#cfccc9","#d0deaa","#d0dfe6","#d0e7f9","#d11a2d","#d13c74","#d1b3ff","#d1c2d3","#d2357d","#d2568c","#d276a3","#d2b116","#d2b42c","#d2b48c","#d2b89a","#d2c8bc","#d2d97a","#d42517","#d46a6a","#d46d3a","#d47a5e","#d4a017","#d4af37","#d4c4b7","#d6a01d","#d6c9b8","#d85916","#d8b0b0","#d8b0c8","#d8b0d8","#d8bfd8","#d8c37c","#d8e3e7","#d92121","#d99156","#d9a40e","#d9a594","#d9c6b0","#d9c6b3","#d9c7a9","#d9c7b8","#d9cbb8","#daa45a","#dad4cb","#db8540","#dc9123","#dcc6b5","#ddc871","#de1c31","#de2a18","#de3f7c","#de7622","#de7897","#de9e44","#dfc243","#dfecd5","#e0c8d1","#e0e7ef","#e0ffff","#e16723","#e16c96","#e2c027","#e2c17c","#e2d849","#e2e1e4","#e2e7bf","#e2f0cb","#e3256b","#e3b4b8","#e3bd8d","#e46828","#e4b5c4","#e4bf11","#e4dfd7","#e5b751","#e5d3aa","#e63946","#e6c24d","#e6d2d5","#e6f2ff","#e77c8e","#e7a23f","#e8b004","#e8b49a","#e8f4f0","#e8f4f8","#e9ccd3","#e9d7df","#e9ddb6","#ea517f","#ea7293","#ea8958","#eaad1a","#eb261a","#eb3c70","#eb507e","#eba0b3","#ebb10d","#ebcda8","#ec2b24","#ec2c64","#ec2d7a","#ec4e8a","#ec7696","#ec8aa4","#ec9bad","#ed2f6a","#ed3321","#ed3333","#ed3b2f","#ed4845","#ed5126","#ed556a","#ed5a65","#ed9db2","#edc3ae","#ede3e7","#ee2746","#ee2c79","#ee3f4d","#ee4863","#ee4866","#ee8055","#eea08c","#eea2a4","#eea6b7","#eeaa9c","#eeb8c3","#eed045","#eef7f2","#ef3473","#ef475d","#ef498b","#ef632b","#ef6f48","#ef82a0","#efafad","#f03752","#f03f24","#f04a3a","#f04b22","#f05a46","#f07c82","#f0945d","#f09c5a","#f0a1a8","#f0ada0","#f0c9cf","#f0d695","#f0d9d0","#f0e68c","#f0f5e5","#f0f8ff","#f13c22","#f1441d","#f15642","#f17666","#f1908c","#f1939c","#f19790","#f1c4cd","#f1ca17","#f1f0ed","#f23e23","#f2481b","#f25a47","#f26b1f","#f27635","#f28e16","#f2b9b2","#f2c867","#f2cac9","#f2ce2b","#f2e6ce","#f2e7e5","#f2f0e6","#f2f3f4","#f33b1f","#f34718","#f3bf4c","#f43e06","#f4512c","#f4a83a","#f4c7ba","#f4ce69","#f5391c","#f57c00","#f5d87e","#f5e6e0","#f5f0e6","#f5f3e6","#f5f3e9","#f68c60","#f6ad8f","#f6c430","#f6cec1","#f6dcce","#f6dead","#f7b7c5","#f7c173","#f7cdbc","#f7cfba","#f7da94","#f7de98","#f7e8aa","#f7f4ed","#f86b1d","#f8b37f","#f8bc31","#f8c387","#f8c471","#f8d86a","#f8df70","#f8df72","#f8e0b0","#f8e8c1","#f8ebe6","#f8f3e6","#f8f4e9","#f8f4ed","#f8f4f0","#f8f5f0","#f8f8f8","#f9723d","#f97d1c","#f9a633","#f9bd10","#f9c116","#f9cb8b","#f9d27d","#f9d367","#f9d770","#f9e4a5","#f9e8d0","#f9e9cd","#f9f1db","#f9f4dc","#fa5d19","#fa7c5e","#fa7e23","#fadadd","#fb8b05","#fb9968","#fba414","#fbb612","#fbb929","#fbb957","#fbc82f","#fbcd31","#fbda41","#fbecde","#fbeee2","#fbf2e3","#fc6315","#fc7930","#fc8c23","#fca104","#fca106","#fcb70a","#fcc307","#fcc515","#fccb16","#fcd217","#fcd337","#fdda9f","#feba07","#fecc11","#fed71a","#fedbe1","#ff007f","#ff4d4d","#ff5c7f","#ff6b6b","#ff6f61","#ff8c00","#ff9900","#ffa60f","#ffc90c","#ffd111","#ffd700","#ffd8b3","#fff8e7","#fff8f0","#fffef8","#fffef9","#fffefa"];
+
+  // ===== Poem card theme: 758 traditional Chinese colors (source: zhongguose.com /api/colors), auto-cycled by index =====
+  function hexToRgb(h){ h = h.replace('#',''); return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
+  function rgbToHex(r,g,b){ function hx(n){ return n.toString(16).padStart(2,'0'); } return '#' + hx(r) + hx(g) + hx(b); }
+  function rgbToHsl(r,g,b){ r/=255;g/=255;b/=255; var mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2;
+    if(mx!==mn){ var d=mx-mn; s=l>.5?d/(2-mx-mn):d/(mx+mn);
+      if(mx===r) h=(g-b)/d+(g<b?6:0); else if(mx===g) h=(b-r)/d+2; else h=(r-g)/d+4; h/=6; }
+    return [h,s,l]; }
+  function hslToRgb(h,s,l){ var r,g,b;
+    if(s===0){ r=g=b=l; } else {
+      function hue(p,q,t){ if(t<0)t+=1; if(t>1)t-=1; if(t<1/6)return p+(q-p)*6*t; if(t<1/2)return q; if(t<2/3)return p+(q-p)*(2/3-t)*6; return p; }
+      var q=l<.5?l*(1+s):l+s-l*s, p=2*l-q;
+      r=hue(p,q,h+1/3); g=hue(p,q,h); b=hue(p,q,h-1/3); }
+    return [Math.round(r*255),Math.round(g*255),Math.round(b*255)]; }
+  function relLum(r,g,b){ function f(v){ v/=255; return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4); }
+    return .2126*f(r)+.7152*f(g)+.0722*f(b); }
+  function contrast(c1,c2){ var a=relLum.apply(null,hexToRgb(c1)),b=relLum.apply(null,hexToRgb(c2));
+    return (Math.max(a,b)+.05)/(Math.min(a,b)+.05); }
+  // mycolor.space-style harmonized text color: same hue, shifted lightness/saturation, tuned to WCAG AA
+  function poemCardTheme(bg){
+    var hsl = rgbToHsl.apply(null,hexToRgb(bg)), h=hsl[0], s=hsl[1], l=hsl[2];
+    var dark = l > .55;
+    var ts = Math.min(Math.max(s,.28),.8), tl = dark ? .22 : .9;
+    function build(ll){ var rgb = hslToRgb(h,ts,ll); return rgbToHex(rgb[0],rgb[1],rgb[2]); }
+    var text = build(tl);
+    if(dark){ while(tl > .05 && contrast(bg,text) < 4.5){ tl-=.03; text=build(tl); } }
+    else { while(tl < .97 && contrast(bg,text) < 4.5){ tl+=.03; text=build(tl); } }
+    if(contrast(bg,text) < 4.5){
+      var fb = ['#000000','#141414','#ffffff','#f7f5ef'];
+      text = fb.map(function(f){ return { f:f, c:contrast(bg,f) }; })
+               .sort(function(a,b){ return b.c-a.c; })[0].f;
+    }
+    return { bg:bg, text:text };
+  }
+  // ===== Data (placeholder content — replace with real works) =====
+  var DATA = {
+    photos: [
+      { title:"晨光中的高架桥", date:"29 MAY 2021", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ymubb4jXIokf6Jx6HRvcQWwwn9k", alt:"低角度晨光中的铁路高架桥", desc:"高架桥上方第一个温暖的小时，长长的影子还攥着夜色。", camera:"Leica Q2", lens:"Summilux 28 mm", focal:"28 mm", aperture:"f/2.8", shutter:"1/500 s", iso:"100" },
+      { title:"山丘上的橡树", date:"22 SEP 2024", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Zpdxbrnl0ot5U1xU89IcFoPdnqg", alt:"棕褐色调山丘上的孤橡树", desc:"光秃山丘上的棕褐色午后，一棵树守住自己的位置。", camera:"Ricoh GR III", lens:"18.3 mm", focal:"28 mm", aperture:"f/5.6", shutter:"1/250 s", iso:"200" },
+      { title:"雾中的湖岸栈桥", date:"12 FEB 2025", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WiilbVWx3olLuOxCEsyckZltncf", alt:"湖面雾气中渐渐隐去的木栈桥", desc:"水面浮起低雾，栈桥消融在苍白的背景里。", camera:"Leica Q2", lens:"Summilux 28 mm", focal:"28 mm", aperture:"f/4", shutter:"1/125 s", iso:"160" },
+      { title:"香料静物", date:"22 SEP 2023", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZXOCbcBdEoNJeUxPrn4c37GxnXd", alt:"摆着香料与碗的厨房木桌", desc:"一张厨房木桌，像一场关于深色木材与黄铜的习作。", camera:"Fujifilm X-T5", lens:"XF 35 mm", focal:"53 mm", aperture:"f/2.8", shutter:"1/90 s", iso:"250" }
+    ],
+    poems: [
+      { title:"电车站的雨", year:"2026", date:"2026-03-17", lines:[
+        "大雨落下之前，屋顶还留着最后一点暖意——",
+        "陌生人无言地共享它，",
+        "那几乎算得上一场交谈。",
+        "第三声铃响时，玻璃已经湿了，",
+        "没有人提起天气，",
+        "仿佛大声说出来，它就会留下来。"
+      ]},
+      { title:"暗处的叶子", year:"2025", date:"2025-09-06", lines:[
+        "栅栏后面的某个地方，叶子守着自己的光，",
+        "绿叠着绿，",
+        "并不要求被看见。",
+        "我凑近到能读懂它们的影子，",
+        "黑暗回报了这份好意：",
+        "它把我的名字念了回来。"
+      ]},
+      { title:"小巷，黄昏", year:"2025", date:"2025-06-21", lines:[
+        "影子比人先到。",
+        "我记下墙的角度，",
+        "记下光不肯原谅任何事物的样子。",
+        "一扇门开了，一幅窗帘动了，",
+        "小巷把两个版本都留了下来，",
+        "关于接下来发生的事。"
+      ]},
+      { title:"蓝色时刻", year:"2024", date:"2024-11-02", lines:[
+        "水下的一切都微微发光，",
+        "连本该沉下去的东西也是。",
+        "我把最暗的一帧留到最后。",
+        "水母像缓慢的灯笼一样经过，",
+        "蓝色在它们周围升起，",
+        "水面忘记了这一天。"
+      ]}
+    ],
+    projects: [
+      { title:"田野札记", year:"2026", body:[
+        "一本印刷独立刊物，把街头照片与随后写下的诗两两配对。四十八页，两色孔版印刷，限量一百二十册。",
+        "按季节而非主题编排；每一个跨页都把一张照片放在它所催生的文字旁边。"
+      ]},
+      { title:"rui.photos", year:"2025", body:[
+        "一个安静的静态网站，安放摄影档案——没有算法，没有无限滚动，只有按日期排列的照片。",
+        "以纯手工的 HTML 和一条小型图片流水线建成；设计目标是加载迅速，并且不挡照片的路。"
+      ]},
+      { title:"页边诗行", year:"2024", body:[
+        "一本收录二十首诗的小型诗集，以活字排版，小批量印刷。",
+        "页边承载着被舍弃的句子；书页本身记录了那些没能进入最终诗作的东西。"
+      ]},
+      { title:"安静的信号", year:"2023", body:[
+        "为一个小型独立电影夜设计的视觉识别与海报系列。",
+        "反复出现的信号母题、克制的配色，以及为每场放映手工编号的丝网印刷海报。"
+      ]},
+      { title:"一帧一帧", year:"2021", body:[
+        "为期一年的摄影系列：每天一帧，尽量用胶片完成。",
+        "档案从落雪的一月一直延伸到灰色的十二月，除了挑选之外不作任何修饰。"
+      ]}
+    ],
+    notes: [
+      { country:"菲律宾", date:"24 MAR 2026", from:"文森特", text:"隔海挥手问好！能遇到这样有个人气息的主页真好。" },
+      { country:"美国", date:"21 MAR 2026", from:"肯", text:"我真的很喜欢这个网站——这么多安静而鼓舞人心的东西。请继续做下去。" },
+      { country:"法国", date:"19 MAR 2026", from:"伯特", text:"太酷的网站了！能遇到真正属于个人的主页总是让人开心。" },
+      { country:"英国", date:"16 MAR 2026", from:"埃尔玛", text:"明信片的想法太棒了——现在我想把它借用到我自己的网站上。" }
+    ],
+    collections: [
+      { id:1, title:"城市线条", desc:"街道几何、车流与清晨的光。", photos:[0] },
+      { id:2, title:"安静的自然", desc:"山丘、水面，以及两者之间的天气。", photos:[1,2] },
+      { id:3, title:"静物", desc:"桌子、香料与被按住不动的物件。", photos:[3] }
+    ],
+    poemCollections: [
+      { id:1, title:"城市诗章", desc:"沿着街道、电车站与黄昏写下的自由诗。", poems:[0,2] },
+      { id:2, title:"安静时辰", desc:"从自然、水面与蓝色时刻留下的抒情与意象。", poems:[1,3] }
+    ],
+    equipment: {
+      cameras: [
+        { model:"Leica Q2", note:"紧凑型全画幅，固定 28 毫米。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CPR4b54groPRkIxkOlIcGVY7nPb" },
+        { model:"Ricoh GR III", note:"口袋 APS-C，等效 28 毫米。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KuWkbDmlYodYWixVCfUco0Z7nfb" },
+        { model:"Fujifilm X-T5", note:"APS-C 机身，留给静物拍摄。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ToNHbb646oHaPtxZNbacf0m7nrd" }
+      ],
+      lenses: [
+        { model:"Summilux 28 mm f/1.7", note:"固定在 Q2 上。", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UVPdbXWbnoiQ5cxWf4UcUIP5nTh" }
+      ]
+    }
+  };
+
+  var BACK = { photo:"#/photos", poem:"#/poems", project:"#/projects", note:"#/notes" };
+  function bi(zh, en){ return zh + '<span class="bi-en">' + en + '</span>'; }
+  var LABEL = { photo:bi('全部照片','All Photos'), poem:bi('全部诗歌','All Poems'), project:bi('全部活动','All Activities'), note:bi('全部笔记','All Notes') };
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+
+  function pager(type, i, list){
+    var prev = i > 0 ? '<a class="prev" href="#/'+type+'/'+i+'">← ' + esc(list[i-1].title || list[i-1].from) + '</a>'
+                     : '<span class="prev disabled">← ' + bi('上一个','Previous') + '</span>';
+    var next = i < list.length-1 ? '<a class="next" href="#/'+type+'/'+(i+2)+'">' + esc(list[i+1].title || list[i+1].from) + ' →</a>'
+                                 : '<span class="next disabled">' + bi('下一个','Next') + ' →</span>';
+    return '<nav class="detail-pager">' + prev + next + '</nav>';
+  }
+
+  function sideArrows(route, i, len){
+    var prev = i > 0 ? '<a class="side-arrow prev" href="#/' + route + '/' + i + '">←</a>'
+                     : '<span class="side-arrow prev disabled">←</span>';
+    var next = i < len-1 ? '<a class="side-arrow next" href="#/' + route + '/' + (i+2) + '">→</a>'
+                        : '<span class="side-arrow next disabled">→</span>';
+    return {prev:prev, next:next};
+  }
+
+  function renderPhoto(i){
+    var d = DATA.photos[i]; if(!d) return null;
+    var len = DATA.photos.length;
+    var ar = sideArrows('photo', i, len);
+    var prevA = ar.prev, nextA = ar.next;
+    return '<article class="detail">'
+      + '<div class="detail-top"><a class="detail-back" href="' + BACK.photo + '">← ' + LABEL.photo + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
+      + '<div class="photo-stage">' + prevA + '<img src="' + d.img + '" alt="' + esc(d.alt) + '">' + nextA + '</div>'
+      + '<div class="photo-meta">'
+      +   '<h3>' + esc(d.title) + '</h3>'
+      +   '<p class="date">' + formatDate(d.date) + '</p>'
+      +   '<p class="desc">' + esc(d.desc) + '</p>'
+      +   '<dl class="exif">'
+      +     '<div><dt>' + bi('相机','Camera') + '</dt><dd>' + esc(d.camera) + '</dd></div>'
+      +     '<div><dt>' + bi('镜头','Lens') + '</dt><dd>' + esc(d.lens) + '</dd></div>'
+      +     '<div><dt>' + bi('焦距','Focal Length') + '</dt><dd>' + esc(d.focal) + '</dd></div>'
+      +     '<div><dt>' + bi('光圈','Aperture') + '</dt><dd>' + esc(d.aperture) + '</dd></div>'
+      +     '<div><dt>' + bi('快门','Shutter') + '</dt><dd>' + esc(d.shutter) + '</dd></div>'
+      +     '<div><dt>' + bi('感光度','ISO') + '</dt><dd>' + esc(d.iso) + '</dd></div>'
+      +   '</dl>'
+      + '</div>'
+      + '</article>';
+  }
+
+  function renderPoem(i){
+    var d = DATA.poems[i]; if(!d) return null;
+    var lines = d.lines.map(function(l, idx){
+      return '<span class="' + (idx % 3 === 0 ? 'stanza' : '') + '">' + esc(l) + '</span>';
+    }).join('');
+    var ar = sideArrows('poem', i, DATA.poems.length);
+    return '<article class="detail">'
+      + '<div class="detail-top"><a class="detail-back" href="' + BACK.poem + '">← ' + LABEL.poem + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
+      + '<div class="poem-detail">'
+      + ar.prev + ar.next
+      + '<div class="pd-meta"><span>' + formatPoemDate(d.date) + '</span></div>'
+      + '<h1>' + esc(d.title) + '</h1>'
+      + '<div class="pd-body">' + lines + '</div>'
+      + '</div></article>';
+  }
+
+  function renderProject(i){
+    var d = DATA.projects[i]; if(!d) return null;
+    var body = d.body.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('');
+    return '<article class="detail"><div class="prose">'
+      + '<div class="detail-top"><a class="detail-back" href="' + BACK.project + '">← ' + LABEL.project + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
+      + '<p class="year">' + esc(d.year) + '</p>'
+      + '<h1>' + esc(d.title) + '</h1>'
+      + '<div class="body-text">' + body + '</div>'
+      + pager('project', i, DATA.projects)
+      + '</div></article>';
+  }
+
+  function renderNote(i){
+    var d = DATA.notes[i]; if(!d) return null;
+    return '<article class="detail"><div class="prose">'
+      + '<div class="detail-top"><a class="detail-back" href="' + BACK.note + '">← ' + LABEL.note + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
+      + '<p class="year">' + esc(d.country) + ' · ' + esc(d.date) + '</p>'
+      + '<p class="note-text">' + esc(d.text) + '</p>'
+      + '<p class="note-from">来自<span class="bi-en">From</span>：' + esc(d.from) + '</p>'
+      + pager('note', i, DATA.notes)
+      + '</div></article>';
+  }
+
+  var MONTH_NAMES = ["一月","二月","三月","四月","五月","六月","七月","八月","九月","十月","十一月","十二月"];
+  var MONTH_ABBR = {JAN:0,FEB:1,MAR:2,APR:3,MAY:4,JUN:5,JUL:6,AUG:7,SEP:8,OCT:9,NOV:10,DEC:11};
+  function parsePhotoDate(s){ var p = s.split(' '); return { y:parseInt(p[2],10), m:MONTH_ABBR[p[1]], d:parseInt(p[0],10) }; }
+  function formatDate(s){ var p = parsePhotoDate(s); return p.y + '年' + (p.m+1) + '月' + p.d + '日'; }
+  function formatPoemDate(s){ var p = s.split('-'); return parseInt(p[0],10) + '年' + parseInt(p[1],10) + '月' + parseInt(p[2],10) + '日'; }
+  function pad2(n){ return String(n).padStart(2,'0'); }
+
+  function renderCalendar(y, m){
+    var parsed = DATA.photos.map(function(d, i){
+      var p = parsePhotoDate(d.date); return { i:i, y:p.y, m:p.m, d:p.d };
+    });
+    if(y == null || m == null){
+      var latest = parsed.slice().sort(function(a,b){
+        return (b.y*12+b.m)-(a.y*12+a.m) || b.d-a.d;
+      })[0];
+      y = latest.y; m = latest.m;
+    }
+    y = parseInt(y,10); m = parseInt(m,10);
+    var byDay = {};
+    parsed.forEach(function(p){ if(p.y===y && p.m===m){ (byDay[p.d] = byDay[p.d] || []).push(p.i); } });
+    var firstDow = new Date(y, m, 1).getDay();
+    var daysIn = new Date(y, m+1, 0).getDate();
+    var prev = new Date(y, m-1, 1), next = new Date(y, m+1, 1);
+    var dow = ['日','一','二','三','四','五','六'].map(function(w){
+      return '<div class="cal-dow">' + w + '</div>';
+    }).join('');
+    var cells = '';
+    for(var b=0; b<firstDow; b++) cells += '<div class="cal-cell blank"></div>';
+    for(var day=1; day<=daysIn; day++){
+      var dayList = byDay[day] || [];
+      if(!dayList.length){
+        cells += '<div class="cal-cell"><span class="dnum">' + day + '</span></div>';
+        continue;
+      }
+      var first = DATA.photos[dayList[0]];
+      var href = dayList.length === 1 ? '#/photo/' + (dayList[0]+1)
+               : '#/calendar/' + y + '/' + pad2(m) + '/' + pad2(day);
+      var badge = dayList.length > 1 ? '<span class="badge">' + dayList.length + '</span>' : '';
+      cells += '<div class="cal-cell"><span class="dnum">' + day + '</span>'
+        + '<a href="' + href + '" title="' + esc(first.title) + '"><img src="' + first.img + '" alt="' + esc(first.alt) + '">' + badge + '</a></div>';
+    }
+    var totalCells = firstDow + daysIn;
+    for(var t = totalCells % 7; t > 0 && t < 7; t++) cells += '<div class="cal-cell blank"></div>';
+    var inner = '<div class="cal-nav">'
+      + '<a href="#/calendar/' + prev.getFullYear() + '/' + pad2(prev.getMonth()) + '">← ' + bi('上一月','Previous Month') + '</a>'
+      + '<span>' + y + '年' + (m+1) + '月</span>'
+      + '<a href="#/calendar/' + next.getFullYear() + '/' + pad2(next.getMonth()) + '">' + bi('下一月','Next Month') + ' →</a></div>'
+      + '<div class="cal-grid">' + dow + cells + '</div>';
+    return listShell('calendar', inner);
+  }
+
+  function renderCalendarDay(y, m, d){
+    y = parseInt(y,10); m = parseInt(m,10); d = parseInt(d,10);
+    var list = [];
+    DATA.photos.forEach(function(p, i){
+      var q = parsePhotoDate(p.date);
+      if(q.y === y && q.m === m && q.d === d) list.push(i);
+    });
+    if(!list.length){ location.hash = '#/calendar'; return ''; }
+    var imgs = list.map(function(i){
+      var p = DATA.photos[i];
+      return '<a href="#/photo/' + (i+1) + '"><figure><img src="' + p.img + '" alt="' + esc(p.alt) + '"></figure></a>';
+    }).join('');
+    var dateStr = DATA.photos[list[0]].date;
+    return '<article class="detail">'
+      + '<div class="detail-top"><a class="detail-back" href="#/calendar/' + y + '/' + pad2(m) + '">← ' + bi('日历','Calendar') + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
+      + '<h2 class="list-title">' + formatDate(dateStr) + '</h2>'
+      + '<div class="photo-grid" style="margin-top:1.2rem">' + imgs + '</div></article>';
+  }
+
+  function renderCollections(){
+    var cards = DATA.collections.map(function(c){
+      var cover = DATA.photos[c.photos[0]];
+      return '<a class="coll-card" href="#/collection/' + c.id + '">'
+        + '<img src="' + cover.img + '" alt="' + esc(cover.alt) + '">'
+        + '<div class="coll-body"><span class="coll-title">' + esc(c.title) + '</span>'
+        + '<div class="coll-meta">' + c.photos.length + ' 张照片</div></div></a>';
+    }).join('');
+    return listShell('collections', '<div class="coll-grid">' + cards + '</div>');
+  }
+
+  function renderCollection(id){
+    var c = DATA.collections.find(function(x){ return x.id === id; });
+    if(!c) return null;
+    var imgs = c.photos.map(function(i){
+      var d = DATA.photos[i];
+      return '<a href="#/photo/' + (i+1) + '"><figure><img src="' + d.img + '" alt="' + esc(d.alt) + '"></figure></a>';
+    }).join('');
+    return '<article class="detail">'
+      + '<div class="detail-top"><a class="detail-back" href="#/collections">← ' + bi('合集','Collections') + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
+      + '<h2 class="list-title">' + esc(c.title) + '</h2>'
+      + '<div class="photo-grid" style="margin-top:1.2rem">' + imgs + '</div></article>';
+  }
+
+  function gearPhotoCount(kind, g){
+    var n = 0;
+    DATA.photos.forEach(function(p){
+      var ok = kind === 'camera'
+        ? p.camera === g.model
+        : p.lens.split(' ')[0] === g.model.split(' ')[0];
+      if(ok) n++;
+    });
+    return n;
+  }
+
+  function equipCards(list, kind){
+    return list.map(function(g, idx){
+      return '<a class="equip-card" href="#/gear/' + kind + '/' + idx + '">'
+        + '<img src="' + g.img + '" alt="' + esc(g.model) + '">'
+        + '<div class="eq-body"><span class="eq-model">' + esc(g.model) + '</span>'
+        + '<p class="eq-note">' + gearPhotoCount(kind, g) + ' 张照片</p></div></a>';
+    }).join('');
+  }
+
+  function renderGear(kind, idx){
+    var list = DATA.equipment[kind === 'camera' ? 'cameras' : 'lenses'];
+    var gear = list[idx]; if(!gear) return null;
+    var matches = [];
+    DATA.photos.forEach(function(p, i){
+      var ok = kind === 'camera'
+        ? p.camera === gear.model
+        : p.lens.split(' ')[0] === gear.model.split(' ')[0];
+      if(ok) matches.push(i);
+    });
+    var imgs = matches.map(function(i){
+      var p = DATA.photos[i];
+      return '<a href="#/photo/' + (i+1) + '"><figure><img src="' + p.img + '" alt="' + esc(p.alt) + '"></figure></a>';
+    }).join('');
+    var body = imgs || '<p class="coll-desc" style="margin-top:1.2rem">暂无使用这台' + (kind === 'camera' ? '相机' : '镜头') + '拍摄的照片。</p>';
+    return '<article class="detail">'
+      + '<div class="detail-top"><a class="detail-back" href="#/equipment">← ' + bi('器材','Equipment') + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
+      + '<h2 class="list-title">' + esc(gear.model) + '</h2>'
+      + '<p class="coll-desc" style="margin-top:-.4rem">' + matches.length + ' 张照片</p>'
+      + '<div class="photo-grid" style="margin-top:1.2rem">' + body + '</div></article>';
+  }
+
+  function renderEquipment(){
+    var inner = '<div class="equip-group"><h3>' + bi('相机','Cameras') + '</h3><div class="equip-grid">' + equipCards(DATA.equipment.cameras, 'camera') + '</div></div>'
+      + '<div class="equip-group"><h3>' + bi('镜头','Lenses') + '</h3><div class="equip-grid">' + equipCards(DATA.equipment.lenses, 'lens') + '</div></div>';
+    return listShell('equipment', inner);
+  }
+
+  var RENDER = { photo:renderPhoto, poem:renderPoem, project:renderProject, note:renderNote, collection:renderCollection };
+
+  // ===== Full-list views =====
+  var LIST_BACK = { photos:"#photography", poems:"#poetry", projects:"#projects", notes:"#postcards", calendar:"#/photos", collections:"#/photos", equipment:"#/photos", poemCollections:"#/poems" };
+  var LIST_TITLE = { photos:bi('摄影','Photography'), poems:bi('诗歌','Poetry'), projects:bi('活动','Activities'), notes:bi('笔记','Notes'), calendar:bi('日历','Calendar'), collections:bi('合集','Collections'), equipment:bi('器材','Equipment'), poemCollections:bi('合集','Collections') };
+
+  function listShell(type, inner){
+    return '<article class="detail">'
+      + '<div class="detail-top"><a class="detail-back" href="' + LIST_BACK[type] + '">← ' + bi('首页','Home') + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
+      + '<h2 class="list-title">' + LIST_TITLE[type] + '</h2>'
+      + inner + '</article>';
+  }
+
+  function renderPhotoList(){
+    var items = DATA.photos.map(function(d, i){
+      return '<a href="#/photo/' + (i+1) + '"><figure><img src="' + d.img + '" alt="' + esc(d.alt) + '"></figure></a>';
+    }).join('');
+    var actions = '<div class="detail-actions">'
+      + '<a href="#/calendar">' + bi('日历','Calendar') + '</a>'
+      + '<a href="#/collections">' + bi('合集','Collections') + '</a>'
+      + '<a href="#/equipment">' + bi('器材','Equipment') + '</a>'
+      + '<a href="#" data-random>' + bi('随机','Random') + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>';
+    return '<article class="detail">'
+      + '<div class="detail-top"><a class="detail-back" href="#/">← ' + bi('首页','Home') + '</a>' + actions + '</div>'
+      + '<h2 class="list-title">' + bi('全部照片','All Photos') + '</h2>'
+      + '<div class="photo-grid">' + items + '</div>';
+  }
+
+  function poemCardHtml(d, i){
+    var theme = poemCardTheme(POEM_COLORS[i % POEM_COLORS.length]);
+    return '<a class="poem-card" style="background:' + theme.bg + ';color:' + theme.text + '" href="#/poem/' + (i+1) + '">'
+      + '<span class="pc-meta" style="color:' + theme.text + '"><span>' + formatPoemDate(d.date) + '</span></span>'
+      + '<span class="pc-title">' + esc(d.title) + '</span>'
+      + '<span class="pc-excerpt">' + esc(d.lines[0]) + ' ' + esc(d.lines[1]) + '</span></a>';
+  }
+
+  function renderPoemList(){
+    var items = DATA.poems.map(poemCardHtml).join('');
+    var actions = '<div class="detail-actions">'
+      + '<a href="#/poem-collections">' + bi('合集','Collections') + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>';
+    return '<article class="detail">'
+      + '<div class="detail-top"><a class="detail-back" href="#/">← ' + bi('首页','Home') + '</a>' + actions + '</div>'
+      + '<h2 class="list-title">' + bi('全部诗歌','All Poems') + '</h2>'
+      + '<div class="poem-cards">' + items + '</div>';
+  }
+
+  var VINYL_COVERS = [
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M6ZcbgMT5oGUm4xYNytcNxPGnoc',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PglubHeRwo7ajRxawhncQOd9nLp',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BGB9bf76EowfdDxrBPDcId6snKe',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X0F0bbmAoo5xZlxcFeVcfZkjnLf',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/COJeb0ByfoDmnVxGEfycKc3FnDb',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KPTVbWiJdoqi7px6224cwannnKb',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BN7WbOkg5oGpUjx22r8ciUPRntg',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ShUeblZJboo48cxUMrGcLEZtnCe',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NVCHb1wJBo8MKDxyoA5c7pv4nNc',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CmzGb8pzloOTJQx72OicN9HJnDf',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IQwfbWtPMo8bQjxSpfHcmNGWn3b',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TOMcbK3H1orUdsxjusAcwQCTn3f',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZQoGbMOpPozioPxZhFmcbGbLnJd',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NC5DbdSBDooGYpximvjclWwZn1b',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EkP0bhE2moZvcIxEA7ccZUslnpe',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TAdNb2CcMo4WtPxbSLPcRwPRntf',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VpLubLiXSoZCPzx7TfOc6fXunlb',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QTfpbvyn1ody9FxhTcWc87s2nTb',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Lp2GbAuZlok31CxtQnIcVeXRnUb',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y7AmbWiP2oWuMfxrvQ9cAMqKnBb',
+    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OxS5bMjuYoSuXqxpAdnciSqgnQf'
+  ];
+  var VCOLL_STORE_KEY = 'vcoll.assignment.v1';
+  function readCoverStore(){
+    try { return JSON.parse(localStorage.getItem(VCOLL_STORE_KEY)) || {}; }
+    catch(e){ return {}; }
+  }
+  function writeCoverStore(store){
+    try { localStorage.setItem(VCOLL_STORE_KEY, JSON.stringify(store)); }
+    catch(e){ /* 隐私模式或测试环境：本次内存生效 */ }
+  }
+  function pickRandomCover(pool){
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function collectionCovers(){
+    var store = readCoverStore();
+    var changed = false;
+    var used = {};
+    Object.keys(store).forEach(function(k){ used[store[k]] = true; });
+    DATA.poemCollections.forEach(function(c){
+      if(store[c.id] && VINYL_COVERS.indexOf(store[c.id]) !== -1){ return; }
+      var pool = VINYL_COVERS.filter(function(u){ return !used[u]; });
+      if(!pool.length){ pool = VINYL_COVERS.slice(); }
+      var pick = pickRandomCover(pool);
+      store[c.id] = pick;
+      used[pick] = true;
+      changed = true;
+    });
+    if(changed) writeCoverStore(store);
+    return store;
+  }
+  function renderPoemCollections(){
+    var assignment = collectionCovers();
+    var cards = DATA.poemCollections.map(function(c){
+      var cover = assignment[c.id];
+      return '<a class="vcoll-card" href="#/poem-collection/' + c.id + '">'
+        + '<span class="vcoll-cover"><img src="' + cover + '" alt="' + esc(c.title) + ' 唱片封面"></span>'
+        + '<span class="vcoll-title">' + esc(c.title) + '</span></a>';
+    }).join('');
+    return listShell('poemCollections', '<div class="vcoll-grid">' + cards + '</div>');
+  }
+
+  function renderPoemCollection(id){
+    var c = DATA.poemCollections.find(function(x){ return x.id === id; });
+    if(!c) return null;
+    var cards = c.poems.map(function(pidx){ return poemCardHtml(DATA.poems[pidx], pidx); }).join('');
+    return '<article class="detail">'
+      + '<div class="detail-top"><a class="detail-back" href="#/poem-collections">← ' + bi('合集','Collections') + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
+      + '<h2 class="list-title">' + esc(c.title) + '</h2>'
+      + '<div class="poem-cards" style="margin-top:1.2rem">' + cards + '</div></article>';
+  }
+
+  function renderProjectList(){
+    var items = DATA.projects.map(function(d, i){
+      return '<li><a class="row" href="#/project/' + (i+1) + '">'
+        + '<span class="year">' + esc(d.year) + '</span>'
+        + '<span class="body"><span class="title">' + esc(d.title) + '</span>'
+        + '<span class="desc">' + esc(d.body[0]) + '</span></span>'
+        + '<span class="arrow">↗</span></a></li>';
+    }).join('');
+    return listShell('projects', '<ul class="fade-list">' + items + '</ul>');
+  }
+
+  function renderNoteList(){
+    var items = DATA.notes.map(function(d, i){
+      return '<a class="card" href="#/note/' + (i+1) + '">'
+        + '<div class="meta"><span>' + esc(d.country) + '</span><span>' + esc(d.date) + '</span></div>'
+        + '<p class="note">' + esc(d.text) + '</p>'
+        + '<span class="from">来自<span class="bi-en">From</span>：' + esc(d.from) + ' ↗</span></a>';
+    }).join('');
+    return listShell('notes', '<div class="cards">' + items + '</div>');
+  }
+
+  var RENDER_LIST = { photos:renderPhotoList, poems:renderPoemList, projects:renderProjectList, notes:renderNoteList, calendar:renderCalendar, collections:renderCollections, equipment:renderEquipment, poemCollections:renderPoemCollections };
+
+  function route(){
+    var home = document.getElementById('view-home');
+    var detail = document.getElementById('view-detail');
+    var h = location.hash || '#/';
+    var cd = h.match(/^#\/calendar\/(\d{4})\/(\d{2})\/(\d{2})$/);
+    if(cd){
+      home.hidden = true;
+      detail.hidden = false;
+      detail.innerHTML = renderCalendarDay(cd[1], cd[2], cd[3]);
+      window.scrollTo(0, 0);
+      return;
+    }
+    var cm = h.match(/^#\/calendar(?:\/(\d{4})\/(\d{2}))?$/);
+    if(cm){
+      home.hidden = true;
+      detail.hidden = false;
+      detail.innerHTML = renderCalendar(cm[1], cm[2]);
+      window.scrollTo(0, 0);
+      return;
+    }
+    var gm = h.match(/^#\/gear\/(camera|lens)\/(\d+)/);
+    if(gm){
+      home.hidden = true;
+      detail.hidden = false;
+      var gearHtml = renderGear(gm[1], parseInt(gm[2],10));
+      if(gearHtml == null){ location.hash = '#/equipment'; return; }
+      detail.innerHTML = gearHtml;
+      window.scrollTo(0, 0);
+      return;
+    }
+    if(h === '#/poem-collections'){
+      home.hidden = true;
+      detail.hidden = false;
+      detail.innerHTML = renderPoemCollections();
+      window.scrollTo(0, 0);
+      return;
+    }
+    var pcm = h.match(/^#\/poem-collection\/(\d+)$/);
+    if(pcm){
+      var pcHtml = renderPoemCollection(parseInt(pcm[1], 10));
+      if(pcHtml == null){ location.hash = '#/poems'; return; }
+      home.hidden = true;
+      detail.hidden = false;
+      detail.innerHTML = pcHtml;
+      window.scrollTo(0, 0);
+      return;
+    }
+    var lm = h.match(/^#\/(photos|poems|projects|notes|collections|equipment)$/);
+    if(lm){
+      home.hidden = true;
+      detail.hidden = false;
+      detail.innerHTML = RENDER_LIST[lm[1]]();
+      window.scrollTo(0, 0);
+      return;
+    }
+    var m = h.match(/^#\/(photo|poem|project|note|collection)\/(\d+)/);
+
+    if(!m){
+      home.hidden = false;
+      detail.hidden = true;
+      detail.innerHTML = '';
+      var id = h.replace('#/', '').replace('#', '');
+      if(id){
+        var el = document.getElementById(id);
+        if(el) el.scrollIntoView();
+      }
+      return;
+    }
+    var type = m[1], i = parseInt(m[2], 10) - 1;
+    var html = type === 'collection' ? RENDER[type](parseInt(m[2], 10)) : RENDER[type](i);
+    if(html == null){ location.hash = '#/'; return; }
+    home.hidden = true;
+    detail.hidden = false;
+    detail.innerHTML = html;
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', route);
+  window.addEventListener('DOMContentLoaded', route);
+
+  // ===== Random photo =====
+  document.addEventListener('click', function(e){
+    var r = e.target.closest('[data-random]');
+    if(!r) return;
+    e.preventDefault();
+    var cur = parseInt((location.hash.match(/photo\/(\d+)/) || [])[1] || '1', 10);
+    var n;
+    do { n = Math.floor(Math.random() * DATA.photos.length) + 1; }
+    while(n === cur && DATA.photos.length > 1);
+    location.hash = '#/photo/' + n;
+  });
+
+  // ===== Reveal on scroll (home only) =====
+  (function(){
+    function init(){
+      var els = document.querySelectorAll('#view-home .reveal');
+      if(!('IntersectionObserver' in window)){
+        els.forEach(function(el){ el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, {threshold:.08});
+      els.forEach(function(el){ io.observe(el); });
+    }
+    init();
+    window.addEventListener('hashchange', function(){
+      if(!document.getElementById('view-home').hidden) init();
+    });
+  })();
+
+  // ===== Side arrows: shown only while the pointer moves inside the content area =====
+  (function(){
+    var hideTimer = null;
+    function arrows(scope){ return scope ? scope.querySelectorAll('.side-arrow') : []; }
+    function hideAll(){
+      document.querySelectorAll('.side-arrow.arrow-on').forEach(function(a){ a.classList.remove('arrow-on'); });
+    }
+    document.addEventListener('mousemove', function(e){
+      var scope = e.target.closest('.photo-stage, .poem-detail');
+      if(!scope){ clearTimeout(hideTimer); hideAll(); return; }
+      arrows(scope).forEach(function(a){ a.classList.add('arrow-on'); });
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function(){
+        arrows(scope).forEach(function(a){ a.classList.remove('arrow-on'); });
+      }, 1100);
+    });
+    document.addEventListener('mouseleave', function(){
+      clearTimeout(hideTimer);
+      hideAll();
+    });
+  })();
+</script>
+</body>
+</html>
