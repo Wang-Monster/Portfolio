@@ -34,7 +34,17 @@ node tests/smoke-test.js
 node tests/route-test.js
 ```
 
-## 发布/复发布
+## 发布到 GitHub（一键脚本）
+
+在本目录执行，自动完成同步到 Git 仓库副本、提交、推送：
+
+```powershell
+.\publish.ps1 "本次改动说明"
+```
+
+不传参数时使用带时间戳的默认提交说明；没有改动时自动跳过。脚本依赖便携版 Git（`D:\Programs\PortableGit`），仓库副本位于 `D:\Programs\PortableGit\works\Portfolio`。
+
+## 豆包应用复发布
 
 使用同一 app_id 覆盖发布，发布后轮询 release 状态至 `finished`：
 
