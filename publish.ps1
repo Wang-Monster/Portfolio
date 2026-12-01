@@ -52,6 +52,13 @@ if (-not $changes) {
 Invoke-Git commit -m $Message
 Write-Host '[2/3] 提交完成' -ForegroundColor Green
 
-# 3. 推送
-Invoke-Git push origin main
+# 3. 推送（网络抖动时自动重试，最多 3 次）
+$pushed = $false
+for ($try = 1; $try -le 3; $try++) {
+    & $Git push origin main
+    if ($LASTEXITCODE -eq 0) { $pushed = $true; break }
+    Write-Host "推送失败，第 $try 次重试..." -ForegroundColor Yellow
+    Start-Sleep -Seconds 5
+}
+if (-not $pushed) { throw '推送连续失败，请检查网络后重试' }
 Write-Host '[3/3] 已推送到 GitHub' -ForegroundColor Green
