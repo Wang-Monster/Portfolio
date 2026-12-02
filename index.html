@@ -24,7 +24,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   ul,ol{list-style:none}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scrollbar-gutter:stable}
   body{
     background:var(--paper);
     color:var(--ink);
@@ -93,7 +93,7 @@
 
   /* ===== Poems ===== */
   .poem .body{gap:.35rem}
-  .poem .excerpt{font-style:italic;font-size:.88rem;color:var(--muted);max-width:52ch}
+  .poem .excerpt{font-style:italic;font-size:.88rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}
 
   /* ===== Postcards ===== */
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.2rem}
@@ -165,19 +165,29 @@
   .poem-card:hover{background:var(--surface)}
   .poem-card .pc-meta{font-family:var(--font-mono);font-size:.72rem;display:flex;justify-content:space-between;gap:.6rem;opacity:.85}
   .poem-card .pc-title{font-family:var(--font-serif);font-weight:500;font-size:1rem;line-height:1.5}
-  .poem-card .pc-excerpt{font-family:var(--font-serif);font-size:.82rem;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.92}
+  .poem-card .pc-excerpt{font-family:var(--font-serif);font-size:.82rem;line-height:1.8;display:flex;flex-direction:column;overflow:hidden;opacity:.92}
   /* Poem detail (poementer-style) — centered block, meta/title/body share one left edge */
   .poem-detail{max-width:42rem;margin:0 auto}
   .poem-detail h1{font-family:var(--font-serif);font-size:clamp(1.9rem,4vw,2.5rem);font-weight:600;letter-spacing:-.01em;margin:.5rem 0 2rem}
   .poem-detail .pd-meta{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);display:flex;gap:.8rem}
-  .poem-detail .pd-body{font-family:var(--font-serif);font-size:1.12rem;line-height:1.9;display:flex;flex-direction:column}
-  .poem-detail .pd-body span{display:block}
-  .poem-detail .pd-body .stanza{margin-top:1.4rem}
-  .poem-detail .pd-body .stanza:first-child{margin-top:0}
-  /* Card colors and text colors are assigned per poem in JS (POEM_COLORS + poemCardTheme) */
+  .poem-detail .pd-body{font-family:var(--font-serif);font-size:1.12rem;line-height:1.9}
+  .poem-detail .pd-stanza{display:flex;flex-direction:column}
+  .poem-detail .pd-stanza span{display:block}
+  .poem-detail .pd-stanza.break{margin-top:1.5rem}
+  .poem-detail .pd-body.tight .pd-stanza{margin-top:0}
+  /* Card colors are embedded as POEM_CARD_THEMES, sourced from the color reference workbook */
   .poem-card{border-color:rgba(0,0,0,.12)}
 
   /* Poem collections (组诗合集 · 唱片封面) */
+  .agoll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem 1.6rem;margin-top:1.6rem}
+  @media(max-width:54rem){.agoll-grid{grid-template-columns:1fr 1fr;gap:1.8rem 1rem}}
+  @media(max-width:34rem){.agoll-grid{grid-template-columns:1fr}}
+  .agoll-card{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink)}
+  .agoll-cover{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+  .agoll-cover img{width:80%;height:80%;object-fit:contain;transition:transform .35s ease}
+  .agoll-card:hover .agoll-cover img{transform:translateY(-.35rem) scale(1.03)}
+  .agoll-title{font-family:var(--font-serif);font-weight:600;font-size:1.05rem;margin-top:.9rem;opacity:0;transform:translateY(.4rem);transition:opacity .3s ease,transform .3s ease;text-align:center}
+  .agoll-card:hover .agoll-title,.agoll-card:focus-visible .agoll-title{opacity:1;transform:translateY(0)}
   .vcoll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem 1.6rem;margin-top:1.6rem}
   @media(max-width:54rem){.vcoll-grid{grid-template-columns:1fr 1fr;gap:1.8rem 1rem}}
   @media(max-width:34rem){.vcoll-grid{grid-template-columns:1fr}}
@@ -287,43 +297,33 @@
         <h2>诗歌<span class="bi-en">Poetry</span></h2>
         <a href="#/poems" class="mono">全部诗歌<span class="bi-en">All Poems</span> ↗</a>
       </div>
-      <ul class="fade-list">
+      <ul class="fade-list" id="home-poem-list">
         <li>
-          <a class="row poem" href="#/poem/1">
-            <span class="year">2026年3月17日</span>
+          <a class="row poem" href="#/poem/42">
+            <span class="year">2026年11月25日</span>
             <span class="body">
-              <span class="title">电车站的雨</span>
-              <span class="excerpt">大雨落下之前，屋顶还留着最后一点暖意——／陌生人无言地共享它，／那几乎算得上一场交谈。</span>
+              <span class="title">空闲</span>
+              <span class="excerpt">日子没有空的／都会被填满</span>
             </span>
             <span class="arrow">↗</span>
           </a>
         </li>
         <li>
-          <a class="row poem" href="#/poem/2">
-            <span class="year">2025年9月6日</span>
+          <a class="row poem" href="#/poem/41">
+            <span class="year">2026年11月17日</span>
             <span class="body">
-              <span class="title">暗处的叶子</span>
-              <span class="excerpt">栅栏后面的某个地方，叶子守着自己的光，／绿叠着绿，／并不要求被看见。</span>
+              <span class="title">红色</span>
+              <span class="excerpt">满眼都是红色／最强烈的情绪</span>
             </span>
             <span class="arrow">↗</span>
           </a>
         </li>
         <li>
-          <a class="row poem" href="#/poem/3">
-            <span class="year">2025年6月21日</span>
+          <a class="row poem" href="#/poem/40">
+            <span class="year">2026年11月15日</span>
             <span class="body">
-              <span class="title">小巷，黄昏</span>
-              <span class="excerpt">影子比人先到。／我记下墙的角度，／记下光不肯原谅任何事物的样子。</span>
-            </span>
-            <span class="arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="row poem" href="#/poem/4">
-            <span class="year">2024年11月2日</span>
-            <span class="body">
-              <span class="title">蓝色时刻</span>
-              <span class="excerpt">水下的一切都微微发光，／连本该沉下去的东西也是。／我把最暗的一帧留到最后。</span>
+              <span class="title">白雾</span>
+              <span class="excerpt">秋草曲蔓蔓，青苗匍匐低／亭午日光微，一片太虚境</span>
             </span>
             <span class="arrow">↗</span>
           </a>
@@ -449,42 +449,8 @@
 
 
 <script>
-  var POEM_COLORS = ["#000000","#003152","#00a86b","#0b1026","#0d5e3a","#0e100f","#0eb0c9","#0f1423","#0f1a20","#0f59a4","#0f95b0","#101f30","#10aec2","#11659a","#1177b0","#126bae","#126e82","#12a182","#12aa9c","#131124","#131824","#132c33","#134857","#141e1b","#142334","#144a74","#1491a8","#15231b","#15559a","#158bb8","#1661ab","#1677b3","#1772b4","#1781b5","#1a1a1a","#1a3a5f","#1a3b2e","#1a3b32","#1a3e72","#1a6840","#1a94bc","#1ba784","#1c0d1a","#1c2938","#1d1b1c","#1d3f5a","#1e131d","#1e2d4c","#1e5a8f","#1e9eb3","#1f2040","#1f2623","#207f4c","#20894d","#20a162","#21373d","#2177b8","#22202e","#223e36","#229453","#22a2c3","#2376b7","#2474b5","#248067","#2486b9","#253d24","#2775b6","#2983bb","#29b7cb","#2a3c5c","#2a475f","#2a52be","#2a5c82","#2aae6f","#2b1216","#2b312c","#2b333e","#2b3a4f","#2b5f7c","#2b73af","#2bae85","#2c2c2c","#2c9678","#2d0c13","#2d2e36","#2e2014","#2e292b","#2e2a2d","#2e2e2e","#2e317c","#2e3439","#2e4b26","#2e4b3a","#2e5a6f","#2e5a88","#2e5d4a","#2e5d8c","#2e7d32","#2e8b57","#2f2f35","#2f4f4f","#2f90b9","#30161c","#302f4b","#310f1b","#314a43","#3170a7","#322f3b","#33141e","#346c9c","#35333c","#36282b","#36292f","#363433","#373834","#381924","#382129","#393733","#3a5f4b","#3ab08c","#3b3131","#3b3a3e","#3b4f5c","#3b5f3a","#3b7a57","#3b7a5d","#3b7c7f","#3b818c","#3c9566","#3cb371","#3e3841","#3e6a3d","#3eb489","#40a070","#411c35","#41ae3c","#41b349","#424b50","#428675","#43b244","#440e25","#45b787","#461629","#4682b4","#47484c","#474b4c","#475164","#481e1c","#482522","#482936","#483332","#485b4d","#495c69","#497568","#4a4035","#4a6741","#4a6fa6","#4a76a8","#4a7856","#4a8dda","#4a90e2","#4a9d9c","#4b0082","#4b1e2f","#4b2e2b","#4b6c8c","#4b8f8c","#4b9cd3","#4c1f24","#4d1018","#4d4030","#4e2a40","#4e7ca1","#4f383e","#4f4032","#4f84ff","#500a16","#503e2a","#513c20","#51c4d3","#525288","#533c1b","#541e24","#553b18","#55bb8a","#5698c3","#579572","#57c3c2","#584717","#592620","#5a1216","#5a191b","#5a1f1b","#5b423a","#5b4913","#5bae23","#5c1e19","#5c2223","#5c3719","#5c4033","#5c4a43","#5cb3cc","#5d3131","#5d3a6f","#5d3d21","#5d3f51","#5d655f","#5dbe8a","#5e5314","#5e616d","#5e665b","#5e7987","#603d30","#61649f","#617172","#619ac3","#61ac85","#62102e","#621624","#621d34","#624941","#63071c","#63bbd0","#64483d","#645822","#648e93","#652b1c","#66462a","#66a9c9","#66b7d0","#66c18c","#673424","#681752","#685e48","#68b88e","#692a1b","#695e45","#69a794","#6a3a9e","#6a8d8c","#6b3e3c","#6b8e23","#6b8e99","#6b8e9a","#6c9bca","#6cc788","#6d0b1e","#6e4d7e","#6e8b74","#6e8b7d","#704a70","#708090","#70887d","#70c870","#70c8a4","#71361d","#732e12","#73575c","#737c7b","#74759b","#74787a","#753117","#773d31","#7a7374","#7aa35a","#7ab9c1","#7b3f61","#7ba0a5","#7ba4b8","#7bc092","#7c1823","#7cabb1","#7cb9a8","#7e1671","#7e2065","#7ec0ee","#806332","#806d9e","#80766e","#8076a3","#813c85","#815c94","#815f25","#81776e","#82111f","#82202b","#826b48","#835e1d","#83a78d","#83cbac","#847c74","#856d72","#862617","#863020","#867018","#867e76","#869d9d","#86a1a7","#873d24","#876818","#87723e","#87ceeb","#883a1e","#887322","#894276","#894e54","#8a3a3a","#8a4b9c","#8a6913","#8a6e8b","#8a8a8a","#8a988e","#8a9a9c","#8abcd1","#8b2671","#8b4513","#8b5d33","#8b614d","#8b6d47","#8b6d5c","#8b6e4f","#8c4b31","#8c5e53","#8cc269","#8db67a","#8e354a","#8e443d","#8e804b","#8ec4e9","#8fb2c9","#918072","#92b3a5","#93b5cf","#93d5dc","#945833","#951c48","#954416","#964d22","#96c24e","#97846c","#983680","#986524","#9a8878","#9abeaf","#9b1e64","#9b8ae8","#9c8b4d","#9c9ca4","#9d4e5c","#9e2f2f","#9e3b3b","#9eccab","#9fa39a","#a020f0","#a0d6b4","#a0d8d8","#a35c8f","#a49c93","#a4aca7","#a4c2a8","#a4cab6","#a5441b","#a61b29","#a6522c","#a65f2e","#a7535a","#a7a8bd","#a8456b","#a88a6f","#a8c9e4","#a8d865","#aa6a4c","#ab372f","#ac1f18","#ad6598","#ad9e5f","#add5a2","#aed9d4","#b0d4e3","#b0d5df","#b0d8e8","#b14b28","#b2bbbe","#b2c8a0","#b2c9b2","#b2cf87","#b2f0d9","#b34b43","#b4a992","#b57edc","#b598a1","#b5a0c2","#b5aa90","#b6a476","#b6d7a8","#b7511d","#b78b26","#b78d12","#b7a091","#b7a8a5","#b7ae8f","#b7d07a","#b8860b","#b89485","#b8a5d2","#b8a996","#b8c7a0","#b9dec9","#ba2f7b","#baccd9","#bacf65","#bbb5ac","#bc1e46","#bc84a8","#bce5d6","#bdaead","#be7e4a","#bec936","#bf3553","#c02c38","#c04851","#c06f98","#c08eaf","#c09351","#c0c4c3","#c1651a","#c19a6b","#c1b2a3","#c1c8d6","#c21f30","#c27c88","#c2d1e0","#c35691","#c3b787","#c3d7df","#c41e3a","#c45a65","#c48a69","#c4cbcf","#c4d7d6","#c5708b","#c6d7db","#c6dfc8","#c6e3e1","#c6e6e8","#c70039","#c73b44","#c74a4d","#c75a6b","#c79a6a","#c7d2d4","#c83737","#c8a2c8","#c8a58e","#c8adc4","#c8d3d7","#c92b27","#c94a5e","#c9e079","#ca6924","#cad3c3","#cc163a","#cc5595","#ccccd6","#ccff00","#cd6227","#cdd1d3","#cde8f9","#ce5777","#ce5e8a","#cf4813","#cf7543","#cfccc9","#d0deaa","#d0dfe6","#d0e7f9","#d11a2d","#d13c74","#d1b3ff","#d1c2d3","#d2357d","#d2568c","#d276a3","#d2b116","#d2b42c","#d2b48c","#d2b89a","#d2c8bc","#d2d97a","#d42517","#d46a6a","#d46d3a","#d47a5e","#d4a017","#d4af37","#d4c4b7","#d6a01d","#d6c9b8","#d85916","#d8b0b0","#d8b0c8","#d8b0d8","#d8bfd8","#d8c37c","#d8e3e7","#d92121","#d99156","#d9a40e","#d9a594","#d9c6b0","#d9c6b3","#d9c7a9","#d9c7b8","#d9cbb8","#daa45a","#dad4cb","#db8540","#dc9123","#dcc6b5","#ddc871","#de1c31","#de2a18","#de3f7c","#de7622","#de7897","#de9e44","#dfc243","#dfecd5","#e0c8d1","#e0e7ef","#e0ffff","#e16723","#e16c96","#e2c027","#e2c17c","#e2d849","#e2e1e4","#e2e7bf","#e2f0cb","#e3256b","#e3b4b8","#e3bd8d","#e46828","#e4b5c4","#e4bf11","#e4dfd7","#e5b751","#e5d3aa","#e63946","#e6c24d","#e6d2d5","#e6f2ff","#e77c8e","#e7a23f","#e8b004","#e8b49a","#e8f4f0","#e8f4f8","#e9ccd3","#e9d7df","#e9ddb6","#ea517f","#ea7293","#ea8958","#eaad1a","#eb261a","#eb3c70","#eb507e","#eba0b3","#ebb10d","#ebcda8","#ec2b24","#ec2c64","#ec2d7a","#ec4e8a","#ec7696","#ec8aa4","#ec9bad","#ed2f6a","#ed3321","#ed3333","#ed3b2f","#ed4845","#ed5126","#ed556a","#ed5a65","#ed9db2","#edc3ae","#ede3e7","#ee2746","#ee2c79","#ee3f4d","#ee4863","#ee4866","#ee8055","#eea08c","#eea2a4","#eea6b7","#eeaa9c","#eeb8c3","#eed045","#eef7f2","#ef3473","#ef475d","#ef498b","#ef632b","#ef6f48","#ef82a0","#efafad","#f03752","#f03f24","#f04a3a","#f04b22","#f05a46","#f07c82","#f0945d","#f09c5a","#f0a1a8","#f0ada0","#f0c9cf","#f0d695","#f0d9d0","#f0e68c","#f0f5e5","#f0f8ff","#f13c22","#f1441d","#f15642","#f17666","#f1908c","#f1939c","#f19790","#f1c4cd","#f1ca17","#f1f0ed","#f23e23","#f2481b","#f25a47","#f26b1f","#f27635","#f28e16","#f2b9b2","#f2c867","#f2cac9","#f2ce2b","#f2e6ce","#f2e7e5","#f2f0e6","#f2f3f4","#f33b1f","#f34718","#f3bf4c","#f43e06","#f4512c","#f4a83a","#f4c7ba","#f4ce69","#f5391c","#f57c00","#f5d87e","#f5e6e0","#f5f0e6","#f5f3e6","#f5f3e9","#f68c60","#f6ad8f","#f6c430","#f6cec1","#f6dcce","#f6dead","#f7b7c5","#f7c173","#f7cdbc","#f7cfba","#f7da94","#f7de98","#f7e8aa","#f7f4ed","#f86b1d","#f8b37f","#f8bc31","#f8c387","#f8c471","#f8d86a","#f8df70","#f8df72","#f8e0b0","#f8e8c1","#f8ebe6","#f8f3e6","#f8f4e9","#f8f4ed","#f8f4f0","#f8f5f0","#f8f8f8","#f9723d","#f97d1c","#f9a633","#f9bd10","#f9c116","#f9cb8b","#f9d27d","#f9d367","#f9d770","#f9e4a5","#f9e8d0","#f9e9cd","#f9f1db","#f9f4dc","#fa5d19","#fa7c5e","#fa7e23","#fadadd","#fb8b05","#fb9968","#fba414","#fbb612","#fbb929","#fbb957","#fbc82f","#fbcd31","#fbda41","#fbecde","#fbeee2","#fbf2e3","#fc6315","#fc7930","#fc8c23","#fca104","#fca106","#fcb70a","#fcc307","#fcc515","#fccb16","#fcd217","#fcd337","#fdda9f","#feba07","#fecc11","#fed71a","#fedbe1","#ff007f","#ff4d4d","#ff5c7f","#ff6b6b","#ff6f61","#ff8c00","#ff9900","#ffa60f","#ffc90c","#ffd111","#ffd700","#ffd8b3","#fff8e7","#fff8f0","#fffef8","#fffef9","#fffefa"];
-
-  // ===== Poem card theme: 758 traditional Chinese colors (source: zhongguose.com /api/colors), auto-cycled by index =====
-  function hexToRgb(h){ h = h.replace('#',''); return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
-  function rgbToHex(r,g,b){ function hx(n){ return n.toString(16).padStart(2,'0'); } return '#' + hx(r) + hx(g) + hx(b); }
-  function rgbToHsl(r,g,b){ r/=255;g/=255;b/=255; var mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2;
-    if(mx!==mn){ var d=mx-mn; s=l>.5?d/(2-mx-mn):d/(mx+mn);
-      if(mx===r) h=(g-b)/d+(g<b?6:0); else if(mx===g) h=(b-r)/d+2; else h=(r-g)/d+4; h/=6; }
-    return [h,s,l]; }
-  function hslToRgb(h,s,l){ var r,g,b;
-    if(s===0){ r=g=b=l; } else {
-      function hue(p,q,t){ if(t<0)t+=1; if(t>1)t-=1; if(t<1/6)return p+(q-p)*6*t; if(t<1/2)return q; if(t<2/3)return p+(q-p)*(2/3-t)*6; return p; }
-      var q=l<.5?l*(1+s):l+s-l*s, p=2*l-q;
-      r=hue(p,q,h+1/3); g=hue(p,q,h); b=hue(p,q,h-1/3); }
-    return [Math.round(r*255),Math.round(g*255),Math.round(b*255)]; }
-  function relLum(r,g,b){ function f(v){ v/=255; return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4); }
-    return .2126*f(r)+.7152*f(g)+.0722*f(b); }
-  function contrast(c1,c2){ var a=relLum.apply(null,hexToRgb(c1)),b=relLum.apply(null,hexToRgb(c2));
-    return (Math.max(a,b)+.05)/(Math.min(a,b)+.05); }
-  // mycolor.space-style harmonized text color: same hue, shifted lightness/saturation, tuned to WCAG AA
-  function poemCardTheme(bg){
-    var hsl = rgbToHsl.apply(null,hexToRgb(bg)), h=hsl[0], s=hsl[1], l=hsl[2];
-    var dark = l > .55;
-    var ts = Math.min(Math.max(s,.28),.8), tl = dark ? .22 : .9;
-    function build(ll){ var rgb = hslToRgb(h,ts,ll); return rgbToHex(rgb[0],rgb[1],rgb[2]); }
-    var text = build(tl);
-    if(dark){ while(tl > .05 && contrast(bg,text) < 4.5){ tl-=.03; text=build(tl); } }
-    else { while(tl < .97 && contrast(bg,text) < 4.5){ tl+=.03; text=build(tl); } }
-    if(contrast(bg,text) < 4.5){
-      var fb = ['#000000','#141414','#ffffff','#f7f5ef'];
-      text = fb.map(function(f){ return { f:f, c:contrast(bg,f) }; })
-               .sort(function(a,b){ return b.c-a.c; })[0].f;
-    }
-    return { bg:bg, text:text };
-  }
-  // ===== Data (placeholder content — replace with real works) =====
+  var POEM_CARD_THEMES = [{"bg": "#F1FAEE", "text": "#E63946"}, {"bg": "#ADC9FF", "text": "#16365B"}, {"bg": "#3A1D9B", "text": "#DDDAE7"}, {"bg": "#7E1671", "text": "#CBF6D0"}, {"bg": "#013E75", "text": "#FFFBF0"}, {"bg": "#7FA921", "text": "#E2E1E6"}, {"bg": "#423F3D", "text": "#E2E1E6"}, {"bg": "#358712", "text": "#D8E4E1"}, {"bg": "#0D5E3A", "text": "#F8C9DE"}, {"bg": "#7C1823", "text": "#CCE6F5"}, {"bg": "#254836", "text": "#ECD88E"}, {"bg": "#457B9D", "text": "#F1FAEE"}, {"bg": "#E4EEE6", "text": "#1F4433"}, {"bg": "#E84B3B", "text": "#F5C51B"}, {"bg": "#492563", "text": "#E3C3FA"}, {"bg": "#815C94", "text": "#DEF2EC"}, {"bg": "#312C45", "text": "#B6F884"}, {"bg": "#11659A", "text": "#F9F2C8"}, {"bg": "#0B1026", "text": "#F1D0D6"}, {"bg": "#A6522C", "text": "#CFF2EC"}, {"bg": "#1177B0", "text": "#FCF8E3"}, {"bg": "#867E76", "text": "#000000"}, {"bg": "#4B0082", "text": "#C6FAE5"}, {"bg": "#352978", "text": "#C3F894"}, {"bg": "#BF3553", "text": "#DBEEF5"}, {"bg": "#D0DDD8", "text": "#079735"}, {"bg": "#A99563", "text": "#FCF5E2"}, {"bg": "#96EE5F", "text": "#974050"}, {"bg": "#02386D", "text": "#CDDBEB"}, {"bg": "#0F3A5B", "text": "#D7DEF4"}, {"bg": "#D3D6DB", "text": "#6347C8"}, {"bg": "#FF8A00", "text": "#373A3E"}, {"bg": "#2E5A6F", "text": "#EEE9D3"}, {"bg": "#E63946", "text": "#F1FAEE"}, {"bg": "#7C5AF0", "text": "#FF7B32"}, {"bg": "#FFD65A", "text": "#F04B38"}, {"bg": "#6F0A40", "text": "#C2EF57"}, {"bg": "#6D0A11", "text": "#FEF164"}, {"bg": "#D6E4E4", "text": "#160BB3"}, {"bg": "#68B53B", "text": "#3E5FD8"}, {"bg": "#826B48", "text": "#E9F5F7"}, {"bg": "#2E5A88", "text": "#F0EFD1"}];
+    // ===== Data (placeholder content — replace with real works) =====
   var DATA = {
     photos: [
       { title:"晨光中的高架桥", date:"29 MAY 2021", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ymubb4jXIokf6Jx6HRvcQWwwn9k", alt:"低角度晨光中的铁路高架桥", desc:"高架桥上方第一个温暖的小时，长长的影子还攥着夜色。", camera:"Leica Q2", lens:"Summilux 28 mm", focal:"28 mm", aperture:"f/2.8", shutter:"1/500 s", iso:"100" },
@@ -493,38 +459,48 @@
       { title:"香料静物", date:"22 SEP 2023", img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZXOCbcBdEoNJeUxPrn4c37GxnXd", alt:"摆着香料与碗的厨房木桌", desc:"一张厨房木桌，像一场关于深色木材与黄铜的习作。", camera:"Fujifilm X-T5", lens:"XF 35 mm", focal:"53 mm", aperture:"f/2.8", shutter:"1/90 s", iso:"250" }
     ],
     poems: [
-      { title:"电车站的雨", year:"2026", date:"2026-03-17", lines:[
-        "大雨落下之前，屋顶还留着最后一点暖意——",
-        "陌生人无言地共享它，",
-        "那几乎算得上一场交谈。",
-        "第三声铃响时，玻璃已经湿了，",
-        "没有人提起天气，",
-        "仿佛大声说出来，它就会留下来。"
-      ]},
-      { title:"暗处的叶子", year:"2025", date:"2025-09-06", lines:[
-        "栅栏后面的某个地方，叶子守着自己的光，",
-        "绿叠着绿，",
-        "并不要求被看见。",
-        "我凑近到能读懂它们的影子，",
-        "黑暗回报了这份好意：",
-        "它把我的名字念了回来。"
-      ]},
-      { title:"小巷，黄昏", year:"2025", date:"2025-06-21", lines:[
-        "影子比人先到。",
-        "我记下墙的角度，",
-        "记下光不肯原谅任何事物的样子。",
-        "一扇门开了，一幅窗帘动了，",
-        "小巷把两个版本都留了下来，",
-        "关于接下来发生的事。"
-      ]},
-      { title:"蓝色时刻", year:"2024", date:"2024-11-02", lines:[
-        "水下的一切都微微发光，",
-        "连本该沉下去的东西也是。",
-        "我把最暗的一帧留到最后。",
-        "水母像缓慢的灯笼一样经过，",
-        "蓝色在它们周围升起，",
-        "水面忘记了这一天。"
-      ]}
+      { title:"居屋", date:"2021-02-03", coll:"闲且志", genre:"古体诗", stanzas:[["冬光日益暖，绿物新意浓", "情路隐又现，重帘半阴阳", "温柔非吾乡，昆仑亦难料", "人心多变幻，还须自当强"]] },
+      { title:"千户苗寨行记", date:"2021-03-08", coll:"片景", genre:"古体诗", stanzas:[["山环水绕创祖业，木架石垒立峰巅", "芦笙曲单舞盘旋，银佩锵锵似涌泉", "拦门酒后透酣畅，酸汤鱼中味足鲜", "千户马灯黯星辰，万里远山笼青纱", "早春暖风意微熏，我欲同属花与鸭"]] },
+      { title:"望春", date:"2022-04-02", coll:"心潮", genre:"古体诗", stanzas:[["落英羡美人，青松赞英豪", "卫津望北洋，春日且悠长"]] },
+      { title:"念心", date:"2022-04-14", coll:"心潮", genre:"短句", stanzas:[["云海浩浩，绿茵莽莽", "不敌千里，细嗅余香", "落霞平色，湖水微茫", "唯有此心，赤诚滚烫"]] },
+      { title:"北洋园闲游", date:"2022-04-30", coll:"心潮", genre:"古体诗", stanzas:[["亭亭马莲花，灼灼耀光华", "梁祝幻紫仙，此番能合欢"]] },
+      { title:"料理海河边菜园", date:"2022-07-19", coll:"闲且志", genre:"古体诗", stanzas:[["一脉波涛两面城，三番寒暑四分田", "摩诘辋川作胜景，五柳南山笑清贫", "五瓜六茄长豆角，七虫八羊黑臂猿", "单车不惧晨归晚，要逐东君金轮边"]] },
+      { title:"天津大学清秋", date:"2022-10-23", coll:"心潮", genre:"古体诗", stanzas:[["清水清秋清琉璃，瀚海芦花总相宜", "日晷西斜江河去，光锥难逃眼前人"]] },
+      { title:"应李青欣留守学校", date:"2022-12-10", coll:"心潮", genre:"古体诗", stanzas:[["六载劳碌吞忍声，木兰也惭愧英雄", "新冠迟迟难违久，心力维坚持守中", "腿片油煎镀金泽，雪梨熬煮入红汤", "窄口一锅藏天地，敢笑凌烟非贤良"]] },
+      { title:"天津大学雨夜", date:"2023-07-28", coll:"片景", genre:"古体诗", stanzas:[["十万台风吹玉露，一豆电灯尽昏黄", "江河倾洒终有日，挥手难别酷暑天"]] },
+      { title:"金子组诗序", date:"2023-11-04", coll:"金子组诗", genre:"现代诗", stanzas:[["好久没写诗了", "一落笔", "便落在你的眉眼", "落在你痴痴的笑声里"], ["没有在博物馆见过秦的金器", "但周朝的民歌却仍在人间的田野里唱颂"], ["我每奉上一片薄薄的金子", "就附上一首短短的诗", "浅浅地念给你听", "念给历史与未来的天空", "人们会记住这颗叫金子的石头", "因为他有一首诗"], ["金元素来自超行星的爆炸", "跨越数亿光年的旅程", "遗散在地球", "绵延在山脉", "金子是有年龄的", "就像三叠纪、白垩纪和寒武纪"], ["金子是会老的", "就像小孩、青年和老人", "但诗不会", "诗永远年轻", "就像我对你的喜欢一样", "永远年轻"], ["金子可以被定义", "可以在周期表上排一个序号", "而诗只会被安放", "她四处游走", "以灵魂为伴"], ["我为你奉上一片薄薄的金子", "再附上一首短短的诗", "一个天长", "一个地久", "一个物质不灭", "一个历久弥新"], ["请收下这颗金子", "请听完这首诗", "他们两个将在这一刻", "拥有生命", "一个陪你变老", "一个永远年轻"]] },
+      { title:"金子组诗其一", date:"2024-02-10", coll:"金子组诗", genre:"现代诗", stanzas:[["我记得", "中山国有错金的虎豹", "我记得", "尼罗河有锻金的权杖"], ["哪怕是诸侯法老", "也没有力量", "把最黑的夜", "和最亮的光", "放在同一平面"], ["可是在我眼前", "黑金碰撞出你的颜色", "金玉嵌合成你的质地", "黑色的玉髓好像沉睡的秘宝", "金色的底座宛若神圣的殿堂"], ["几何的纹样", "彰显着你的法度", "一圈一圈的涟漪", "在你颈间环绕"], ["我记得", "大秦尚水，水德为黑", "我记得", "秦王收天下刀兵，铸以为金人十二"], ["迎着始皇的剑锋", "我看到了那个时代的黑金", "血战征伐", "冷酷威严"], ["循着你的光彩", "我看到了系佩在你身上的黑金", "严正熠丽", "脉脉生辉"], ["铁血与柔情", "黑玉与黄金", "一半是你", "一半有我"]] },
+      { title:"金子组诗其二", date:"2024-02-18", coll:"金子组诗", genre:"现代诗", stanzas:[["我是一枚方块", "却没有棱角", "宛如你下颌般温润"], ["躲过了繁复的錾刻", "只留下一片纯净", "熨帖在你的胸口"], ["那里是雪山的主坡", "细腻洁白", "明媚芬芳", "我休憩在这里", "不动不摇"], ["我看见有一双灼热的眸子", "牢牢地盯着这里", "胜过炎夏的赤阳"], ["我感觉你在融化", "我感觉你泛起春潮", "血脉和筋骨在贲张", "拉伸出岩石般的线条"], ["我是一枚方块", "唯有一身平实", "我不过方寸大小", "却熔铸万千情愫"], ["你有你的坦荡", "我有我的渴望"]] },
+      { title:"毕业之前", date:"2024-03-15", coll:"闲且志", genre:"现代诗", stanzas:[["暴风雨之前是平静", "我正处在这片平静之中", "我向暴风雨走去", "但是被困在这片平静之中", "这让我怀疑", "平静的背后是否真的存在暴风雨", "我在平静之中厉兵秣马", "我为现在的平静胆战心惊"], ["历史没有梯度", "就无从攀登或跌落回过去", "四周光滑", "这是命运筑起的囚牢", "现在是射向未来的一枝箭", "落地之前", "永远不知道会听到什么声响"], ["我在一片平静中跋涉", "我想砸碎这平静", "我想听一听暴风雨的呼吸", "就像绞刑架上的绳索", "架得好高好高", "拖得好长好长", "我在等绳子抻直", "把我从平静的大地上拉起"], ["似乎看到了狂风", "似乎吹到了暴雨", "风不要停", "雨不要歇", "我似乎看到了狂风暴雨之后", "还有另一片天空"], ["取我刀枪", "砺我韶光", "男儿到死心如铁", "看试手", "补天裂"]] },
+      { title:"金子组诗其三", date:"2024-07-31", coll:"金子组诗", genre:"现代诗", stanzas:[["你是一只蝴蝶", "金灿灿的鳞羽幻化出美妙的光彩", "你是要落在哪一朵郁金香的花蕊", "还是要眷顾哪一个女孩子的芬芳"], ["如果阳光可以累积", "你就是一万年的灿烂", "如果星辰可以汇聚", "你就是一亿颗的银河"], ["你垂在女孩的耳畔", "细语呢喃", "她向我微笑", "暖暖而又清凉", "我猜你肯定和她提起了", "夏天里奔流的溪河"], ["我和她开始欢闹", "开始拥抱，开始摩挲", "开始升华于美好", "你不惊不扰", "恪守忠诚"], ["看，我的手", "也化成了一只蝴蝶", "在她身上翻飞"], ["而她还闭着眼睛", "抚摸着你", "咯哩咯哩"]] },
+      { title:"陪李芮彤游西山步道神堂峪", date:"2024-08-26", coll:"闲且志", genre:"古体诗", stanzas:[["日晒上西山，遥望雁栖边", "神堂享天伦，范崎食虹鳟", "溯溪清凉河，归来小雨滴", "幼时少相见，而今再幼时"]] },
+      { title:"再见森林", date:"2024-10-03", coll:"闲且志", genre:"短句", stanzas:[["秋风凛凛，山水飘飘", "涮熟牛羊，再寄浮萍"]] },
+      { title:"橱窗秋", date:"2024-10-23", coll:"闲且志", genre:"现代诗", stanzas:[["绿叶变成了黄叶", "黄叶变成了落叶", "秋意浓", "霜飞冷", "树净枝空", "黄尘清水也如故", "徒生恨", "难消愁", "不下心头", "落叶翻飞立枝头"]] },
+      { title:"独行桦皮岭", date:"2024-11-30", coll:"闲且志", genre:"古体诗", stanzas:[["不畏幽黯轻试胆，昆仑大椿倚窗边", "功夫还须自身练，不在立夏在大寒"]] },
+      { title:"孟春圣泉山", date:"2025-03-21", coll:"片景", genre:"古体诗", stanzas:[["山中体微寒，我送春上山", "一骑紫龙来，漫天云霞开"]] },
+      { title:"骑行沙峪口水库", date:"2025-04-26", coll:"片景", genre:"古体诗", stanzas:[["天色朦朦远山痕，金乌倦倦水流青", "美丽乡村人不识，紫龙摆尾纵云巅"]] },
+      { title:"补记饮牛渠", date:"2025-09-27", coll:"闲且志", genre:"古体诗", stanzas:[["炎君极北又折南，飒飒秋风扯衣怀", "鲜柚难掩五谷香，半日劳车半日登", "硅板覆地摄骄阳，玉柱擎天伏长风", "新能天然不确定，谁知黄州非汴州"]] },
+      { title:"唱唱反调", date:"2025-11-14", coll:"心潮", genre:"现代诗", stanzas:[["你喜欢和我唱反调", "无来由，笑着说", "“我不，我就不”", "循规蹈矩被你带进了三十岁", "偏爱和我唱唱反调", "我哑然失笑", "拿你没有办法", "竟有一点儿喜欢上", "你唱反调时的执拗模样"], ["让我们一起唱唱反调", "峰回路转，否极泰来", "让我们一起唱唱反调", "没有防备，没有后果", "让我们一起唱唱反调", "平淡生活，荡出波折"]] },
+      { title:"急脾气", date:"2025-11-14", coll:"心潮", genre:"现代诗", stanzas:[["天堂制造是个急脾气", "斗转星移", "曹孟德是个急脾气", "快马加鞭", "今年的冬天是个急脾气", "骤然风雪", "你是个急脾气", "抢先表白", "我不是个急脾气", "只愿陪你久一点", "再久一点"]] },
+      { title:"我们的恋爱", date:"2025-11-28", coll:"心潮", genre:"现代诗", stanzas:[["地球围绕太阳旋转", "时间即轨迹", "我们两个", "一边吵吵闹闹", "一边打情骂俏", "一边绕太阳转了四圈"], ["万千风吹过", "无数粒子奔流", "一场大雪飘落"], ["卫津路模糊不见", "北洋园没有波浪", "学校终于成了历史", "青春的尾迹在你我生命刻下", "最后的真挚与澄澈"], ["恋爱没有终点", "火焰忽明忽暗", "怀春的花草一直发芽", "不老的心灵始终温热", "人间相信白头", "长路不嗟日暮"], ["我从身后抱紧你", "暖流叮咚", "芦荻摩挲", "轻抚你的发丝", "缠绕出一圈圈轨迹"]] },
+      { title:"金子组诗其四", date:"2025-12-05", coll:"金子组诗", genre:"现代诗", stanzas:[["知道如何开始", "却不知如何结束", "变化天然要求解释", "猜疑潜入缝隙", "索问接踵而至", "保持是一种美德", "停止是一种罪责", "我们都活在惯性里"], ["拖延涂抹出谎言", "冰川覆雪", "黄土冲沙", "难辞其咎"], ["葫芦结成串", "热切目光如霜剑", "遮住了", "万里山河", "珍馐美馔", "只落得", "红奁深处沉睡", "一生片刻春风"], ["手链的难产", "不是维系不住的下坠", "而是树叶翻飞", "迎接下一个季节的哨音", "关于未来", "我们终将考虑得更多", "唯有坦诚", "金子才不辱其纯粹"], ["爱情没有永远的标的物", "夏花飘零", "秋月凝噎", "体验方成世界", "回忆缀满星河", "愿与你", "观夏花，赏秋月", "睡大觉，养枝叶", "拼图画，吃茶饭"]] },
+      { title:"游香港两日有感", date:"2026-02-01", coll:"片景", genre:"古体诗", stanzas:[["山城共高低，赤色川不息", "太平瞰香江，雨露岂偏张", "五十信一诺，舞马不动摇", "前后互东风，上下皆周郎", "筋骨复强健，精神重振扬", "弹丸图大志，思量多北望"]] },
+      { title:"题四季桂", date:"2026-03-28", coll:"片景", genre:"古体诗", stanzas:[["送别冬风与暖房，错把春寒作秋阳", "两簇鹅黄沁人心，一株芬芳胜宋朝"]] },
+      { title:"订婚喜事", date:"2026-04-28", coll:"心潮", genre:"古体诗", stanzas:[["一纸红笺波纹漾，两颗心儿越大江", "风霜雪雨相守望，同舟从此亦同心"]] },
+      { title:"气味捕手", date:"2026-05-24", coll:"心潮", genre:"现代诗", stanzas:[["臭了", "你气呼呼地说"], ["世界上最敏锐的", "莫过于你的鼻子", "一摩尔的气味分子", "也逃不过你的嗅觉", "我叫苦不迭"], ["厨房的钢丝球", "厕所的马桶盖", "卧室的床单被罩", "一丝一缕", "你闻出来", "都成了沼气灶", "我赶紧冲进澡堂", "搓掉二斤泥"], ["香香的", "你一脸满足地说", "我的背张开", "飞行甲板一般", "你的鼻翼立起来了", "深吸一口", "双涡扇发动机轰鸣一声", "起飞"], ["气味的辨识能力", "很精妙", "是你情绪的底层编码", "让爱意更浓", "不对称", "成了你批判我的独家武器", "我只好束手就擒"], ["有时心焦", "有时心躁", "现在常常莞尔一笑", "气味捕手", "你说了算"], ["气味就像偷渡客", "眼睛能睁闭", "嘴巴能开合", "呼吸却无法停下来", "气味捕手", "你也很无奈", "你说了也不算"], ["一会儿香", "一会儿臭", "我只是咯咯笑", "就像马丁的早晨", "只要这份新鲜感", "还在"]] },
+      { title:"怀柔组诗序", date:"2026-05-26", coll:"怀柔组诗", genre:"现代诗", stanzas:[["远方是边疆", "星系之外", "大洋彼岸", "云贵川藏"], ["人迹罕至之处", "穷极了人类的勇气与想象", "金发碧眼之邦", "寄居蟹换了个蜗壳", "田园牧歌之地", "只裁剪下恬静与壮观的片段"], ["远方是冲动", "摆脱牵绊", "毅然决然", "一朵火花", "夜的泉眼", "灰积如山", "不熄不灭"], ["远方是脚下", "跋涉终有结束", "理想难免止步", "日出日落是逃不掉的基态", "远方是与当下的妥协", "远方是力量的微末", "远方无疑是你奋力一跃在地上的投影"], ["北京不是远方", "是一群群人一层层的折叠", "琉璃瓦辉光熠熠", "仿佛帝国消殒后散落的龙鳞", "钢铁水泥筑起庄严的竞技场", "地下穿梭如鼹鼠一般", "钻石的火彩洒满整片橱窗", "无休无止的消费", "将众人推上幻化的王座"], ["这不是远方", "北京之郊", "折叠的边缘", "燕山雾雨", "灯火星落", "有我的远方"]] },
+      { title:"北京出行", date:"2026-06-07", coll:"闲且志", genre:"现代诗", stanzas:[["出行之于北京", "犹如光速之于宇宙", "庞大的躯体", "神经残缺而迟缓", "南美雨林间穿梭的火蚁", "将生命安放于周折"], ["居住与生活", "无法平衡的两端", "在车厢的摇晃中震颤", "路途的钟表", "仿佛生命本该为此消耗", "地铁七上八下", "灯光抹平了白天黑夜", "车窗外的风景", "熟读春夏秋冬的轮转", "那颗杨树", "又高了两寸", "那个人", "又老了两岁"], ["天上的星宿", "对话也躲不过长久的沉默", "北京的友谊", "渡不过大兴到怀柔的天堑", "多少梦想", "折戟于第六道环线", "多少资源", "封闭在早已拆毁的城墙"], ["哪里有座天空的浮岛", "让大地不再奔走", "让光阴静水深流", "或许从来都是奢求", "连接本来有其极限", "世上才存在珍贵"], ["在北京", "不见是默契", "不散是怀念", "一遍一遍", "终会习惯", "毕竟邻居", "现在也鲜有交谈"]] },
+      { title:"怀柔组诗其一", date:"2026-06-07", coll:"怀柔组诗", genre:"现代诗", stanzas:[["远古的风", "吹皱了群山", "恐龙骨骼的灰色", "遮盖在原始森林的冰川", "欢快的河水冲出沟壑", "烽火台上的茅草不停招手"], ["湖边的小城", "山水勾勒出轮廓", "细长的街道", "缓缓地走", "新翻的土地", "褐色裸露", "陌生的面孔", "无人在意"], ["春寒还未消退", "小树在规划未来的枝叶", "可是", "白雪会化成泥泞", "花开等不到引信", "风霜刻蚀下脉络", "艳阳撑起了亭盖", "一团云彩飘过", "是雨露亦或雷霆"], ["卸下的包袱", "会重新背负", "一座山", "种满名为念头的花草", "风吹过", "是心动", "难抉择", "我与我周旋久"], ["吹飞一捧泡沫", "光线恣意灿烂", "外壳一触即破", "曾经的期许", "断壁残垣", "孤帆梦影", "檐下数雨滴落", "江海无路", "如何寄余生"], ["人境尚可结庐", "远方亦不避世", "小树想象的模样", "总是向上"]] },
+      { title:"金子组诗其五", date:"2026-06-24", coll:"金子组诗", genre:"现代诗", stanzas:[["一只大鸟", "行走在雷鸣的雨夜", "紫色的天空", "闪电显影出心迹", "殷商青铜的铭刻", "朴拙的线条勾勒", "一堆篝火", "跳着扑朔的舞蹈", "古老的传说", "都长着美丽的翅膀"], ["一只大鸟", "栖身在梧桐树枝上", "青色的树皮", "宛若稚气未脱的水底", "叶片手掌轻抚", "王权俯首", "兆民仰颂", "羽毛从天上落入人间"], ["一只大鸟", "小时候很小", "杂货院里欢跳", "华北平原高楼幢幢", "多少人声喧闹", "火车来来往往", "风也凉爽", "雨也凄厉", "大鸟振翅", "尘沙鼓鼓"], ["一只大鸟", "三十年恍然而过", "漳水横流", "周原莽莽", "渤海翻腾", "燕山沉醉", "大鸟飞了三十年", "三十岁的大鸟", "还是只小鸟"], ["一只大鸟", "轻啄手指", "温热的金色", "是凝固的春光", "在指间环绕", "盼她飞翔", "望她归巢", "大鸟嘤咛", "系定少女的心潮"]] },
+      { title:"金子组诗其六", date:"2026-06-24", coll:"金子组诗", genre:"现代诗", stanzas:[["精致还有精巧", "细节还有细腻", "树枝还有树梢", "花朵还有花蜜"], ["匠人的手艺啊", "纤毫毕现", "金器的方寸山下", "谁能坐怀不乱", "欲望是座冰山", "自己都看不清", "黝黑的水面下", "我在哪"], ["喜欢是道屏障", "消费必须得到释放", "飞鱼钻进卵壳", "新生与死亡相互缠绕", "睡袋的悖论", "一遍遍重演", "占据的冲动让我们被冲动所占据"], ["玲珑的雕琢", "攀比的烈焰", "一寸一寸", "吞没了咽喉", "攥紧了眼神", "气息乱了", "神志蒙了", "彗星撞上地球", "不买不行了"], ["金刚杵", "金葫芦", "翠蝴蝶", "我也喜欢", "从零到一", "是美好的尝试", "从一到三", "新西兰的预算要用尽", "从三到十", "闺蜜竟是敌蜜"], ["还金子以纯粹", "还真心以赤裸", "短短的树枝", "不再快乐", "短短的树枝", "依然快乐"]] },
+      { title:"怀柔组诗其二", date:"2026-06-27", coll:"怀柔组诗", genre:"现代诗", stanzas:[["山里是凉的", "小飞虫扑在脸上", "树叶簌簌作响", "溪水瘦成细腰", "漂荡着碎的闪光"], ["山里是深的", "路很狭长", "像寄生蜂的尾刺", "烟很恋家", "盘旋在屋顶", "几口水塘", "注视着外来客"], ["山里是闲的", "大爷敞着怀", "竹笠盖在肚皮", "扑克牌桌架起", "大槐树下乘凉", "时间渗进岩石", "天色浸染成灰"], ["这里的山是无名的", "没有磅礴的主峰", "没有鲜活的传说", "低矮地汇聚", "宽广地铺毫", "只要你愿意", "你可以为每座山取一个名字", "如果你愿意", "你可以记住这里的每一个人"], ["这里的山是年青的", "地质时期的构造", "却比故宫的砖瓦", "更让人亲近", "自然的永远年青", "人工的却总是崭新或老旧"], ["这里的山是常来的", "山里山外", "世界很大", "山上山下", "生根发芽"]] },
+      { title:"怀柔组诗其三", date:"2026-09-09", coll:"怀柔组诗", genre:"现代诗", stanzas:[["一颗石头击破池面", "水花飞溅", "只在一瞬", "波纹荡漾", "片刻而已", "绿静春深", "年复一年", "石头披上青苔", "把自己装扮成地基", "下沉时的气泡", "是他最后吐露的心事"], ["一只白鹭降落在北极的松林", "他怀揣着冰盖消融的秘密", "北极熊上岸翻开垃圾桶", "琴海豹沾满了污泥", "遥远的地平线传来货轮的汽笛", "新的航线似乎在不久的将来开辟", "远离江南水乡的温热", "那里乌鹊成群", "而这里只有松针和冻土", "白鹭在松树的塔尖上漫步", "筑巢", "看雪", "展翅", "等春风"], ["一把火", "想烧天上的云", "爬上最高的山", "搭上最劲的风", "山不动", "风飞扬", "火不见"], ["一切都烟消云散了吗", "石头望见过成队的白鹭", "白鹭在绚烂的极光中起舞", "火烧云从来都是光线的魔术", "一切皆定", "一切未定"]] },
+      { title:"入秋", date:"2026-09-09", coll:"闲且志", genre:"古体诗", stanzas:[["长空卷云是风痕，廓然一气宇宙清", "蟋蟀入室小手指，紫薇门前细细开", "亿年沧海层积山，成人却在离别间", "怀柔辞梦觅寒衣，何系小舟念桑榆"]] },
+      { title:"领地", date:"2026-09-17", coll:"心潮", genre:"现代诗", stanzas:[["去去去", "你摆摆手", "哨声短促而尖利"], ["红被褥将床面分成两半", "天然的界限", "经纬度一样的切割"], ["蜷缩在一条边", "感叹智利的广阔", "歆羡越南的宽博"], ["你撑开双手双脚", "划船", "勾勒出领海的基线", "外面还有十二海里的警戒"], ["掖好被角", "绷直了腿和胳膊", "挂谷定理", "我就是木棍儿"]] },
+      { title:"膝盖扭伤", date:"2026-11-04", coll:"闲且志", genre:"现代诗", stanzas:[["时间是恐惧的酵素", "一滴一滴渗进骨头里", "韧带撕裂如瓜瓤", "咔咔嚓嚓如石舂", "我被困在原地", "低声呜咽"], ["膏药图个安慰", "腿毛粘连殆尽", "活络油搓出热量", "想象药效如沸水般激烈", "剖不开", "看不见", "心慌张", "膝盖治疗时你坚强如壁垒", "受伤时你却脆弱如蛋壳", "无可奈何"], ["理疗太远麻烦", "难以为继", "艾草箱炙烤浸布", "四面漏风", "居家盐袋也是热敷", "沉重裹住"], ["氨糖开始吃第二疗程", "爬山的心始终躁动", "小跑却还是磕磕绊绊", "深蹲一直发麻", "心也渐渐发麻", "得过且过"], ["马上入冬了", "继续等待", "继续加热", "继续计划"]] },
+      { title:"白雾", date:"2026-11-15", coll:"闲且志", genre:"古体诗", stanzas:[["秋草曲蔓蔓，青苗匍匐低", "亭午日光微，一片太虚境", "天地无影踪，上下尽浑浊", "白雾锁青龙，银蛇空盘桓", "树净落飞鸟，黄叶已凋零", "屋檐浮寂寞，铁塔隐足下", "我不见苍穹，何从振羽翮", "展手空练舞，我自成东风", "涤荡四宇内，澄清八荒外", "于今久徘徊，凭阑怎面北"]] },
+      { title:"红色", date:"2026-11-17", coll:"心潮", genre:"现代诗", stanzas:[["满眼都是红色", "最强烈的情绪", "被公开且坚定地展示"], ["红色是宣言", "彰显亲密关系的缔结", "红色是心悸", "安抚远眺未来的不安", "红色是蠢蠢欲动", "针灸老朽昏沉的神经"], ["找地方贴起来吧", "衣柜、门窗和墙面", "花盆、枝杈和眉梢", "还有空条承太郎", "猛男又如何", "也要给我道喜！"], ["宇宙有红色吗", "红矮星或许是", "超行星爆炸或许是", "宇宙在膨胀", "时间在远离", "红色是一颗颗星球在挥手告别"], ["红色会熄灭吗", "那将是遥远的故事", "铜铁炉中翻火焰", "硅晶片里薄雕虫", "走过了铁与血的青年", "在塑料和互联网的当代沉湎", "公共空间被多巴胺消磨", "红色是人类抛弃的儿童玩具"], ["我满眼都是红色", "红色不会消亡", "红色是庄严的殿堂", "火炬在奥林匹斯山下传递", "红旗在人群中高高飘扬", "我爱的人和我并肩站立", "只要还有高尚", "就会有红色"], ["看吧", "这是我们的红色", "一屋子的红色", "一身的红色"]] },
+      { title:"空闲", date:"2026-11-25", coll:"闲且志", genre:"现代诗", stanzas:[["日子没有空的", "都会被填满", "不是忙碌的脚步", "就是翩飞的思绪"], ["拖着懒散的睫毛", "空闲也是一种填充物", "表面坐禅入定", "神经信号响个不停", "颦蹙之间", "枕头团成球", "翻来覆去", "睡衣褪了一地", "像零落的花朵", "躺在羊毛圈绕成的地毯上", "手指肚缠住", "素面朝天", "有限身放不下无限心"], ["赋闲很难说是一种选择", "墙角的天竺葵不再冒芽", "木架上的椒草如烧蚀过的火柴棍儿", "现在是冬天了", "万物萧寂", "昼短夜长", "是谁劫持走了太阳", "是谁偷渡了光阴", "造物给予我的", "呼吸、跳跃与思考", "与世俯仰", "无所牵累"], ["东晋的悲歌鸣响在每一个时代", "士人的空闲笼罩着血色的迷雾", "竹林里长啸", "空空荡荡", "日暮下驾车", "满载着哭泪", "问我平生志向", "头面闷痒", "性好老庄"], ["空闲的日子", "荒草飞舞", "古语云", "户枢不蠹", "流水不腐", "人总是要动的", "不动就会腐烂", "没有人想把日子停下来", "日子也停不下来", "饮一杯发冷的茶吧", "苦涩得让人打颤", "荣进之心犹在", "千金马骨不存", "继续清闲吧", "做些自己的事儿"], ["奔忙总在浪潮裹挟之中", "难见本心", "空闲却如炙手山药", "不可久持", "养只猫咪或是狗崽", "莳弄几盆泥土还有花草", "生机盎然", "博自己一笑", "气象预报一直不准", "哪里下雨要等候敕令", "不想去猜"]] }
     ],
     projects: [
       { title:"田野札记", year:"2026", body:[
@@ -560,8 +536,11 @@
       { id:3, title:"静物", desc:"桌子、香料与被按住不动的物件。", photos:[3] }
     ],
     poemCollections: [
-      { id:1, title:"城市诗章", desc:"沿着街道、电车站与黄昏写下的自由诗。", poems:[0,2] },
-      { id:2, title:"安静时辰", desc:"从自然、水面与蓝色时刻留下的抒情与意象。", poems:[1,3] }
+      { id:1, title:"闲且志", poems:[0, 5, 12, 14, 15, 16, 17, 20, 30, 36, 38, 39, 41] },
+      { id:2, title:"片景", poems:[1, 8, 18, 19, 25, 26] },
+      { id:3, title:"心潮", poems:[2, 3, 4, 6, 7, 21, 22, 23, 27, 28, 37, 40] },
+      { id:4, title:"金子组诗", poems:[9, 10, 11, 13, 24, 32, 33] },
+      { id:5, title:"怀柔组诗", poems:[29, 31, 34, 35] }
     ],
     equipment: {
       cameras: [
@@ -628,8 +607,9 @@
 
   function renderPoem(i){
     var d = DATA.poems[i]; if(!d) return null;
-    var lines = d.lines.map(function(l, idx){
-      return '<span class="' + (idx % 3 === 0 ? 'stanza' : '') + '">' + esc(l) + '</span>';
+    var blocks = d.stanzas.map(function(st, si){
+      var lines = st.map(function(l){ return '<span>' + esc(l) + '</span>'; }).join('');
+      return '<div class="pd-stanza' + (si === 0 ? '' : ' break') + '">' + lines + '</div>';
     }).join('');
     var ar = sideArrows('poem', i, DATA.poems.length);
     return '<article class="detail">'
@@ -637,9 +617,10 @@
       + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
       + '<div class="poem-detail">'
       + ar.prev + ar.next
-      + '<div class="pd-meta"><span>' + formatPoemDate(d.date) + '</span></div>'
+      + '<div class="pd-meta"><span>' + formatPoemDate(d.date) + '</span>'
+      + '<span>' + esc(d.coll) + '</span></div>'
       + '<h1>' + esc(d.title) + '</h1>'
-      + '<div class="pd-body">' + lines + '</div>'
+      + '<div class="pd-body ' + (d.genre === '现代诗' ? 'modern' : 'tight') + '">' + blocks + '</div>'
       + '</div></article>';
   }
 
@@ -844,17 +825,20 @@
   }
 
   function poemCardHtml(d, i){
-    var theme = poemCardTheme(POEM_COLORS[i % POEM_COLORS.length]);
+    var theme = POEM_CARD_THEMES[i];
+    var first = d.stanzas[0] || [];
+    var exLines = first.slice(0, 2).map(function(l){ return '<span class="pc-line">' + esc(l) + '</span>'; }).join('');
     return '<a class="poem-card" style="background:' + theme.bg + ';color:' + theme.text + '" href="#/poem/' + (i+1) + '">'
       + '<span class="pc-meta" style="color:' + theme.text + '"><span>' + formatPoemDate(d.date) + '</span></span>'
       + '<span class="pc-title">' + esc(d.title) + '</span>'
-      + '<span class="pc-excerpt">' + esc(d.lines[0]) + ' ' + esc(d.lines[1]) + '</span></a>';
+      + '<span class="pc-excerpt">' + exLines + '</span></a>';
   }
 
   function renderPoemList(){
     var items = DATA.poems.map(poemCardHtml).join('');
     var actions = '<div class="detail-actions">'
       + '<a href="#/poem-collections">' + bi('合集','Collections') + '</a>'
+      + '<a href="#/genres">' + bi('体裁','Genre') + '</a>'
       + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>';
     return '<article class="detail">'
       + '<div class="detail-top"><a class="detail-back" href="#/">← ' + bi('首页','Home') + '</a>' + actions + '</div>'
@@ -868,24 +852,17 @@
     'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BGB9bf76EowfdDxrBPDcId6snKe',
     'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X0F0bbmAoo5xZlxcFeVcfZkjnLf',
     'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/COJeb0ByfoDmnVxGEfycKc3FnDb',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KPTVbWiJdoqi7px6224cwannnKb',
     'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BN7WbOkg5oGpUjx22r8ciUPRntg',
     'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ShUeblZJboo48cxUMrGcLEZtnCe',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NVCHb1wJBo8MKDxyoA5c7pv4nNc',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CmzGb8pzloOTJQx72OicN9HJnDf',
     'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IQwfbWtPMo8bQjxSpfHcmNGWn3b',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TOMcbK3H1orUdsxjusAcwQCTn3f',
     'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZQoGbMOpPozioPxZhFmcbGbLnJd',
     'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NC5DbdSBDooGYpximvjclWwZn1b',
     'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EkP0bhE2moZvcIxEA7ccZUslnpe',
     'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TAdNb2CcMo4WtPxbSLPcRwPRntf',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VpLubLiXSoZCPzx7TfOc6fXunlb',
     'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QTfpbvyn1ody9FxhTcWc87s2nTb',
     'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Lp2GbAuZlok31CxtQnIcVeXRnUb',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y7AmbWiP2oWuMfxrvQ9cAMqKnBb',
-    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OxS5bMjuYoSuXqxpAdnciSqgnQf'
   ];
-  var VCOLL_STORE_KEY = 'vcoll.assignment.v1';
+  var VCOLL_STORE_KEY = 'vcoll.assignment.v2';
   function readCoverStore(){
     try { return JSON.parse(localStorage.getItem(VCOLL_STORE_KEY)) || {}; }
     catch(e){ return {}; }
@@ -933,6 +910,66 @@
       + '<div class="detail-top"><a class="detail-back" href="#/poem-collections">← ' + bi('合集','Collections') + '</a>'
       + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
       + '<h2 class="list-title">' + esc(c.title) + '</h2>'
+      + '<div class="poem-cards" style="margin-top:1.2rem">' + cards + '</div></article>';
+  }
+
+  var GENRE_ORDER = ['现代诗', '古体诗', '短句'];
+  function genreOrder(){
+    return GENRE_ORDER.slice();
+  }
+
+  var ANIMAL_COVERS = [
+    'assets/animals/bear.png',
+    'assets/animals/elephant.png',
+    'assets/animals/lion.png',
+    'assets/animals/penguin.png'
+  ];
+  var GENRE_STORE_KEY = 'genre.assignment.v2';
+  function readGenreStore(){
+    try { return JSON.parse(localStorage.getItem(GENRE_STORE_KEY)) || {}; }
+    catch(e){ return {}; }
+  }
+  function writeGenreStore(store){
+    try { localStorage.setItem(GENRE_STORE_KEY, JSON.stringify(store)); }
+    catch(e){ /* 内存生效 */ }
+  }
+  function genreCovers(){
+    var store = readGenreStore(), changed = false, used = {};
+    Object.keys(store).forEach(function(k){ used[store[k]] = true; });
+    genreOrder().forEach(function(g){
+      if(store[g] && ANIMAL_COVERS.indexOf(store[g]) !== -1){ return; }
+      var pool = ANIMAL_COVERS.filter(function(u){ return !used[u]; });
+      if(!pool.length){ pool = ANIMAL_COVERS.slice(); }
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      store[g] = pick; used[pick] = true; changed = true;
+    });
+    if(changed) writeGenreStore(store);
+    return store;
+  }
+
+  function renderGenres(){
+    var assignment = genreCovers();
+    var cards = genreOrder().map(function(g){
+      var cover = assignment[g];
+      return '<a class="agoll-card" href="#/genre/' + encodeURIComponent(g) + '">'
+        + '<span class="agoll-cover"><img src="' + cover + '" alt="' + esc(g) + ' 动物图标"></span>'
+        + '<span class="agoll-title">' + esc(g) + '</span></a>';
+    }).join('');
+    return '<article class="detail">'
+      + '<div class="detail-top"><a class="detail-back" href="#/poems">← ' + bi('诗歌','Poetry') + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
+      + '<h2 class="list-title">' + bi('体裁','Genre') + '</h2>'
+      + '<div class="agoll-grid">' + cards + '</div></article>';
+  }
+  function renderGenre(name){
+    var g = decodeURIComponent(name);
+    var cards = DATA.poems.map(function(d, i){ return { d: d, i: i }; })
+      .filter(function(x){ return x.d.genre === g; })
+      .map(function(x){ return poemCardHtml(x.d, x.i); }).join('');
+    return '<article class="detail">'
+      + '<div class="detail-top"><a class="detail-back" href="#/genres">← ' + bi('体裁','Genre') + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
+      + '<h2 class="list-title">' + esc(g) + '</h2>'
       + '<div class="poem-cards" style="margin-top:1.2rem">' + cards + '</div></article>';
   }
 
@@ -1006,6 +1043,21 @@
       window.scrollTo(0, 0);
       return;
     }
+    if(h === '#/genres'){
+      home.hidden = true;
+      detail.hidden = false;
+      detail.innerHTML = renderGenres();
+      window.scrollTo(0, 0);
+      return;
+    }
+    var gm2 = h.match(/^#\/genre\/(.+)$/);
+    if(gm2){
+      home.hidden = true;
+      detail.hidden = false;
+      detail.innerHTML = renderGenre(gm2[1]);
+      window.scrollTo(0, 0);
+      return;
+    }
     var lm = h.match(/^#\/(photos|poems|projects|notes|collections|equipment)$/);
     if(lm){
       home.hidden = true;
@@ -1036,6 +1088,12 @@
     window.scrollTo(0, 0);
   }
 
+  document.addEventListener('keydown', function(e){
+    if(/^#\/(poem|photo)\/\d+/.test(location.hash) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')){
+      var a = document.querySelector('a.side-arrow.' + (e.key === 'ArrowLeft' ? 'prev' : 'next'));
+      if(a){ e.preventDefault(); a.click(); }
+    }
+  });
   window.addEventListener('hashchange', route);
   window.addEventListener('DOMContentLoaded', route);
 

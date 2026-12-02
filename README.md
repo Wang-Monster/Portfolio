@@ -8,7 +8,9 @@
 .
 ├── index.html              # 发布入口，全部逻辑与样式内联
 ├── assets/
-│   └── covers/             # 21 张唱片封面母版（1000×1000 透明 PNG）
+│   ├── covers/             # 唱片封面母版（1000×1000 透明 PNG）
+│   ├── animals/            # 体裁动物图标（1000×1000 透明 PNG；raw/ 存原图）
+│   └── colors/             # 卡片配色参考表与色库备份
 ├── tests/
 │   ├── smoke-test.js       # 渲染/数据/CSS 断言
 │   └── route-test.js       # 路由断言
@@ -56,6 +58,7 @@ lark-cli apps +release-get --app-id app_17k1z2gkep6 --release-id <上一步返�
 ## 关键实现备注
 
 - 诗歌卡片色库：758 个中国传统色，`poemCardTheme(bg)` 按 WCAG 对比度（≥4.5）自动生成文字色。
-- 诗歌合集封面：进入页面时洗牌随机分配，结果写入 `localStorage`（键 `vcoll.assignment.v1`），首次分配后固定且不重复。
+- 诗歌合集封面：进入页面时洗牌随机分配，结果写入 `localStorage`（键 `vcoll.assignment.v2`），首次分配后固定且不重复。
+- 体裁动物图标：同样随机分配且不重复，结果写入 `localStorage`（键 `genre.assignment.v2`），hover 显示体裁名称；体裁固定按现代诗、古体诗、短句排列。
 - 日历：4:5 格子，无照片日显示日期，首尾空缺格用斜线补齐；封面图等比 contain 并留内边距。
 - 占位内容：照片、诗歌日期、合集归类等为占位素材，真实内容直接在 `index.html` 的 `DATA` 中替换。

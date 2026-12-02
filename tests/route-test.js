@@ -23,8 +23,10 @@ function run(hash, mustInclude, label){
   if(!ok) failures++;
 }
 run('#/poem-collections', 'vcoll-grid', 'route poem collections list');
-run('#/poem-collection/1', '城市诗章', 'route poem collection 1');
-run('#/poem-collection/2', '安静时辰', 'route poem collection 2');
+run('#/poem-collection/1', '闲且志', 'route poem collection 1');
+run('#/poem-collection/5', '怀柔组诗', 'route poem collection 5');
+run('#/genres', 'agoll-grid', 'route genre list');
+run('#/genre/' + encodeURIComponent('现代诗'), '现代诗', 'route genre detail');
 run('#/poems', '全部诗歌', 'route poem list');
 run('#/poem/1', 'pd-body', 'route poem detail');
 

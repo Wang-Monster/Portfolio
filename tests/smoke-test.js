@@ -22,26 +22,35 @@ function check(name, cond, extra){
   else console.log('ok: ' + name);
 }
 
-// 1. Poem list contains Collections action
+// 1. Poem list contains Collections and Genre actions
 const pl = renderPoemList();
 check('poem list has Collections link', pl.includes('#/poem-collections'));
+check('poem list has Genre link', pl.includes('#/genres'));
 check('poem list has Chinese title', pl.includes('全部诗歌'));
 
 // 2. Poem collections list
 const pcl = renderPoemCollections();
-check('poem collections renders 2 cards', (pcl.match(/vcoll-card/g)||[]).length === 2);
+check('poem collections renders 5 cards', (pcl.match(/vcoll-card/g)||[]).length === 5);
 check('poem collections links to #/poem-collection/1', pcl.includes('#/poem-collection/1'));
-check('poem collection covers are vinyl pngs', (pcl.match(/all_by_mount_point/g)||[]).length === 2);
+check('poem collection covers are vinyl urls', (pcl.match(/all_by_mount_point/g)||[]).length === 5);
 check('poem collection cards hide poem count', !pcl.includes('首诗'));
-check('vinyl cover library has 21 covers', VINYL_COVERS.length === 21);
-check('vinyl covers unique', new Set(VINYL_COVERS).size === 21);
+check('vinyl cover library has 14 covers', VINYL_COVERS.length === 14);
+check('vinyl covers unique', new Set(VINYL_COVERS).size === 14);
 
 // 3. Poem collection detail
 const pcd = renderPoemCollection(1);
-check('poem collection 1 has 2 poem cards', (pcd.match(/class="poem-card"/g)||[]).length === 2);
+check('poem collection 1 has 13 poem cards', (pcd.match(/class="poem-card"/g)||[]).length === 13);
 check('poem collection 1 back link', pcd.includes('#/poem-collections'));
-check('poem collection 2 not null', renderPoemCollection(2) !== null);
+check('poem collection 5 not null', renderPoemCollection(5) !== null);
 check('poem collection 99 is null', renderPoemCollection(99) === null);
+
+// 3b. Genre pages
+const gl = renderGenres();
+check('genre list renders 3 cards', (gl.match(/agoll-card/g)||[]).length === 3);
+check('genre animal covers unique', new Set(Object.values(genreCovers())).size === 3);
+check('genre detail 现代诗 has 22 cards', (renderGenre('现代诗').match(/class="poem-card"/g)||[]).length === 22);
+check('genre detail 古体诗 has 18 cards', (renderGenre('古体诗').match(/class="poem-card"/g)||[]).length === 18);
+check('genre detail 短句 has 2 cards', (renderGenre('短句').match(/class="poem-card"/g)||[]).length === 2);
 
 // 4. Poem detail: arrows inside centered poem-detail, no old pager/side-stage
 const pd = renderPoem(2);
