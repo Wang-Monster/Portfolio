@@ -118,6 +118,11 @@
   .detail-back,.detail-close{font-family:var(--font-mono);font-size:.8rem;color:var(--muted)}
   .detail-back:hover,.detail-close:hover{color:var(--ink)}
   .list-title{font-size:.95rem;font-weight:700;letter-spacing:.01em;margin-bottom:1.2rem}
+  .title-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
+  .title-row .list-title{margin-bottom:0}
+  .sort-toggle{font-family:var(--font-mono);font-size:.95rem;line-height:1;background:none;border:0;padding:0;display:inline-flex;align-items:center;gap:.25rem;cursor:pointer;white-space:nowrap}
+  .sort-arrow{color:var(--rule);transition:color .2s ease}
+  .sort-toggle.is-desc .sort-up,.sort-toggle.is-asc .sort-down{color:var(--muted)}
   .detail-actions{display:flex;align-items:center;gap:1.1rem;font-family:var(--font-mono);font-size:.8rem}
   .detail-actions a{color:var(--muted);transition:color .15s}
   .detail-actions a:hover{color:var(--ink)}
@@ -299,6 +304,16 @@
       </div>
       <ul class="fade-list" id="home-poem-list">
         <li>
+          <a class="row poem" href="#/poem/43">
+            <span class="year">2026年12月2日</span>
+            <span class="body">
+              <span class="title">吾妻</span>
+              <span class="excerpt">一双明眸晴雨天，万亿光年刹那间／滨海无风荡波漾，淅沥小雨夜无声</span>
+            </span>
+            <span class="arrow">↗</span>
+          </a>
+        </li>
+        <li>
           <a class="row poem" href="#/poem/42">
             <span class="year">2026年11月25日</span>
             <span class="body">
@@ -314,16 +329,6 @@
             <span class="body">
               <span class="title">红色</span>
               <span class="excerpt">满眼都是红色／最强烈的情绪</span>
-            </span>
-            <span class="arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="row poem" href="#/poem/40">
-            <span class="year">2026年11月15日</span>
-            <span class="body">
-              <span class="title">白雾</span>
-              <span class="excerpt">秋草曲蔓蔓，青苗匍匐低／亭午日光微，一片太虚境</span>
             </span>
             <span class="arrow">↗</span>
           </a>
@@ -449,7 +454,7 @@
 
 
 <script>
-  var POEM_CARD_THEMES = [{"bg": "#F1FAEE", "text": "#E63946"}, {"bg": "#ADC9FF", "text": "#16365B"}, {"bg": "#3A1D9B", "text": "#DDDAE7"}, {"bg": "#7E1671", "text": "#CBF6D0"}, {"bg": "#013E75", "text": "#FFFBF0"}, {"bg": "#7FA921", "text": "#E2E1E6"}, {"bg": "#423F3D", "text": "#E2E1E6"}, {"bg": "#358712", "text": "#D8E4E1"}, {"bg": "#0D5E3A", "text": "#F8C9DE"}, {"bg": "#7C1823", "text": "#CCE6F5"}, {"bg": "#254836", "text": "#ECD88E"}, {"bg": "#457B9D", "text": "#F1FAEE"}, {"bg": "#E4EEE6", "text": "#1F4433"}, {"bg": "#E84B3B", "text": "#F5C51B"}, {"bg": "#492563", "text": "#E3C3FA"}, {"bg": "#815C94", "text": "#DEF2EC"}, {"bg": "#312C45", "text": "#B6F884"}, {"bg": "#11659A", "text": "#F9F2C8"}, {"bg": "#0B1026", "text": "#F1D0D6"}, {"bg": "#A6522C", "text": "#CFF2EC"}, {"bg": "#1177B0", "text": "#FCF8E3"}, {"bg": "#867E76", "text": "#000000"}, {"bg": "#4B0082", "text": "#C6FAE5"}, {"bg": "#352978", "text": "#C3F894"}, {"bg": "#BF3553", "text": "#DBEEF5"}, {"bg": "#D0DDD8", "text": "#079735"}, {"bg": "#A99563", "text": "#FCF5E2"}, {"bg": "#96EE5F", "text": "#974050"}, {"bg": "#02386D", "text": "#CDDBEB"}, {"bg": "#0F3A5B", "text": "#D7DEF4"}, {"bg": "#D3D6DB", "text": "#6347C8"}, {"bg": "#FF8A00", "text": "#373A3E"}, {"bg": "#2E5A6F", "text": "#EEE9D3"}, {"bg": "#E63946", "text": "#F1FAEE"}, {"bg": "#7C5AF0", "text": "#FF7B32"}, {"bg": "#FFD65A", "text": "#F04B38"}, {"bg": "#6F0A40", "text": "#C2EF57"}, {"bg": "#6D0A11", "text": "#FEF164"}, {"bg": "#D6E4E4", "text": "#160BB3"}, {"bg": "#68B53B", "text": "#3E5FD8"}, {"bg": "#826B48", "text": "#E9F5F7"}, {"bg": "#2E5A88", "text": "#F0EFD1"}];
+  var POEM_CARD_THEMES = [{"bg": "#F1FAEE", "text": "#E63946"}, {"bg": "#ADC9FF", "text": "#16365B"}, {"bg": "#3A1D9B", "text": "#DDDAE7"}, {"bg": "#7E1671", "text": "#CBF6D0"}, {"bg": "#013E75", "text": "#FFFBF0"}, {"bg": "#7FA921", "text": "#E2E1E6"}, {"bg": "#423F3D", "text": "#E2E1E6"}, {"bg": "#358712", "text": "#D8E4E1"}, {"bg": "#0D5E3A", "text": "#F8C9DE"}, {"bg": "#7C1823", "text": "#CCE6F5"}, {"bg": "#254836", "text": "#ECD88E"}, {"bg": "#457B9D", "text": "#F1FAEE"}, {"bg": "#E4EEE6", "text": "#1F4433"}, {"bg": "#E84B3B", "text": "#F5C51B"}, {"bg": "#492563", "text": "#E3C3FA"}, {"bg": "#815C94", "text": "#DEF2EC"}, {"bg": "#312C45", "text": "#B6F884"}, {"bg": "#11659A", "text": "#F9F2C8"}, {"bg": "#0B1026", "text": "#F1D0D6"}, {"bg": "#A6522C", "text": "#CFF2EC"}, {"bg": "#1177B0", "text": "#FCF8E3"}, {"bg": "#867E76", "text": "#000000"}, {"bg": "#4B0082", "text": "#C6FAE5"}, {"bg": "#352978", "text": "#C3F894"}, {"bg": "#BF3553", "text": "#DBEEF5"}, {"bg": "#D0DDD8", "text": "#079735"}, {"bg": "#A99563", "text": "#FCF5E2"}, {"bg": "#96EE5F", "text": "#974050"}, {"bg": "#02386D", "text": "#CDDBEB"}, {"bg": "#0F3A5B", "text": "#D7DEF4"}, {"bg": "#D3D6DB", "text": "#6347C8"}, {"bg": "#FF8A00", "text": "#373A3E"}, {"bg": "#2E5A6F", "text": "#EEE9D3"}, {"bg": "#E63946", "text": "#F1FAEE"}, {"bg": "#7C5AF0", "text": "#FF7B32"}, {"bg": "#FFD65A", "text": "#F04B38"}, {"bg": "#6F0A40", "text": "#C2EF57"}, {"bg": "#6D0A11", "text": "#FEF164"}, {"bg": "#D6E4E4", "text": "#160BB3"}, {"bg": "#68B53B", "text": "#3E5FD8"}, {"bg": "#826B48", "text": "#E9F5F7"}, {"bg": "#2E5A88", "text": "#F0EFD1"}, {"bg": "#E5DEDE", "text": "#741D3C"}];
     // ===== Data (placeholder content — replace with real works) =====
   var DATA = {
     photos: [
@@ -500,7 +505,8 @@
       { title:"膝盖扭伤", date:"2026-11-04", coll:"闲且志", genre:"现代诗", stanzas:[["时间是恐惧的酵素", "一滴一滴渗进骨头里", "韧带撕裂如瓜瓤", "咔咔嚓嚓如石舂", "我被困在原地", "低声呜咽"], ["膏药图个安慰", "腿毛粘连殆尽", "活络油搓出热量", "想象药效如沸水般激烈", "剖不开", "看不见", "心慌张", "膝盖治疗时你坚强如壁垒", "受伤时你却脆弱如蛋壳", "无可奈何"], ["理疗太远麻烦", "难以为继", "艾草箱炙烤浸布", "四面漏风", "居家盐袋也是热敷", "沉重裹住"], ["氨糖开始吃第二疗程", "爬山的心始终躁动", "小跑却还是磕磕绊绊", "深蹲一直发麻", "心也渐渐发麻", "得过且过"], ["马上入冬了", "继续等待", "继续加热", "继续计划"]] },
       { title:"白雾", date:"2026-11-15", coll:"闲且志", genre:"古体诗", stanzas:[["秋草曲蔓蔓，青苗匍匐低", "亭午日光微，一片太虚境", "天地无影踪，上下尽浑浊", "白雾锁青龙，银蛇空盘桓", "树净落飞鸟，黄叶已凋零", "屋檐浮寂寞，铁塔隐足下", "我不见苍穹，何从振羽翮", "展手空练舞，我自成东风", "涤荡四宇内，澄清八荒外", "于今久徘徊，凭阑怎面北"]] },
       { title:"红色", date:"2026-11-17", coll:"心潮", genre:"现代诗", stanzas:[["满眼都是红色", "最强烈的情绪", "被公开且坚定地展示"], ["红色是宣言", "彰显亲密关系的缔结", "红色是心悸", "安抚远眺未来的不安", "红色是蠢蠢欲动", "针灸老朽昏沉的神经"], ["找地方贴起来吧", "衣柜、门窗和墙面", "花盆、枝杈和眉梢", "还有空条承太郎", "猛男又如何", "也要给我道喜！"], ["宇宙有红色吗", "红矮星或许是", "超行星爆炸或许是", "宇宙在膨胀", "时间在远离", "红色是一颗颗星球在挥手告别"], ["红色会熄灭吗", "那将是遥远的故事", "铜铁炉中翻火焰", "硅晶片里薄雕虫", "走过了铁与血的青年", "在塑料和互联网的当代沉湎", "公共空间被多巴胺消磨", "红色是人类抛弃的儿童玩具"], ["我满眼都是红色", "红色不会消亡", "红色是庄严的殿堂", "火炬在奥林匹斯山下传递", "红旗在人群中高高飘扬", "我爱的人和我并肩站立", "只要还有高尚", "就会有红色"], ["看吧", "这是我们的红色", "一屋子的红色", "一身的红色"]] },
-      { title:"空闲", date:"2026-11-25", coll:"闲且志", genre:"现代诗", stanzas:[["日子没有空的", "都会被填满", "不是忙碌的脚步", "就是翩飞的思绪"], ["拖着懒散的睫毛", "空闲也是一种填充物", "表面坐禅入定", "神经信号响个不停", "颦蹙之间", "枕头团成球", "翻来覆去", "睡衣褪了一地", "像零落的花朵", "躺在羊毛圈绕成的地毯上", "手指肚缠住", "素面朝天", "有限身放不下无限心"], ["赋闲很难说是一种选择", "墙角的天竺葵不再冒芽", "木架上的椒草如烧蚀过的火柴棍儿", "现在是冬天了", "万物萧寂", "昼短夜长", "是谁劫持走了太阳", "是谁偷渡了光阴", "造物给予我的", "呼吸、跳跃与思考", "与世俯仰", "无所牵累"], ["东晋的悲歌鸣响在每一个时代", "士人的空闲笼罩着血色的迷雾", "竹林里长啸", "空空荡荡", "日暮下驾车", "满载着哭泪", "问我平生志向", "头面闷痒", "性好老庄"], ["空闲的日子", "荒草飞舞", "古语云", "户枢不蠹", "流水不腐", "人总是要动的", "不动就会腐烂", "没有人想把日子停下来", "日子也停不下来", "饮一杯发冷的茶吧", "苦涩得让人打颤", "荣进之心犹在", "千金马骨不存", "继续清闲吧", "做些自己的事儿"], ["奔忙总在浪潮裹挟之中", "难见本心", "空闲却如炙手山药", "不可久持", "养只猫咪或是狗崽", "莳弄几盆泥土还有花草", "生机盎然", "博自己一笑", "气象预报一直不准", "哪里下雨要等候敕令", "不想去猜"]] }
+      { title:"空闲", date:"2026-11-25", coll:"闲且志", genre:"现代诗", stanzas:[["日子没有空的", "都会被填满", "不是忙碌的脚步", "就是翩飞的思绪"], ["拖着懒散的睫毛", "空闲也是一种填充物", "表面坐禅入定", "神经信号响个不停", "颦蹙之间", "枕头团成球", "翻来覆去", "睡衣褪了一地", "像零落的花朵", "躺在羊毛圈绕成的地毯上", "手指肚缠住", "素面朝天", "有限身放不下无限心"], ["赋闲很难说是一种选择", "墙角的天竺葵不再冒芽", "木架上的椒草如烧蚀过的火柴棍儿", "现在是冬天了", "万物萧寂", "昼短夜长", "是谁劫持走了太阳", "是谁偷渡了光阴", "造物给予我的", "呼吸、跳跃与思考", "与世俯仰", "无所牵累"], ["东晋的悲歌鸣响在每一个时代", "士人的空闲笼罩着血色的迷雾", "竹林里长啸", "空空荡荡", "日暮下驾车", "满载着哭泪", "问我平生志向", "头面闷痒", "性好老庄"], ["空闲的日子", "荒草飞舞", "古语云", "户枢不蠹", "流水不腐", "人总是要动的", "不动就会腐烂", "没有人想把日子停下来", "日子也停不下来", "饮一杯发冷的茶吧", "苦涩得让人打颤", "荣进之心犹在", "千金马骨不存", "继续清闲吧", "做些自己的事儿"], ["奔忙总在浪潮裹挟之中", "难见本心", "空闲却如炙手山药", "不可久持", "养只猫咪或是狗崽", "莳弄几盆泥土还有花草", "生机盎然", "博自己一笑", "气象预报一直不准", "哪里下雨要等候敕令", "不想去猜"]] },
+      { title:"吾妻", date:"2026-12-02", coll:"心潮", genre:"古体诗", stanzas:[["一双明眸晴雨天，万亿光年刹那间", "滨海无风荡波漾，淅沥小雨夜无声", "恣意红妆云招月，银汉迢迢小水洼", "扎发扮得精灵怪，胆量只敢唤猫咪", "清蒸黄鱼咥发糕，云贵川赣不足香", "量子涨落测不准，日日三顾问胖否", "岁和景明间骤雨，破碎琉璃金瓯心", "长城不见姜女恸，梁祝也曾悔化蝶", "锦被红衣床上卧，清畅梦里快行舟"]] }
     ],
     projects: [
       { title:"田野札记", year:"2026", body:[
@@ -538,7 +544,7 @@
     poemCollections: [
       { id:1, title:"闲且志", poems:[0, 5, 12, 14, 15, 16, 17, 20, 30, 36, 38, 39, 41] },
       { id:2, title:"片景", poems:[1, 8, 18, 19, 25, 26] },
-      { id:3, title:"心潮", poems:[2, 3, 4, 6, 7, 21, 22, 23, 27, 28, 37, 40] },
+      { id:3, title:"心潮", poems:[2, 3, 4, 6, 7, 21, 22, 23, 27, 28, 37, 40, 42] },
       { id:4, title:"金子组诗", poems:[9, 10, 11, 13, 24, 32, 33] },
       { id:5, title:"怀柔组诗", poems:[29, 31, 34, 35] }
     ],
@@ -824,6 +830,32 @@
       + '<div class="photo-grid">' + items + '</div>';
   }
 
+  // ===== 诗歌卡片排序（默认倒序，图标切换） =====
+  var POEM_SORT_KEY = 'poem.sort.v1';
+  var poemSortDesc = true;
+  try { if(localStorage.getItem(POEM_SORT_KEY) === 'asc') poemSortDesc = false; } catch(e){}
+  function savePoemSort(){
+    try { localStorage.setItem(POEM_SORT_KEY, poemSortDesc ? 'desc' : 'asc'); } catch(e){}
+  }
+  function orderedIndices(idxs){
+    var arr = idxs.slice().sort(function(a, b){
+      var da = DATA.poems[a].date, db = DATA.poems[b].date;
+      return da < db ? -1 : da > db ? 1 : a - b;
+    });
+    return poemSortDesc ? arr.reverse() : arr;
+  }
+  function sortToggleHtml(){
+    var label = '正序/倒序 Ascending/Descending';
+    return '<button type="button" class="sort-toggle ' + (poemSortDesc ? 'is-desc' : 'is-asc')
+      + '" data-poem-sort="1" aria-label="' + label + '" title="' + label + '">'
+      + '<span class="sort-arrow sort-up">↑</span>'
+      + '<span class="sort-arrow sort-down">↓</span></button>';
+  }
+  function titleRow(titleHtml){
+    return '<div class="title-row"><h2 class="list-title">' + titleHtml + '</h2>'
+      + sortToggleHtml() + '</div>';
+  }
+
   function poemCardHtml(d, i){
     var theme = POEM_CARD_THEMES[i];
     var first = d.stanzas[0] || [];
@@ -835,14 +867,17 @@
   }
 
   function renderPoemList(){
-    var items = DATA.poems.map(poemCardHtml).join('');
+    var all = DATA.poems.map(function(_, i){ return i; });
+    var items = orderedIndices(all).map(function(i){
+      return poemCardHtml(DATA.poems[i], i);
+    }).join('');
     var actions = '<div class="detail-actions">'
       + '<a href="#/poem-collections">' + bi('合集','Collections') + '</a>'
       + '<a href="#/genres">' + bi('体裁','Genre') + '</a>'
       + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>';
     return '<article class="detail">'
       + '<div class="detail-top"><a class="detail-back" href="#/">← ' + bi('首页','Home') + '</a>' + actions + '</div>'
-      + '<h2 class="list-title">' + bi('全部诗歌','All Poems') + '</h2>'
+      + titleRow(bi('全部诗歌','All Poems'))
       + '<div class="poem-cards">' + items + '</div>';
   }
 
@@ -905,11 +940,13 @@
   function renderPoemCollection(id){
     var c = DATA.poemCollections.find(function(x){ return x.id === id; });
     if(!c) return null;
-    var cards = c.poems.map(function(pidx){ return poemCardHtml(DATA.poems[pidx], pidx); }).join('');
+    var cards = orderedIndices(c.poems).map(function(pidx){
+      return poemCardHtml(DATA.poems[pidx], pidx);
+    }).join('');
     return '<article class="detail">'
       + '<div class="detail-top"><a class="detail-back" href="#/poem-collections">← ' + bi('合集','Collections') + '</a>'
       + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
-      + '<h2 class="list-title">' + esc(c.title) + '</h2>'
+      + titleRow(esc(c.title))
       + '<div class="poem-cards" style="margin-top:1.2rem">' + cards + '</div></article>';
   }
 
@@ -963,13 +1000,15 @@
   }
   function renderGenre(name){
     var g = decodeURIComponent(name);
-    var cards = DATA.poems.map(function(d, i){ return { d: d, i: i }; })
-      .filter(function(x){ return x.d.genre === g; })
-      .map(function(x){ return poemCardHtml(x.d, x.i); }).join('');
+    var idxs = [];
+    DATA.poems.forEach(function(d, i){ if(d.genre === g) idxs.push(i); });
+    var cards = orderedIndices(idxs).map(function(i){
+      return poemCardHtml(DATA.poems[i], i);
+    }).join('');
     return '<article class="detail">'
       + '<div class="detail-top"><a class="detail-back" href="#/genres">← ' + bi('体裁','Genre') + '</a>'
       + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
-      + '<h2 class="list-title">' + esc(g) + '</h2>'
+      + titleRow(esc(g))
       + '<div class="poem-cards" style="margin-top:1.2rem">' + cards + '</div></article>';
   }
 
@@ -1107,6 +1146,14 @@
     do { n = Math.floor(Math.random() * DATA.photos.length) + 1; }
     while(n === cur && DATA.photos.length > 1);
     location.hash = '#/photo/' + n;
+  });
+
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-poem-sort]');
+    if(!btn) return;
+    poemSortDesc = !poemSortDesc;
+    savePoemSort();
+    route();
   });
 
   // ===== Reveal on scroll (home only) =====

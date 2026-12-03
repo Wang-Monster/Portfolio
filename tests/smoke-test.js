@@ -49,7 +49,7 @@ const gl = renderGenres();
 check('genre list renders 3 cards', (gl.match(/agoll-card/g)||[]).length === 3);
 check('genre animal covers unique', new Set(Object.values(genreCovers())).size === 3);
 check('genre detail 现代诗 has 22 cards', (renderGenre('现代诗').match(/class="poem-card"/g)||[]).length === 22);
-check('genre detail 古体诗 has 18 cards', (renderGenre('古体诗').match(/class="poem-card"/g)||[]).length === 18);
+check('genre detail 古体诗 has 19 cards', (renderGenre('古体诗').match(/class="poem-card"/g)||[]).length === 19);
 check('genre detail 短句 has 2 cards', (renderGenre('短句').match(/class="poem-card"/g)||[]).length === 2);
 
 // 4. Poem detail: arrows inside centered poem-detail, no old pager/side-stage
