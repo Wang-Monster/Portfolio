@@ -18,6 +18,7 @@
     --shadow:0 1px 2px rgba(27,26,23,.08), 0 8px 24px rgba(27,26,23,.10);
     --radius:14px;
     --shell:60rem;
+    --reader:42rem;
     --font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
     --font-mono:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
     --font-serif:"Noto Serif SC","Songti SC",SimSun,serif;
@@ -123,6 +124,74 @@
   .sort-toggle{font-family:var(--font-mono);font-size:.95rem;line-height:1;background:none;border:0;padding:0;display:inline-flex;align-items:center;gap:.25rem;cursor:pointer;white-space:nowrap}
   .sort-arrow{color:var(--rule);transition:color .2s ease}
   .sort-toggle.is-desc .sort-up,.sort-toggle.is-asc .sort-down{color:var(--muted)}
+
+  /* ===== 阅读笔记 ===== */
+  .home-books{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+  .home-book{display:flex;flex-direction:column;gap:.5rem}
+  .home-book img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--inset)}
+  .home-book span{font-size:.78rem;font-weight:500;line-height:1.4}
+  @media(max-width:54rem){.home-books{grid-template-columns:repeat(2,1fr)}}
+  /* ===== 阅读手记 ===== */
+  :root{--journal:#963644}
+  .j-hero{margin-bottom:2.2rem}
+  .j-year-row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+  .j-year{font-family:var(--font-serif);font-size:5.2rem;font-weight:600;line-height:1;color:var(--journal);letter-spacing:.01em}  .j-title{font-family:var(--font-serif);font-size:2.6rem;font-weight:600;color:var(--journal);margin-top:1.4rem;letter-spacing:.04em}
+  .journal-body{opacity:1;transition:opacity .3s ease}
+  .strip{font-size:16px;margin:1.5rem 0 2.6rem}
+  .strip-stage{position:relative;height:21rem;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .strip-book{position:absolute;height:17.33em;width:auto;max-width:calc(100% - 2em);object-fit:contain;border-radius:4px;box-shadow:0 10px 26px rgba(27,26,23,.18);transition:transform .45s cubic-bezier(.22,.8,.26,1),opacity .45s ease;cursor:pointer}
+  .j-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.6rem}
+  .j-stat{text-align:center}
+  .j-stat b{display:block;font-family:var(--font-serif);font-size:2.3rem;font-weight:500;line-height:1.1}
+  .j-unit{font-size:1.1rem;font-weight:500;margin-left:.15rem}
+  .j-rest{font-size:.78rem;color:var(--muted);margin-top:.5rem;display:block}
+  .j-calendar h3{font-family:var(--font-serif);font-size:1rem;font-weight:600;margin-bottom:1.1rem}
+  .heat-months{display:grid;grid-auto-flow:column;grid-template-rows:1fr;margin-bottom:.45rem;font-size:.7rem;color:var(--muted)}
+  .heat-month{white-space:nowrap}
+  .heat-grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;width:100%}
+  .heat-cell{aspect-ratio:1;border-radius:2px;width:100%}
+  .heat-cell.lv0{background:#F1E3E0}
+  .heat-cell.lv1{background:#E3B3B0}
+  .heat-cell.lv2{background:#CF8588}
+  .heat-cell.lv3{background:#B55660}
+  .heat-cell.lv4{background:#963644}
+  @media(max-width:54rem){.j-year{font-size:3.6rem}.j-title{font-size:1.8rem}.strip{font-size:10.5px}.strip-stage{height:14.5rem}.j-stats{grid-template-columns:repeat(2,1fr);gap:1.4rem}}
+
+  /* ===== 书架（独立路由） ===== */
+  .shelf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+  .book-card{display:flex;flex-direction:column;gap:.55rem}
+  .book-cover{height:18rem;width:auto;max-width:100%;align-self:center;object-fit:cover;background:none}
+  .book-title{font-size:.82rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .book-author{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .book-stats{display:flex;align-items:center;gap:.5rem;font-family:var(--font-mono);font-size:.7rem;color:var(--muted)}
+  .book-stats meter{flex:1;height:5px}
+  @media(max-width:54rem){.shelf-grid{grid-template-columns:repeat(2,1fr)}.book-cover{height:12.5rem}}
+
+  /* ===== 书籍详情 ===== */
+  .bk-head{display:flex;gap:1.6rem;margin:1.2rem 0 1.6rem}
+  .bk-cover{height:14rem;width:auto;flex:none;border-radius:8px;object-fit:contain;background:none}
+  .bk-info h1{font-size:1.4rem;font-weight:700;line-height:1.3}
+  .bk-author{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+  .bk-cats{font-size:.75rem;color:var(--muted);margin-top:.5rem}
+  .bk-progress{display:flex;align-items:center;gap:.7rem;margin-top:1rem;font-family:var(--font-mono);font-size:.78rem}
+  .bk-progress meter{width:12rem;height:6px}
+  .bk-counts{font-size:.78rem;color:var(--muted);margin-top:.6rem}
+  .bk-section{margin-bottom:2rem}
+  .bk-section h3{font-size:.9rem;font-weight:700;margin-bottom:1rem}
+  .bk-section h3 .bi-en{font-size:.72rem;color:var(--muted);margin-left:.5rem}
+  .bk-group{margin-bottom:1.4rem}
+  .bk-group h4{font-size:.78rem;color:var(--muted);font-weight:500;margin-bottom:.6rem}
+  .bk-group ul,.bk-thoughts{list-style:none}
+  .bk-hl{padding:.55rem 0 .55rem 1rem;border-left:2px solid var(--rule);margin-bottom:.5rem}
+  .bk-hl p{font-size:.85rem;line-height:1.7;text-align:justify;text-justify:inter-ideograph}
+  .bk-hl time,.bk-thought time{display:block;font-family:var(--font-mono);font-size:.68rem;color:var(--muted);margin-top:.35rem}
+  .bk-thought{padding:1rem 0;border-bottom:1px solid var(--rule)}
+  .bk-kind{display:inline-block;font-size:.68rem;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:.15rem .6rem;margin-bottom:.6rem}
+  .bk-thought blockquote{font-size:.82rem;color:var(--muted);border-left:2px solid var(--inset);padding-left:.9rem;margin-bottom:.6rem;line-height:1.7;text-align:justify;text-justify:inter-ideograph}
+  .bk-thought p{font-size:.85rem;line-height:1.75;text-align:justify;text-justify:inter-ideograph}
+  .bk-link{font-size:.78rem;font-family:var(--font-mono)}
+  .bk-loading{font-size:.8rem}
+  @media(max-width:54rem){.bk-head{flex-direction:column}.bk-cover{height:11rem;width:auto}.bk-progress meter{width:8rem}}
   .detail-actions{display:flex;align-items:center;gap:1.1rem;font-family:var(--font-mono);font-size:.8rem}
   .detail-actions a{color:var(--muted);transition:color .15s}
   .detail-actions a:hover{color:var(--ink)}
@@ -172,7 +241,7 @@
   .poem-card .pc-title{font-family:var(--font-serif);font-weight:500;font-size:1rem;line-height:1.5}
   .poem-card .pc-excerpt{font-family:var(--font-serif);font-size:.82rem;line-height:1.8;display:flex;flex-direction:column;overflow:hidden;opacity:.92}
   /* Poem detail (poementer-style) — centered block, meta/title/body share one left edge */
-  .poem-detail{max-width:42rem;margin:0 auto}
+  .poem-detail{max-width:none;margin:0}
   .poem-detail h1{font-family:var(--font-serif);font-size:clamp(1.9rem,4vw,2.5rem);font-weight:600;letter-spacing:-.01em;margin:.5rem 0 2rem}
   .poem-detail .pd-meta{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);display:flex;gap:.8rem}
   .poem-detail .pd-body{font-family:var(--font-serif);font-size:1.12rem;line-height:1.9}
@@ -180,6 +249,7 @@
   .poem-detail .pd-stanza span{display:block}
   .poem-detail .pd-stanza.break{margin-top:1.5rem}
   .poem-detail .pd-body.tight .pd-stanza{margin-top:0}
+  .pd-picture{width:100%;border-radius:10px;margin-bottom:1.6rem;display:block}
   /* Card colors are embedded as POEM_CARD_THEMES, sourced from the color reference workbook */
   .poem-card{border-color:rgba(0,0,0,.12)}
 
@@ -225,7 +295,7 @@
   .exif dd{font-family:var(--font-mono);font-size:.82rem;margin-top:.1rem}
 
   /* Prose detail (poem / project / note) */
-  .prose{max-width:42rem;margin:0 auto}
+  .prose{max-width:var(--reader);margin:0 auto}
   .prose .year{font-family:var(--font-mono);font-size:.78rem;color:var(--muted)}
   .prose h1{font-size:clamp(1.6rem,3.5vw,2.1rem);font-weight:700;letter-spacing:-.02em;margin:.6rem 0}
   .poem-lines{margin-top:1.8rem;display:flex;flex-direction:column;gap:.7rem;font-size:1.05rem;line-height:1.7;max-width:44ch}
@@ -241,6 +311,7 @@
   .detail-pager a:hover{color:var(--ink)}
   .detail-pager .next{text-align:right}
   .detail-pager .disabled{opacity:.3;pointer-events:none}
+  .detail-pager.pager-top{border-top:none;border-bottom:1px dotted var(--rule);margin:0 0 2.2rem;padding:.9rem 0 1.1rem}
 
   /* ===== Reveal on scroll ===== */
   .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease, transform .5s ease}
@@ -402,26 +473,22 @@
         <h2>笔记<span class="bi-en">Notes</span></h2>
         <a href="#/notes" class="mono">全部笔记<span class="bi-en">All Notes</span> →</a>
       </div>
-      <div class="cards">
-        <a class="card" href="#/note/1">
-          <div class="meta"><span>菲律宾</span><span>2026年3月24日</span></div>
-          <p class="note">隔海挥手问好！能遇到这样有个人气息的主页真好。</p>
-          <span class="from">来自<span class="bi-en">From</span>：文森特 ↗</span>
+      <div class="home-books">
+        <a class="home-book" href="#/note/1">
+          <img src="https://wfqqreader-1252317822.image.myqcloud.com/cover/328/35239328/t6_35239328.jpg" alt="汉魏六朝文选 封面" loading="lazy">
+          <span>汉魏六朝文选</span>
         </a>
-        <a class="card" href="#/note/2">
-          <div class="meta"><span>美国</span><span>2026年3月21日</span></div>
-          <p class="note">我真的很喜欢这个网站——这么多安静而鼓舞人心的东西。请继续做下去。</p>
-          <span class="from">来自<span class="bi-en">From</span>：肯 ↗</span>
+        <a class="home-book" href="#/note/2">
+          <img src="https://cdn.weread.qq.com/weread/cover/80/cpplatform_pfhb9igadpfdgfntkdbqbn/t6_cpplatform_pfhb9igadpfdgfntkdbqbn1695103752.jpg" alt="十九日谈 封面" loading="lazy">
+          <span>十九日谈</span>
         </a>
-        <a class="card" href="#/note/3">
-          <div class="meta"><span>法国</span><span>2026年3月19日</span></div>
-          <p class="note">太酷的网站了！能遇到真正属于个人的主页总是让人开心。</p>
-          <span class="from">来自<span class="bi-en">From</span>：伯特 ↗</span>
+        <a class="home-book" href="#/note/3">
+          <img src="https://cdn.weread.qq.com/weread/cover/29/cpplatform_rsgshdh3jrnmnvui3hkoqw/t6_cpplatform_rsgshdh3jrnmnvui3hkoqw1678948851.jpg" alt="在轮下 封面" loading="lazy">
+          <span>在轮下</span>
         </a>
-        <a class="card" href="#/note/4">
-          <div class="meta"><span>英国</span><span>2026年3月16日</span></div>
-          <p class="note">明信片的想法太棒了——现在我想把它借用到我自己的网站上。</p>
-          <span class="from">来自<span class="bi-en">From</span>：埃尔玛 ↗</span>
+        <a class="home-book" href="#/note/4">
+          <img src="https://cdn.weread.qq.com/weread/cover/67/3300019667/t6_3300019667.jpg" alt="必有人重写爱情 封面" loading="lazy">
+          <span>必有人重写爱情</span>
         </a>
       </div>
     </section>
@@ -530,12 +597,7 @@
         "档案从落雪的一月一直延伸到灰色的十二月，除了挑选之外不作任何修饰。"
       ]}
     ],
-    notes: [
-      { country:"菲律宾", date:"24 MAR 2026", from:"文森特", text:"隔海挥手问好！能遇到这样有个人气息的主页真好。" },
-      { country:"美国", date:"21 MAR 2026", from:"肯", text:"我真的很喜欢这个网站——这么多安静而鼓舞人心的东西。请继续做下去。" },
-      { country:"法国", date:"19 MAR 2026", from:"伯特", text:"太酷的网站了！能遇到真正属于个人的主页总是让人开心。" },
-      { country:"英国", date:"16 MAR 2026", from:"埃尔玛", text:"明信片的想法太棒了——现在我想把它借用到我自己的网站上。" }
-    ],
+    notes: [],
     collections: [
       { id:1, title:"城市线条", desc:"街道几何、车流与清晨的光。", photos:[0] },
       { id:2, title:"安静的自然", desc:"山丘、水面，以及两者之间的天气。", photos:[1,2] },
@@ -560,6 +622,57 @@
     }
   };
 
+  /* READING_DATA_START */
+/* POEM_PICTURES_START */
+  var POEM_PICTURES = {
+  "居屋": "assets/pictures/cut44.WebP",
+  "千户苗寨行记": "assets/pictures/cut88.WebP",
+  "望春": "assets/pictures/cut72.WebP",
+  "念心": "assets/pictures/cut28.WebP",
+  "北洋园闲游": "assets/pictures/cut96.WebP",
+  "料理海河边菜园": "assets/pictures/cut29.WebP",
+  "天津大学清秋": "assets/pictures/cut55.WebP",
+  "应李青欣留守学校": "assets/pictures/cut51.WebP",
+  "天津大学雨夜": "assets/pictures/cut4.WebP",
+  "金子组诗序": "assets/pictures/cut78.WebP",
+  "金子组诗其一": "assets/pictures/cut77.WebP",
+  "金子组诗其二": "assets/pictures/cut58.WebP",
+  "毕业之前": "assets/pictures/cut83.WebP",
+  "金子组诗其三": "assets/pictures/cut37.WebP",
+  "陪李芮彤游西山步道神堂峪": "assets/pictures/cut59.WebP",
+  "再见森林": "assets/pictures/cut5.WebP",
+  "橱窗秋": "assets/pictures/cut87.WebP",
+  "独行桦皮岭": "assets/pictures/cut33.WebP",
+  "孟春圣泉山": "assets/pictures/cut65.WebP",
+  "骑行沙峪口水库": "assets/pictures/cut45.WebP",
+  "补记饮牛渠": "assets/pictures/cut34.WebP",
+  "唱唱反调": "assets/pictures/cut95.WebP",
+  "急脾气": "assets/pictures/cut9.WebP",
+  "我们的恋爱": "assets/pictures/cut70.WebP",
+  "金子组诗其四": "assets/pictures/cut81.WebP",
+  "游香港两日有感": "assets/pictures/cut10.WebP",
+  "题四季桂": "assets/pictures/cut86.WebP",
+  "订婚喜事": "assets/pictures/cut67.WebP",
+  "气味捕手": "assets/pictures/cut61.WebP",
+  "怀柔组诗序": "assets/pictures/cut68.WebP",
+  "北京出行": "assets/pictures/cut42.WebP",
+  "怀柔组诗其一": "assets/pictures/cut14.WebP",
+  "金子组诗其五": "assets/pictures/cut80.WebP",
+  "金子组诗其六": "assets/pictures/cut24.WebP",
+  "怀柔组诗其二": "assets/pictures/cut84.WebP",
+  "怀柔组诗其三": "assets/pictures/cut22.WebP",
+  "入秋": "assets/pictures/cut66.WebP",
+  "领地": "assets/pictures/cut3.WebP",
+  "膝盖扭伤": "assets/pictures/cut73.WebP",
+  "白雾": "assets/pictures/cut25.WebP",
+  "红色": "assets/pictures/cut6.WebP",
+  "空闲": "assets/pictures/cut75.WebP",
+  "吾妻": "assets/pictures/cut90.WebP"
+  };
+  /* POEM_PICTURES_END */
+  var READING_DATA = {"exportTime":"2026-12-04 16:02:19","totals":{"books":64,"highlights":4000,"thoughts":1439,"reviews":50,"categories":31},"books":[{"idx":0,"id":"35239328","title":"汉魏六朝文选","displayTitle":"汉魏六朝文选","shortTitle":"汉魏六朝文选","author":"刘文忠选注","displayAuthor":"刘文忠选注","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/328/35239328/t6_35239328.jpg","cats":["文学-古代诗词"],"progress":50,"h":65,"t":3,"json":"json/35239328.json"},{"idx":1,"id":"3300071408","title":"十九日谈：《古诗十九首》里的生活与英雄","displayTitle":"十九日谈：《古诗十九首》里的生活与英雄","shortTitle":"十九日谈","author":"杨无锐 刘鑫","displayAuthor":"杨无锐","cover":"https://cdn.weread.qq.com/weread/cover/80/cpplatform_pfhb9igadpfdgfntkdbqbn/t6_cpplatform_pfhb9igadpfdgfntkdbqbn1695103752.jpg","cats":["文学-文学鉴赏","文学-古代诗词"],"progress":100,"h":123,"t":5,"json":"json/3300071408.json"},{"idx":2,"id":"3300052817","title":"在轮下（读客三个圈经典文库）","displayTitle":"在轮下","shortTitle":"在轮下","author":"[德]赫尔曼·黑塞","displayAuthor":"赫尔曼·黑塞","cover":"https://cdn.weread.qq.com/weread/cover/29/cpplatform_rsgshdh3jrnmnvui3hkoqw/t6_cpplatform_rsgshdh3jrnmnvui3hkoqw1678948851.jpg","cats":["文学-外国文学","精品小说-社会小说","文学-经典作品"],"progress":100,"h":38,"t":17,"json":"json/3300052817.json"},{"idx":3,"id":"3300019667","title":"必有人重写爱情","displayTitle":"必有人重写爱情","shortTitle":"必有人重写爱情","author":"北岛","displayAuthor":"北岛","cover":"https://cdn.weread.qq.com/weread/cover/67/3300019667/t6_3300019667.jpg","cats":["文学-现代诗歌"],"progress":100,"h":32,"t":32,"json":"json/3300019667.json"},{"idx":4,"id":"728514","title":"无人生还（同名英剧原著）","displayTitle":"无人生还","shortTitle":"无人生还","author":"[英]阿加莎·克里斯蒂","displayAuthor":"阿加莎·克里斯蒂","cover":"https://cdn.weread.qq.com/weread/cover/63/yuewen_728514/t6_yuewen_7285141680854106.jpg","cats":["精品小说-悬疑推理","精品小说-影视原著"],"progress":0,"h":0,"t":1,"json":"json/728514.json"},{"idx":5,"id":"728495","title":"ABC谋杀案","displayTitle":"ABC谋杀案","shortTitle":"ABC谋杀案","author":"[英]阿加莎·克里斯蒂","displayAuthor":"阿加莎·克里斯蒂","cover":"https://cdn.weread.qq.com/weread/cover/51/yuewen_728495/t6_yuewen_7284951680854085.jpg","cats":["精品小说-悬疑推理","精品小说-影视原著"],"progress":0,"h":0,"t":1,"json":"json/728495.json"},{"idx":6,"id":"38395153","title":"活着，得有点兴致","displayTitle":"活着，得有点兴致","shortTitle":"活着，得有点兴致","author":"汪曾祺","displayAuthor":"汪曾祺","cover":"https://cdn.weread.qq.com/weread/cover/33/YueWen_38395153/t6_YueWen_38395153.jpg","cats":["文学-散文杂著"],"progress":100,"h":46,"t":94,"json":"json/38395153.json"},{"idx":7,"id":"732182","title":"沉默的证人","displayTitle":"沉默的证人","shortTitle":"沉默的证人","author":"[英]阿加莎·克里斯蒂","displayAuthor":"阿加莎·克里斯蒂","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/182/732182/t6_732182.jpg","cats":["精品小说-悬疑推理"],"progress":0,"h":0,"t":1,"json":"json/732182.json"},{"idx":8,"id":"24058395","title":"雪地上的女尸","displayTitle":"雪地上的女尸","shortTitle":"雪地上的女尸","author":"[英]阿加莎·克里斯蒂","displayAuthor":"阿加莎·克里斯蒂","cover":"https://cdn.weread.qq.com/weread/cover/2/YueWen_24058395/t6_YueWen_24058395.jpg","cats":["精品小说-悬疑推理"],"progress":0,"h":0,"t":1,"json":"json/24058395.json"},{"idx":9,"id":"34336247","title":"复杂生命的起源","displayTitle":"复杂生命的起源","shortTitle":"复杂生命的起源","author":"尼克·莱恩","displayAuthor":"尼克·莱恩","cover":"https://cdn.weread.qq.com/weread/cover/28/YueWen_34336247/t6_YueWen_34336247.jpg","cats":["科学技术-科学科普"],"progress":49,"h":127,"t":30,"json":"json/34336247.json"},{"idx":10,"id":"3300082670","title":"地图里的人类史","displayTitle":"地图里的人类史","shortTitle":"地图里的人类史","author":"温骏轩","displayAuthor":"温骏轩","cover":"https://cdn.weread.qq.com/weread/cover/91/cpplatform_p2c5hjvw4cwbabhqe5pwnt/t6_cpplatform_p2c5hjvw4cwbabhqe5pwnt1703666461.jpg","cats":["历史-世界史"],"progress":2,"h":1,"t":1,"json":"json/3300082670.json"},{"idx":11,"id":"728497","title":"东方快车谋杀案","displayTitle":"东方快车谋杀案","shortTitle":"东方快车谋杀案","author":"[英]阿加莎·克里斯蒂","displayAuthor":"阿加莎·克里斯蒂","cover":"https://cdn.weread.qq.com/weread/cover/53/yuewen_728497/t6_yuewen_7284971680854100.jpg","cats":["精品小说-悬疑推理","精品小说-影视原著"],"progress":0,"h":0,"t":1,"json":"json/728497.json"},{"idx":12,"id":"40055541","title":"大国治理：发展与平衡的空间政治经济学","displayTitle":"大国治理：发展与平衡的空间政治经济学","shortTitle":"大国治理","author":"陆铭 陈钊等","displayAuthor":"陆铭","cover":"https://cdn.weread.qq.com/weread/cover/50/YueWen_40055541/t6_YueWen_40055541.jpg","cats":["经济理财-财经"],"progress":6,"h":5,"t":0,"json":"json/40055541.json"},{"idx":13,"id":"29793579","title":"李贺诗集","displayTitle":"李贺诗集","shortTitle":"李贺诗集","author":"李贺 吴正子注  刘辰翁评 徐传武校","displayAuthor":"李贺","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/579/29793579/t6_29793579.jpg","cats":["文学-古代诗词"],"progress":95,"h":98,"t":38,"json":"json/29793579.json"},{"idx":14,"id":"3300056625","title":"我笨拙地爱着这个世界（“外卖诗人”王计兵自选集）","displayTitle":"我笨拙地爱着这个世界","shortTitle":"我笨拙地爱着这个世界","author":"王计兵","displayAuthor":"王计兵","cover":"https://cdn.weread.qq.com/weread/cover/28/cpplatform_3gvqc8yprlbx2wyvepzdwj/t6_cpplatform_3gvqc8yprlbx2wyvepzdwj1682074936.jpg","cats":["文学-现代诗歌"],"progress":99,"h":15,"t":41,"json":"json/3300056625.json"},{"idx":15,"id":"24242499","title":"局外人（读客三个圈经典文库）","displayTitle":"局外人","shortTitle":"局外人","author":"[法]加缪","displayAuthor":"加缪","cover":"https://cdn.weread.qq.com/weread/cover/74/YueWen_24242499/t6_YueWen_24242499.jpg","cats":["精品小说-社会小说","文学-经典作品","文学-世界名著"],"progress":0,"h":0,"t":1,"json":"json/24242499.json"},{"idx":16,"id":"26001263","title":"人鼠之间（读客三个圈经典文库）","displayTitle":"人鼠之间","shortTitle":"人鼠之间","author":"[美]约翰·斯坦贝克","displayAuthor":"约翰·斯坦贝克","cover":"https://cdn.weread.qq.com/weread/cover/78/YueWen_26001263/t6_YueWen_26001263.jpg","cats":["文学-外国文学"],"progress":0,"h":0,"t":1,"json":"json/26001263.json"},{"idx":17,"id":"3300003224","title":"长安的荔枝（同名影视原著）","displayTitle":"长安的荔枝","shortTitle":"长安的荔枝","author":"马伯庸","displayAuthor":"马伯庸","cover":"https://cdn.weread.qq.com/weread/cover/75/cpPlatform_dbb14284a55f1e733b60202b0777255d/t6_cpPlatform_dbb14284a55f1e733b60202b0777255d.jpg","cats":["历史-历史小说","精品小说-影视原著"],"progress":0,"h":0,"t":1,"json":"json/3300003224.json"},{"idx":18,"id":"3300038402","title":"寻觅意义","displayTitle":"寻觅意义","shortTitle":"寻觅意义","author":"王德峰","displayAuthor":"王德峰","cover":"https://cdn.weread.qq.com/weread/cover/86/cpPlatform_dBA8CcERMXPBuGgTkn8zF2/t6_cpPlatform_dBA8CcERMXPBuGgTkn8zF2.jpg","cats":["个人成长-人生哲学"],"progress":40,"h":70,"t":5,"json":"json/3300038402.json"},{"idx":19,"id":"3300058588","title":"赶时间的人（“鲁迅文学奖”获得者王计兵成名诗集）","displayTitle":"赶时间的人","shortTitle":"赶时间的人","author":"王计兵","displayAuthor":"王计兵","cover":"https://cdn.weread.qq.com/weread/cover/52/cpplatform_pc1qu7jf2d36xxkhy6dx1f/t6_cpplatform_pc1qu7jf2d36xxkhy6dx1f1683797322.jpg","cats":["文学-现代诗歌"],"progress":100,"h":26,"t":3,"json":"json/3300058588.json"},{"idx":20,"id":"25059365","title":"当代中国的中央地方关系","displayTitle":"当代中国的中央地方关系","shortTitle":"当代中国的中央地方关系","author":"周飞舟 谭明智","displayAuthor":"周飞舟","cover":"https://cdn.weread.qq.com/weread/cover/37/YueWen_25059365/t6_YueWen_25059365.jpg","cats":["政治军事-政治"],"progress":95,"h":138,"t":2,"json":"json/25059365.json"},{"idx":21,"id":"26435429","title":"檀香刑【中国诺奖得主代表作】","displayTitle":"檀香刑","shortTitle":"檀香刑","author":"莫言","displayAuthor":"莫言","cover":"https://cdn.weread.qq.com/weread/cover/81/yuewen_26435429/t6_yuewen_264354291701748545.jpg","cats":["精品小说-年代小说"],"progress":100,"h":2,"t":1,"json":"json/26435429.json"},{"idx":22,"id":"23358879","title":"宋论（中华经典名著全本全注全译丛书）","displayTitle":"宋论","shortTitle":"宋论","author":"刘韶军译注","displayAuthor":"刘韶军译注","cover":"https://cdn.weread.qq.com/weread/cover/21/YueWen_23358879/t6_YueWen_23358879.jpg","cats":["文学-古典文学"],"progress":100,"h":249,"t":100,"json":"json/23358879.json"},{"idx":23,"id":"25789358","title":"杜诗详注（全三册）（中华国学文库）","displayTitle":"杜诗详注","shortTitle":"杜诗详注","author":"[唐]杜甫","displayAuthor":"杜甫","cover":"https://cdn.weread.qq.com/weread/cover/81/YueWen_25789358/t6_YueWen_25789358.jpg","cats":["文学-古代诗词"],"progress":2,"h":6,"t":0,"json":"json/25789358.json"},{"idx":24,"id":"25551482","title":"太空漫游四部曲","displayTitle":"太空漫游四部曲","shortTitle":"太空漫游四部曲","author":"阿瑟·克拉克","displayAuthor":"阿瑟·克拉克","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/482/25551482/t6_25551482.jpg","cats":["精品小说-科幻小说"],"progress":25,"h":15,"t":9,"json":"json/25551482.json"},{"idx":25,"id":"235358","title":"杜甫诗选","displayTitle":"杜甫诗选","shortTitle":"杜甫诗选","author":"锡锚","displayAuthor":"锡锚","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/358/235358/t6_235358.jpg","cats":["文学-古代诗词"],"progress":35,"h":4,"t":21,"json":"json/235358.json"},{"idx":26,"id":"637252","title":"一篇读罢头飞雪，重读马克思","displayTitle":"一篇读罢头飞雪，重读马克思","shortTitle":"一篇读罢头飞雪，重读马克思","author":"韩毓海","displayAuthor":"韩毓海","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/252/637252/t6_637252.jpg","cats":["政治军事-政治"],"progress":100,"h":246,"t":76,"json":"json/637252.json"},{"idx":27,"id":"25663550","title":"中国为什么有前途：对外经济关系的战略潜能（第3版）","displayTitle":"中国为什么有前途：对外经济关系的战略潜能","shortTitle":"中国为什么有前途","author":"翟东升","displayAuthor":"翟东升","cover":"https://cdn.weread.qq.com/weread/cover/20/YueWen_25663550/t6_YueWen_25663550.jpg","cats":["经济理财-财经"],"progress":100,"h":205,"t":27,"json":"json/25663550.json"},{"idx":28,"id":"925029","title":"江城","displayTitle":"江城","shortTitle":"江城","author":"彼得·海斯勒","displayAuthor":"彼得·海斯勒","cover":"https://cdn.weread.qq.com/weread/cover/95/yuewen_925029/t6_yuewen_9250291699433884.jpg","cats":["精品小说-纪实小说","文学-纪实文学"],"progress":100,"h":138,"t":50,"json":"json/925029.json"},{"idx":29,"id":"814396","title":"二十年目睹之怪现状","displayTitle":"二十年目睹之怪现状","shortTitle":"二十年目睹之怪现状","author":"[清]吴趼人","displayAuthor":"吴趼人","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/396/814396/t6_814396.jpg","cats":["文学-经典作品"],"progress":100,"h":94,"t":79,"json":"json/814396.json"},{"idx":30,"id":"23193076","title":"绫辻行人01：十角馆事件","displayTitle":"绫辻行人01：十角馆事件","shortTitle":"绫辻行人01","author":"[日]绫辻行人","displayAuthor":"绫辻行人","cover":"https://cdn.weread.qq.com/weread/cover/37/YueWen_23193076/t6_YueWen_23193076.jpg","cats":["精品小说-悬疑推理"],"progress":100,"h":3,"t":3,"json":"json/23193076.json"},{"idx":31,"id":"29348658","title":"史记的读法：司马迁的历史世界","displayTitle":"史记的读法：司马迁的历史世界","shortTitle":"史记的读法","author":"杨照","displayAuthor":"杨照","cover":"https://cdn.weread.qq.com/weread/cover/93/YueWen_29348658/t6_YueWen_29348658.jpg","cats":["历史-历史读物"],"progress":100,"h":111,"t":37,"json":"json/29348658.json"},{"idx":32,"id":"674048","title":"邓小平时代","displayTitle":"邓小平时代","shortTitle":"邓小平时代","author":"傅高义","displayAuthor":"傅高义","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/48/674048/t6_674048.jpg","cats":["政治军事-政治","人物传记-军政领袖"],"progress":100,"h":284,"t":5,"json":"json/674048.json"},{"idx":33,"id":"683573","title":"台湾这些年所知道的祖国","displayTitle":"台湾这些年所知道的祖国","shortTitle":"台湾这些年所知道的祖国","author":"廖信忠","displayAuthor":"廖信忠","cover":"https://cdn.weread.qq.com/weread/cover/48/YueWen_683573/t6_YueWen_683573.jpg","cats":["政治军事-政治"],"progress":100,"h":35,"t":6,"json":"json/683573.json"},{"idx":34,"id":"925028","title":"寻路中国：从乡村到工厂的自驾之旅","displayTitle":"寻路中国：从乡村到工厂的自驾之旅","shortTitle":"寻路中国","author":"彼得·海斯勒","displayAuthor":"彼得·海斯勒","cover":"https://cdn.weread.qq.com/weread/cover/58/YueWen_925028/t6_YueWen_925028.jpg","cats":["文学-纪实文学"],"progress":100,"h":62,"t":24,"json":"json/925028.json"},{"idx":35,"id":"857896","title":"左传：封建制度的黄昏","displayTitle":"左传：封建制度的黄昏","shortTitle":"左传","author":"杨照","displayAuthor":"杨照","cover":"https://cdn.weread.qq.com/weread/cover/71/YueWen_857896/t6_YueWen_857896.jpg","cats":["历史-中国古代"],"progress":79,"h":43,"t":3,"json":"json/857896.json"},{"idx":36,"id":"27172939","title":"追捕祝融星：爱因斯坦如何摧毁了一颗行星","displayTitle":"追捕祝融星：爱因斯坦如何摧毁了一颗行星","shortTitle":"追捕祝融星","author":"托马斯·利文森","displayAuthor":"托马斯·利文森","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/939/27172939/t6_27172939.jpg","cats":["科学技术-科学科普"],"progress":74,"h":85,"t":6,"json":"json/27172939.json"},{"idx":37,"id":"24242921","title":"北京折叠","displayTitle":"北京折叠","shortTitle":"北京折叠","author":"郝景芳","displayAuthor":"郝景芳","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/921/24242921/t6_24242921.jpg","cats":["精品小说-科幻小说"],"progress":100,"h":12,"t":9,"json":"json/24242921.json"},{"idx":38,"id":"846845","title":"左传全鉴（典藏版）","displayTitle":"左传全鉴","shortTitle":"左传全鉴","author":"[春秋]左丘明著 蔡践解译","displayAuthor":"左丘明著","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/845/846845/t6_846845.jpg","cats":["历史-历史典籍"],"progress":100,"h":64,"t":72,"json":"json/846845.json"},{"idx":39,"id":"615994","title":"诗经里的植物","displayTitle":"诗经里的植物","shortTitle":"诗经里的植物","author":"韩育生","displayAuthor":"韩育生","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/994/615994/t6_615994.jpg","cats":["文学-民间文学"],"progress":100,"h":47,"t":27,"json":"json/615994.json"},{"idx":40,"id":"851783","title":"周易正宗（全文解读本）（全集）","displayTitle":"周易正宗","shortTitle":"周易正宗","author":"马恒君","displayAuthor":"马恒君","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/783/851783/t6_851783.jpg","cats":["哲学宗教-东方哲学"],"progress":11,"h":51,"t":12,"json":"json/851783.json"},{"idx":41,"id":"22946457","title":"围城","displayTitle":"围城","shortTitle":"围城","author":"钱钟书","displayAuthor":"钱钟书","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/457/22946457/t6_22946457.jpg","cats":["精品小说-社会小说","文学-经典作品"],"progress":100,"h":102,"t":12,"json":"json/22946457.json"},{"idx":42,"id":"933805","title":"弦歌（收获·科幻故事空间站丛书）","displayTitle":"弦歌","shortTitle":"弦歌","author":"郝景芳 叶临之等","displayAuthor":"郝景芳","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/805/933805/t6_933805.jpg","cats":["精品小说-科幻小说"],"progress":100,"h":21,"t":16,"json":"json/933805.json"},{"idx":43,"id":"597603","title":"流浪地球","displayTitle":"流浪地球","shortTitle":"流浪地球","author":"刘慈欣","displayAuthor":"刘慈欣","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/603/597603/t6_597603.jpg","cats":["精品小说-科幻小说"],"progress":100,"h":4,"t":3,"json":"json/597603.json"},{"idx":44,"id":"934051","title":"丧葬史话","displayTitle":"丧葬史话","shortTitle":"丧葬史话","author":"张捷夫","displayAuthor":"张捷夫","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/51/934051/t6_934051.jpg","cats":["历史-中国古代"],"progress":100,"h":21,"t":1,"json":"json/934051.json"},{"idx":45,"id":"851629","title":"猫城记（果麦经典）","displayTitle":"猫城记","shortTitle":"猫城记","author":"老舍","displayAuthor":"老舍","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/629/851629/t6_851629.jpg","cats":["精品小说-科幻小说","文学-经典作品"],"progress":100,"h":106,"t":56,"json":"json/851629.json"},{"idx":46,"id":"908959","title":"一言力","displayTitle":"一言力","shortTitle":"一言力","author":"川上彻也","displayAuthor":"川上彻也","cover":"https://cdn.weread.qq.com/weread/cover/32/YueWen_908959/t6_YueWen_908959.jpg","cats":["个人成长-沟通表达"],"progress":23,"h":5,"t":2,"json":"json/908959.json"},{"idx":47,"id":"779737","title":"零基础学炒股从入门到精通（通达信版）","displayTitle":"零基础学炒股从入门到精通","shortTitle":"零基础学炒股从入门到精通","author":"廖海燕","displayAuthor":"廖海燕","cover":"https://cdn.weread.qq.com/weread/cover/62/YueWen_779737/t6_YueWen_779737.jpg","cats":["经济理财-理财"],"progress":26,"h":69,"t":5,"json":"json/779737.json"},{"idx":48,"id":"814401","title":"东周列国志：中国古典白话短篇小说的巅峰","displayTitle":"东周列国志：中国古典白话短篇小说的巅峰","shortTitle":"东周列国志","author":"[明]冯梦龙","displayAuthor":"冯梦龙","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/401/814401/t6_814401.jpg","cats":["文学-古典文学"],"progress":100,"h":326,"t":100,"json":"json/814401.json"},{"idx":49,"id":"24193249","title":"唐宋词格律","displayTitle":"唐宋词格律","shortTitle":"唐宋词格律","author":"龙榆生","displayAuthor":"龙榆生","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/249/24193249/t6_24193249.jpg","cats":["文学-古代诗词"],"progress":5,"h":4,"t":0,"json":"json/24193249.json"},{"idx":50,"id":"840686","title":"放学后","displayTitle":"放学后","shortTitle":"放学后","author":"东野圭吾","displayAuthor":"东野圭吾","cover":"https://cdn.weread.qq.com/weread/cover/96/yuewen_840686/t6_yuewen_8406861685499369.jpg","cats":["精品小说-悬疑推理"],"progress":100,"h":10,"t":9,"json":"json/840686.json"},{"idx":51,"id":"855098","title":"顾城·故城","displayTitle":"顾城·故城","shortTitle":"顾城·故城","author":"凤凰网文化","displayAuthor":"凤凰网文化","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/98/855098/t6_855098.jpg","cats":["社会文化-文化"],"progress":100,"h":13,"t":4,"json":"json/855098.json"},{"idx":52,"id":"854364","title":"大国大城：当代中国的统一、发展与平衡","displayTitle":"大国大城：当代中国的统一、发展与平衡","shortTitle":"大国大城","author":"陆铭","displayAuthor":"陆铭","cover":"https://cdn.weread.qq.com/weread/cover/98/YueWen_854364/t6_YueWen_854364.jpg","cats":["经济理财-财经"],"progress":100,"h":155,"t":95,"json":"json/854364.json"},{"idx":53,"id":"130343","title":"我们台湾这些年Ⅰ","displayTitle":"我们台湾这些年Ⅰ","shortTitle":"我们台湾这些年Ⅰ","author":"廖信忠","displayAuthor":"廖信忠","cover":"https://cdn.weread.qq.com/weread/cover/20/YueWen_130343/t6_YueWen_130343.jpg","cats":["政治军事-政治"],"progress":100,"h":174,"t":7,"json":"json/130343.json"},{"idx":54,"id":"23031787","title":"镖人（卷三）","displayTitle":"镖人","shortTitle":"镖人","author":"许先哲","displayAuthor":"许先哲","cover":"https://cdn.weread.qq.com/weread/cover/49/YueWen_23031787/t6_YueWen_23031787.jpg","cats":["漫画-经典改编"],"progress":100,"h":0,"t":1,"json":"json/23031787.json"},{"idx":55,"id":"22478625","title":"镖人（卷二）","displayTitle":"镖人","shortTitle":"镖人","author":"许先哲","displayAuthor":"许先哲","cover":"https://cdn.weread.qq.com/weread/cover/32/YueWen_22478625/t6_YueWen_22478625.jpg","cats":["漫画-经典改编"],"progress":100,"h":0,"t":1,"json":"json/22478625.json"},{"idx":56,"id":"929783","title":"镖人（卷一）","displayTitle":"镖人","shortTitle":"镖人","author":"许先哲","displayAuthor":"许先哲","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/783/929783/t6_929783.jpg","cats":["精品小说-影视原著","漫画-经典改编"],"progress":100,"h":0,"t":1,"json":"json/929783.json"},{"idx":57,"id":"856134","title":"我是猫（经典译林）","displayTitle":"我是猫","shortTitle":"我是猫","author":"夏目漱石","displayAuthor":"夏目漱石","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/134/856134/t6_856134.jpg","cats":["文学-外国文学","精品小说-社会小说","文学-经典作品"],"progress":100,"h":145,"t":100,"json":"json/856134.json"},{"idx":58,"id":"856512","title":"天局","displayTitle":"天局","shortTitle":"天局","author":"矫健","displayAuthor":"矫健","cover":"https://cdn.weread.qq.com/weread/cover/45/YueWen_856512/t6_YueWen_856512.jpg","cats":["精品小说-社会小说"],"progress":100,"h":79,"t":30,"json":"json/856512.json"},{"idx":59,"id":"610126","title":"丧葬文化","displayTitle":"丧葬文化","shortTitle":"丧葬文化","author":"金开诚主编","displayAuthor":"金开诚主编","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/126/610126/t6_610126.jpg","cats":["社会文化-文化"],"progress":27,"h":2,"t":1,"json":"json/610126.json"},{"idx":60,"id":"694302","title":"战国策全鉴","displayTitle":"战国策全鉴","shortTitle":"战国策全鉴","author":"[汉]刘向","displayAuthor":"刘向","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/302/694302/t6_694302.jpg","cats":["历史-历史典籍"],"progress":100,"h":128,"t":66,"json":"json/694302.json"},{"idx":61,"id":"847181","title":"虞美人草","displayTitle":"虞美人草","shortTitle":"虞美人草","author":"夏目漱石","displayAuthor":"夏目漱石","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/181/847181/t6_847181.jpg","cats":["文学-经典作品"],"progress":100,"h":95,"t":80,"json":"json/847181.json"},{"idx":62,"id":"825036","title":"一句顶一万句","displayTitle":"一句顶一万句","shortTitle":"一句顶一万句","author":"刘震云","displayAuthor":"刘震云","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/36/825036/t6_825036.jpg","cats":["精品小说-年代小说","精品小说-影视原著"],"progress":100,"h":1,"t":2,"json":"json/825036.json"},{"idx":63,"id":"163703","title":"手机（葛优、张国立主演同名电影原著）","displayTitle":"手机","shortTitle":"手机","author":"刘震云","displayAuthor":"刘震云","cover":"https://cdn.weread.qq.com/weread/cover/12/yuewen_163703/t6_yuewen_1637031703685061.jpg","cats":["精品小说-社会小说","精品小说-影视原著","文学-经典作品"],"progress":100,"h":0,"t":1,"json":"json/163703.json"}],"dayCounts":{"2026-11-25":7,"2026-11-23":2,"2026-11-09":3,"2026-10-14":5,"2026-10-09":4,"2026-10-07":8,"2026-10-05":5,"2026-10-03":2,"2026-09-24":4,"2026-09-19":3,"2026-09-14":3,"2026-09-13":13,"2026-09-10":9,"2026-08-13":8,"2026-08-05":8,"2026-08-01":4,"2026-07-28":12,"2026-07-27":8,"2026-07-25":13,"2026-07-23":1,"2026-07-20":9,"2026-07-17":9,"2026-07-09":27,"2026-07-08":14,"2026-07-06":15,"2026-08-14":1,"2026-07-03":4,"2026-04-25":3,"2026-02-19":1,"2026-02-08":1,"2026-02-02":5,"2025-12-31":12,"2025-12-26":2,"2025-12-25":2,"2025-12-22":1,"2025-12-07":3,"2025-11-09":4,"2025-11-06":2,"2025-11-05":6,"2025-10-30":2,"2025-10-10":2,"2025-10-08":7,"2025-07-02":1,"2025-06-30":1,"2025-06-29":2,"2025-06-17":1,"2025-06-16":1,"2025-06-15":1,"2025-06-06":8,"2025-04-11":12,"2025-03-30":2,"2025-03-23":8,"2025-02-23":1,"2025-02-21":5,"2025-02-16":7,"2025-02-09":16,"2025-07-09":1,"2025-02-04":2,"2025-01-24":12,"2025-01-23":2,"2025-01-05":5,"2025-01-02":2,"2024-12-22":9,"2024-12-21":5,"2024-12-20":1,"2024-12-15":6,"2024-12-08":1,"2024-12-07":13,"2024-12-02":4,"2024-11-29":5,"2024-11-19":3,"2024-11-09":7,"2024-11-02":6,"2024-09-28":9,"2024-09-11":4,"2025-01-03":3,"2024-12-19":5,"2024-11-24":4,"2024-11-20":1,"2024-11-15":4,"2024-11-10":4,"2024-10-30":2,"2024-10-25":2,"2024-10-14":3,"2024-10-13":1,"2024-09-26":7,"2024-09-20":2,"2024-09-14":2,"2024-08-26":1,"2024-07-29":1,"2024-07-25":1,"2024-07-15":3,"2023-07-23":28,"2023-04-09":6,"2023-02-14":2,"2023-02-05":13,"2023-01-23":13,"2023-01-19":3,"2023-01-15":9,"2023-01-11":9,"2023-01-09":6,"2022-12-17":2,"2022-12-13":1,"2022-11-21":39,"2022-11-15":4,"2022-11-13":3,"2022-11-12":13,"2022-11-10":1,"2022-11-09":1,"2024-06-23":2,"2024-06-10":1,"2024-05-21":5,"2024-05-19":40,"2024-05-12":4,"2024-05-11":6,"2024-05-08":10,"2024-05-01":1,"2024-04-29":6,"2024-04-27":3,"2024-04-25":5,"2024-04-18":7,"2024-04-17":8,"2024-04-16":3,"2024-04-15":10,"2024-04-06":5,"2024-03-20":5,"2024-03-19":2,"2024-03-17":6,"2023-12-04":6,"2023-11-10":1,"2024-03-16":4,"2024-03-15":2,"2024-01-16":2,"2023-08-14":21,"2023-08-13":20,"2023-08-07":2,"2023-08-06":6,"2023-08-03":6,"2023-12-03":1,"2023-08-05":2,"2023-08-02":2,"2023-08-01":1,"2023-07-30":2,"2023-07-26":6,"2023-07-25":4,"2023-11-14":1,"2023-10-27":1,"2023-10-17":1,"2023-08-25":10,"2023-08-23":24,"2023-08-17":42,"2023-08-16":8,"2023-08-15":3,"2022-10-30":13,"2022-10-29":8,"2022-10-28":10,"2022-10-27":2,"2022-10-20":2,"2022-10-19":6,"2022-10-16":4,"2022-10-14":6,"2022-10-11":3,"2022-10-07":8,"2022-10-06":4,"2022-10-05":8,"2022-10-04":2,"2022-10-03":6,"2022-10-02":11,"2022-10-01":9,"2022-09-30":7,"2022-09-29":8,"2022-09-28":3,"2022-09-27":6,"2022-09-26":1,"2022-09-25":5,"2022-09-24":9,"2022-09-17":2,"2022-09-07":15,"2022-09-06":11,"2022-09-05":9,"2022-09-04":4,"2022-09-03":10,"2022-09-01":1,"2022-07-03":5,"2022-06-26":1,"2022-06-05":2,"2022-06-04":6,"2022-06-03":2,"2022-05-21":14,"2022-05-20":4,"2022-05-19":2,"2022-05-15":3,"2022-05-13":12,"2022-05-06":2,"2022-05-03":9,"2022-05-02":4,"2022-04-28":1,"2022-04-24":3,"2022-04-09":2,"2022-03-27":10,"2022-03-26":3,"2022-03-25":6,"2022-03-20":5,"2022-03-19":1,"2022-03-15":27,"2022-03-14":3,"2022-02-25":7,"2022-02-18":6,"2022-02-15":1,"2022-02-14":10,"2022-02-13":2,"2022-02-03":11,"2022-02-02":3,"2021-12-06":2,"2021-12-04":5,"2021-10-31":8,"2021-10-15":2,"2021-10-05":5,"2021-09-10":7,"2021-09-07":3,"2021-09-04":6,"2021-08-31":5,"2021-08-29":8,"2021-08-28":4,"2021-08-26":5,"2021-07-04":1,"2021-06-27":1,"2021-06-06":1,"2021-06-04":2,"2021-05-28":4,"2021-05-21":3,"2021-05-05":4,"2021-04-23":1,"2021-04-20":3,"2021-04-13":2,"2021-04-02":1,"2021-03-21":2,"2021-03-16":5,"2021-03-06":1,"2021-03-05":2,"2021-02-27":31,"2021-02-26":4,"2021-02-25":2,"2021-02-16":2,"2021-02-12":3,"2021-02-07":3,"2021-01-31":2,"2021-01-18":1,"2022-06-11":1,"2022-05-27":1,"2022-05-07":1,"2021-11-07":3,"2022-04-08":1,"2022-04-05":1,"2022-04-03":2,"2022-03-31":1,"2022-03-28":1,"2022-03-17":7,"2022-03-16":2,"2021-01-23":4,"2021-01-03":3,"2020-12-31":1,"2021-02-14":2,"2021-01-24":2,"2021-01-07":3,"2021-01-06":3,"2021-01-04":1,"2020-12-27":1,"2020-12-26":1,"2020-12-25":2,"2020-12-24":2,"2020-09-26":14,"2020-09-13":12,"2020-09-06":34,"2020-08-31":9,"2020-08-22":1,"2020-08-16":36,"2020-08-15":17,"2020-07-22":5,"2020-07-21":2,"2020-07-11":45,"2020-07-01":4,"2020-06-18":13,"2020-06-14":12,"2020-06-13":8,"2020-06-11":9,"2020-06-07":26,"2020-06-06":17,"2020-06-05":34,"2020-06-04":24,"2020-04-27":12,"2020-04-26":24,"2020-04-19":2,"2020-03-29":6,"2020-03-23":3,"2020-03-21":11,"2020-03-20":3,"2020-03-14":19,"2020-03-13":43,"2020-03-12":28,"2020-03-09":19,"2020-03-08":16,"2020-03-07":8,"2020-03-02":11,"2020-03-01":8,"2020-02-29":9,"2020-02-28":63,"2020-03-22":1,"2018-08-05":11,"2018-08-03":10,"2018-08-02":6,"2018-08-01":14,"2018-07-29":21,"2018-07-28":12,"2018-07-27":8,"2018-07-24":10,"2018-07-20":2,"2018-07-08":18,"2018-07-07":2,"2018-07-06":2,"2018-07-03":3,"2018-07-02":10,"2018-06-30":5,"2018-06-24":3,"2018-06-16":3,"2018-06-15":7,"2018-06-11":17,"2018-06-10":13,"2018-06-09":14,"2018-07-26":1,"2018-07-10":1,"2019-09-15":13,"2019-09-12":1,"2019-09-10":4,"2019-09-02":1,"2019-08-30":1,"2019-08-24":1,"2019-08-20":13,"2019-08-16":3,"2019-08-14":2,"2019-08-10":3,"2019-08-02":2,"2019-07-31":1,"2019-07-29":2,"2019-07-28":6,"2019-07-26":8,"2019-07-23":7,"2019-07-21":2,"2019-07-20":4,"2019-07-02":5,"2019-06-30":5,"2019-06-29":3,"2019-06-06":6,"2019-06-05":2,"2019-06-02":6,"2019-05-31":1,"2019-05-29":2,"2019-05-22":1,"2019-05-16":2,"2019-05-14":1,"2019-05-13":4,"2019-05-08":1,"2019-05-07":5,"2019-05-03":5,"2019-04-29":5,"2019-04-28":10,"2019-04-26":1,"2019-04-22":2,"2019-04-21":4,"2019-04-13":6,"2019-03-20":1,"2019-03-19":3,"2019-03-17":5,"2019-09-11":1,"2019-07-22":2,"2019-07-14":1,"2019-06-07":2,"2019-05-23":1,"2019-04-30":3,"2019-04-25":1,"2019-03-31":6,"2018-12-29":2,"2018-12-08":4,"2018-12-30":6,"2018-12-12":3,"2020-06-03":15,"2020-06-02":2,"2020-05-31":6,"2020-05-25":5,"2020-05-21":7,"2020-05-19":6,"2020-05-18":30,"2020-05-11":4,"2020-05-10":5,"2020-05-03":13,"2020-05-01":28,"2020-04-28":26,"2020-05-30":1,"2020-02-21":77,"2020-02-20":6,"2020-02-18":6,"2020-02-16":15,"2020-02-15":13,"2020-02-14":22,"2020-02-13":15,"2020-02-12":19,"2020-02-11":11,"2020-02-10":16,"2020-02-09":8,"2020-02-08":10,"2020-02-07":17,"2020-02-06":18,"2020-02-05":2,"2020-02-04":5,"2020-02-03":13,"2020-02-02":8,"2020-02-01":6,"2020-01-31":10,"2018-08-27":8,"2018-08-26":3,"2018-08-25":4,"2018-08-19":1,"2018-08-17":5,"2018-08-16":17,"2018-08-14":1,"2018-08-13":6,"2018-08-18":1,"2018-12-21":2,"2018-12-18":7,"2018-12-16":1,"2018-12-15":4,"2018-12-14":1,"2018-12-13":1,"2018-12-09":7,"2018-12-06":4,"2018-12-04":12,"2018-12-01":2,"2018-11-30":3,"2018-11-29":2,"2018-11-26":8,"2018-11-24":10,"2018-11-23":2,"2018-11-22":6,"2018-11-20":1,"2018-11-17":4,"2018-11-15":10,"2018-12-22":1,"2020-01-03":6,"2020-01-01":7,"2019-12-29":9,"2019-12-27":17,"2019-12-26":15,"2020-02-26":35,"2020-02-25":12,"2020-02-23":5,"2020-02-22":6,"2020-01-29":7,"2020-01-28":7,"2020-01-27":6,"2020-01-26":13,"2020-01-14":2,"2020-01-13":2,"2020-01-12":4,"2019-12-25":2,"2019-12-22":3,"2019-12-19":3,"2019-12-16":2,"2019-12-09":5,"2019-12-08":1,"2019-12-02":4,"2019-11-28":2,"2019-11-27":6,"2019-11-19":2,"2019-11-17":4,"2019-11-16":1,"2019-11-13":1,"2019-11-11":3,"2019-11-10":3,"2019-11-08":6,"2019-11-05":2,"2019-10-25":2,"2019-10-08":1,"2019-10-05":1,"2019-10-03":10,"2020-01-15":1,"2019-12-23":1,"2019-12-20":2,"2019-12-18":2,"2019-12-15":1,"2019-12-06":1,"2019-11-30":1,"2019-11-25":3,"2019-11-09":3,"2019-11-03":4,"2019-11-01":3,"2019-02-20":13,"2019-02-18":5,"2019-02-16":5,"2019-02-14":2,"2019-02-13":4,"2019-02-04":2,"2019-02-03":1,"2019-01-24":1,"2019-01-18":3,"2019-01-17":5,"2019-01-13":7,"2019-01-10":1,"2019-01-06":5,"2019-01-03":1,"2019-01-02":2,"2019-01-01":5,"2019-02-17":1,"2019-02-12":2,"2019-02-05":1,"2019-01-05":1,"2019-01-04":2,"2018-10-16":1,"2018-10-08":3,"2018-10-07":5,"2018-10-06":8,"2018-10-05":5,"2018-10-03":4,"2018-10-01":2,"2018-09-26":7,"2018-09-22":3,"2018-09-19":4,"2018-09-09":1,"2018-09-02":6,"2018-09-01":6,"2018-08-28":13,"2019-03-10":1,"2019-03-09":16,"2019-03-08":9,"2019-03-07":1,"2019-03-06":10,"2019-03-03":18,"2019-03-02":5,"2019-03-01":2,"2019-02-28":4,"2019-02-27":11,"2019-02-25":23,"2019-02-24":3,"2019-02-23":9,"2019-03-13":1,"2019-01-25":1,"2019-10-01":4,"2019-09-30":5,"2019-09-27":5,"2019-09-26":4,"2019-09-25":1,"2019-09-19":5,"2019-09-18":2,"2019-09-16":4,"2018-11-01":6,"2018-11-08":2,"2018-06-08":7,"2018-06-07":1,"2018-06-06":1,"2018-06-05":3,"2018-06-02":6,"2017-08-27":58,"2017-08-26":15,"2017-08-25":76,"2017-08-24":12,"2017-03-13":1,"2018-02-06":38,"2018-02-05":18,"2018-01-31":5,"2018-01-30":28,"2018-01-29":51,"2018-01-28":6,"2018-01-26":7,"2018-01-25":7,"2017-11-29":8,"2017-11-28":19,"2017-11-27":6,"2017-11-26":9,"2017-11-25":3,"2017-11-24":18,"2017-11-23":2,"2017-11-22":30,"2017-11-21":17,"2017-11-20":17,"2017-11-19":8,"2017-11-18":13,"2017-11-16":14,"2017-11-15":23,"2017-11-12":8,"2017-11-11":6,"2017-11-10":4,"2017-11-09":2,"2017-11-08":2,"2017-11-06":10,"2017-11-04":10,"2017-11-03":6,"2017-11-02":6,"2017-11-01":7,"2017-10-31":15,"2017-10-30":4,"2017-10-29":14,"2017-10-28":5,"2017-10-27":11,"2017-10-26":4,"2017-10-25":1,"2017-10-24":9,"2017-10-23":2,"2017-10-22":9,"2017-10-21":9,"2017-10-20":12,"2017-10-19":7,"2017-10-17":8,"2017-10-16":3,"2017-10-13":8,"2017-10-12":5,"2017-10-09":4,"2017-10-08":4,"2017-10-06":4,"2017-10-04":2,"2017-09-30":3,"2017-09-29":4,"2017-09-27":3,"2017-09-23":1,"2017-09-22":5,"2017-09-13":4,"2017-09-12":12,"2017-09-10":5,"2017-09-09":2,"2017-09-07":1,"2017-09-06":1,"2018-08-12":2,"2018-08-08":1,"2018-08-07":2,"2018-08-06":9,"2018-10-14":2,"2018-10-13":3,"2018-10-12":3,"2018-10-09":4,"2018-04-01":21,"2018-03-31":17,"2018-03-30":7,"2018-03-24":2,"2018-03-18":9,"2018-03-17":5,"2018-03-10":16,"2018-03-02":13,"2018-03-01":4,"2018-02-28":15,"2018-02-27":16,"2018-02-26":49,"2018-02-25":11,"2018-02-24":27,"2018-02-23":55,"2018-02-22":21,"2017-12-11":24,"2017-12-10":7,"2017-12-09":5,"2017-12-08":10,"2017-12-07":11,"2017-12-06":24,"2017-12-05":12,"2017-12-04":7,"2017-12-03":35,"2017-12-01":21,"2017-11-30":21,"2017-12-25":1,"2018-09-23":3,"2018-02-20":5,"2018-02-19":7,"2018-02-17":4,"2018-02-16":1,"2018-02-14":11,"2018-02-10":9,"2018-02-08":8,"2018-02-07":11,"2018-02-04":12,"2018-02-03":4,"2018-01-22":19,"2018-01-20":18,"2018-01-19":11,"2018-01-07":2,"2018-01-05":7,"2018-01-04":4,"2017-12-28":2,"2017-12-27":4,"2017-09-03":16,"2017-09-02":13,"2017-09-01":45,"2017-08-31":10,"2017-08-30":11,"2017-08-29":10,"2017-08-28":2,"2017-09-05":1,"2018-05-31":3,"2018-05-29":5,"2018-05-28":22,"2018-05-22":2,"2018-05-20":5,"2018-05-18":9,"2018-05-13":2,"2018-05-12":3,"2018-05-10":13,"2018-05-09":3,"2018-05-08":6,"2018-05-06":2,"2018-05-05":4,"2018-04-27":2,"2018-04-18":6,"2018-04-16":1,"2018-04-15":2,"2018-04-14":5,"2018-04-13":1,"2018-04-12":7,"2018-04-11":2,"2018-04-10":2,"2018-04-09":5,"2018-04-07":9,"2018-04-06":11,"2018-04-05":6,"2018-04-04":33,"2018-04-03":2,"2018-04-02":6,"2017-08-23":23,"2017-08-22":55,"2017-08-21":12,"2017-06-11":2,"2017-06-10":2,"2017-06-09":20,"2017-06-08":14,"2017-06-07":15,"2017-06-06":16,"2017-06-05":16,"2017-12-13":2,"2017-12-24":1,"2017-02-20":1},"yearInfo":{"2017":{"stats":{"books":8,"finished":8,"days":96,"notes":1062},"ordered":[48,57,61,45,58,53,62,63],"top3":[48,57,61]},"2018":{"stats":{"books":20,"finished":16,"days":155,"notes":1225},"ordered":[57,52,60,28,58,39,34,50,33,51,43,30,44,54,55,56,59,47,46,40],"top3":[57,52,60]},"2019":{"stats":{"books":7,"finished":5,"days":128,"notes":516},"ordered":[29,38,39,42,41,35,49],"top3":[29,38,39]},"2020":{"stats":{"books":9,"finished":6,"days":89,"notes":1173},"ordered":[26,38,31,27,37,32,35,36,25],"top3":[26,38,31]},"2021":{"stats":{"books":2,"finished":1,"days":43,"notes":162},"ordered":[22,25],"top3":[22,25]},"2022":{"stats":{"books":6,"finished":2,"days":78,"notes":442},"ordered":[22,21,20,9,24,23],"top3":[22,21,20]},"2023":{"stats":{"books":8,"finished":1,"days":31,"notes":259},"ordered":[19,14,13,9,18,15,16,17],"top3":[19,14,13]},"2024":{"stats":{"books":8,"finished":1,"days":51,"notes":253},"ordered":[6,13,9,12,10,7,8,11],"top3":[6,13,9]},"2025":{"stats":{"books":5,"finished":3,"days":32,"notes":136},"ordered":[6,3,2,4,5],"top3":[6,3,2]},"2026":{"stats":{"books":3,"finished":2,"days":31,"notes":211},"ordered":[2,1,0],"top3":[2,1,0]}}};
+  /* READING_DATA_END */
+
   var BACK = { photo:"#/photos", poem:"#/poems", project:"#/projects", note:"#/notes" };
   function bi(zh, en){ return zh + '<span class="bi-en">' + en + '</span>'; }
   var LABEL = { photo:bi('全部照片','All Photos'), poem:bi('全部诗歌','All Poems'), project:bi('全部活动','All Activities'), note:bi('全部笔记','All Notes') };
@@ -570,10 +683,11 @@
     });
   }
 
+  function pagerLabel(item){ return item.displayTitle || item.title || item.from; }
   function pager(type, i, list){
-    var prev = i > 0 ? '<a class="prev" href="#/'+type+'/'+i+'">← ' + esc(list[i-1].title || list[i-1].from) + '</a>'
+    var prev = i > 0 ? '<a class="prev" href="#/'+type+'/'+i+'">← ' + esc(pagerLabel(list[i-1])) + '</a>'
                      : '<span class="prev disabled">← ' + bi('上一个','Previous') + '</span>';
-    var next = i < list.length-1 ? '<a class="next" href="#/'+type+'/'+(i+2)+'">' + esc(list[i+1].title || list[i+1].from) + ' →</a>'
+    var next = i < list.length-1 ? '<a class="next" href="#/'+type+'/'+(i+2)+'">' + esc(pagerLabel(list[i+1])) + ' →</a>'
                                  : '<span class="next disabled">' + bi('下一个','Next') + ' →</span>';
     return '<nav class="detail-pager">' + prev + next + '</nav>';
   }
@@ -611,23 +725,36 @@
       + '</article>';
   }
 
+  function poemPager(i){
+    var order = orderedIndices(DATA.poems.map(function(_, k){ return k; }));
+    var p = order.indexOf(i);
+    var prev = p > 0 ? '<a class="prev" href="#/poem/' + (order[p-1] + 1) + '">← ' + esc(DATA.poems[order[p-1]].title) + '</a>'
+                     : '<span class="prev disabled">← ' + bi('上一首','Previous') + '</span>';
+    var next = p < order.length - 1 ? '<a class="next" href="#/poem/' + (order[p+1] + 1) + '">' + esc(DATA.poems[order[p+1]].title) + ' →</a>'
+                                    : '<span class="next disabled">' + bi('下一首','Next') + ' →</span>';
+    return '<nav class="detail-pager pager-top">' + prev + next + '</nav>';
+  }
+
   function renderPoem(i){
     var d = DATA.poems[i]; if(!d) return null;
     var blocks = d.stanzas.map(function(st, si){
       var lines = st.map(function(l){ return '<span>' + esc(l) + '</span>'; }).join('');
       return '<div class="pd-stanza' + (si === 0 ? '' : ' break') + '">' + lines + '</div>';
     }).join('');
-    var ar = sideArrows('poem', i, DATA.poems.length);
-    return '<article class="detail">'
+    var pic = POEM_PICTURES[d.title];
+    var picHtml = pic ? '<img class="pd-picture" src="' + pic + '" alt="' + esc(d.title)
+      + ' 配图" loading="lazy">' : '';
+    return '<article class="detail"><div class="prose">'
       + '<div class="detail-top"><a class="detail-back" href="' + BACK.poem + '">← ' + LABEL.poem + '</a>'
       + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
+      + picHtml
+      + poemPager(i)
       + '<div class="poem-detail">'
-      + ar.prev + ar.next
       + '<div class="pd-meta"><span>' + formatPoemDate(d.date) + '</span>'
       + '<span>' + esc(d.coll) + '</span></div>'
       + '<h1>' + esc(d.title) + '</h1>'
       + '<div class="pd-body ' + (d.genre === '现代诗' ? 'modern' : 'tight') + '">' + blocks + '</div>'
-      + '</div></article>';
+      + '</div></div></article>';
   }
 
   function renderProject(i){
@@ -643,16 +770,89 @@
       + '</div></article>';
   }
 
+  function bookPager(i){
+    var books = READING_DATA.books;
+    var prev = i > 0 ? '<a class="prev" href="#/note/' + i + '">← ' + esc(books[i-1].displayTitle) + '</a>'
+                     : '<span class="prev disabled">← ' + bi('上一个','Previous') + '</span>';
+    var next = i < books.length - 1 ? '<a class="next" href="#/note/' + (i+2) + '">' + esc(books[i+1].displayTitle) + ' →</a>'
+                                    : '<span class="next disabled">' + bi('下一个','Next') + ' →</span>';
+    return '<nav class="detail-pager">' + prev + next + '</nav>';
+  }
+
+  function highlightGroups(highlights){
+    var groups = {};
+    var order = [];
+    highlights.forEach(function(h){
+      var key = h.chapterName || bi('未分章','Uncategorized');
+      if(!groups[key]){ groups[key] = []; order.push(key); }
+      groups[key].push(h);
+    });
+    return order.map(function(key){
+      var rows = groups[key].map(function(h){
+        return '<li class="bk-hl"><p>' + esc(h.text) + '</p>'
+          + (h.createTime ? '<time>' + h.createTime + '</time>' : '') + '</li>';
+      }).join('');
+      return '<div class="bk-group"><h4>' + esc(key) + '</h4><ul>' + rows + '</ul></div>';
+    }).join('');
+  }
+
+  function thoughtHtml(t){
+    return '<li class="bk-thought">'
+      + '<span class="bk-kind">' + esc(t.kind || bi('想法','Thought')) + '</span>'
+      + (t.abstract ? '<blockquote>' + esc(t.abstract).replace(/\n/g, '<br>') + '</blockquote>' : '')
+      + (t.content ? '<p>' + esc(t.content).replace(/\n/g, '<br>') + '</p>' : '')
+      + (t.createTime ? '<time>' + t.createTime + '</time>' : '') + '</li>';
+  }
+
   function renderNote(i){
-    var d = DATA.notes[i]; if(!d) return null;
-    return '<article class="detail"><div class="prose">'
+    var b = READING_DATA.books[i]; if(!b) return null;
+    var shell = '<article class="detail"><div class="prose">'
       + '<div class="detail-top"><a class="detail-back" href="' + BACK.note + '">← ' + LABEL.note + '</a>'
       + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
-      + '<p class="year">' + esc(d.country) + ' · ' + esc(d.date) + '</p>'
-      + '<p class="note-text">' + esc(d.text) + '</p>'
-      + '<p class="note-from">来自<span class="bi-en">From</span>：' + esc(d.from) + '</p>'
-      + pager('note', i, DATA.notes)
+      + '<div class="bk-head">'
+      + '<img class="bk-cover" src="' + b.cover + '" alt="' + esc(b.title) + ' 封面">'
+      + '<div class="bk-info"><h1>' + esc(b.displayTitle) + '</h1>'
+      + '<p class="bk-author">' + esc(b.author) + '</p>'
+      + '<p class="bk-cats">' + b.cats.map(esc).join(' · ') + '</p>'
+      + '<div class="bk-progress"><meter min="0" max="100" value="' + b.progress + '"></meter><b>' + b.progress + '%</b></div>'
+      + '<p class="bk-counts">' + bi('划线','Highlights') + ' ' + b.h + ' · ' + bi('想法','Thoughts') + ' ' + b.t + '</p>'
+      + '</div></div>'
+      + bookPager(i)
+      + '<div class="bk-body" data-book-json="' + esc(b.json) + '"><p class="bk-loading muted">'
+      + bi('正在加载划线与想法…','Loading highlights and thoughts…') + '</p></div>'
       + '</div></article>';
+
+    setTimeout(function(){
+      var box = document.querySelector('[data-book-json]');
+      if(!box) return;
+      fetch('assets/books/' + b.json)
+        .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(d){
+          var hl = (d.highlights || []).length;
+          var rawThoughts = d.thoughts || [];
+          var orderedThoughts = rawThoughts.filter(function(t){ return t.kind === '整本书评'; })
+            .concat(rawThoughts.filter(function(t){ return t.kind !== '整本书评'; }));
+          var th = rawThoughts.length;
+          var html = '';
+          if(th){
+            html += '<section class="bk-section"><h3>' + bi('想法','Thoughts')
+              + '<span class="bi-en">' + th + '</span></h3><ul class="bk-thoughts">'
+              + orderedThoughts.map(thoughtHtml).join('') + '</ul></section>';
+          }
+          if(hl){
+            html += '<section class="bk-section"><h3>' + bi('划线','Highlights')
+              + '<span class="bi-en">' + hl + '</span></h3>' + highlightGroups(d.highlights) + '</section>';
+          }
+          if(!html) html = '<p class="muted">' + bi('这本书暂无划线或想法。','No highlights or thoughts yet.') + '</p>';
+          if(d.readerLink) html += '<p><a class="bk-link" href="' + d.readerLink + '" target="_blank" rel="noopener">'
+            + bi('在微信读书中打开','Open in WeChat Reading') + ' ↗</a></p>';
+          box.innerHTML = html;
+        })
+        .catch(function(){
+          box.innerHTML = '<p class="muted">' + bi('加载失败，请确认本地预览服务正在运行。','Failed to load. Check the local preview server.') + '</p>';
+        });
+    }, 0);
+    return shell;
   }
 
   var MONTH_NAMES = ["一月","二月","三月","四月","五月","六月","七月","八月","九月","十月","十一月","十二月"];
@@ -1023,17 +1223,202 @@
     return listShell('projects', '<ul class="fade-list">' + items + '</ul>');
   }
 
-  function renderNoteList(){
-    var items = DATA.notes.map(function(d, i){
-      return '<a class="card" href="#/note/' + (i+1) + '">'
-        + '<div class="meta"><span>' + esc(d.country) + '</span><span>' + esc(d.date) + '</span></div>'
-        + '<p class="note">' + esc(d.text) + '</p>'
-        + '<span class="from">来自<span class="bi-en">From</span>：' + esc(d.from) + ' ↗</span></a>';
-    }).join('');
-    return listShell('notes', '<div class="cards">' + items + '</div>');
+  // ===== 阅读笔记：年度概览 / 日历热力 / 时间线 / 书架 =====
+  function heatLevel(n){
+    if(!n) return 0;
+    if(n >= 10) return 4;
+    if(n >= 6) return 3;
+    if(n >= 3) return 2;
+    return 1;
   }
 
-  var RENDER_LIST = { photos:renderPhotoList, poems:renderPoemList, projects:renderProjectList, notes:renderNoteList, calendar:renderCalendar, collections:renderCollections, equipment:renderEquipment, poemCollections:renderPoemCollections };
+  function localDateStr(d){
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function yearHeatHtml(year){
+    var dc = READING_DATA.dayCounts;
+    var first = new Date(year, 0, 1);
+    var daysInYear = (new Date(year + 1, 0, 1) - first) / 86400000;
+    var offset = (first.getDay() + 6) % 7; // 周一为一周起点
+    var cols = Math.ceil((offset + daysInYear) / 7);
+    var total = cols * 7;
+
+    // 月份标签：该月 1 日所在列
+    var monthLabels = [];
+    for(var mo = 0; mo < 12; mo++){
+      var d1 = new Date(year, mo, 1);
+      var col = Math.floor((offset + Math.round((d1 - first) / 86400000)) / 7);
+      monthLabels.push('<span class="heat-month" style="grid-column:' + (col + 1) + '">' + (mo + 1) + '月</span>');
+    }
+
+    var cells = [];
+    for(var k = 0; k < total; k++){
+      if(k < offset || k >= offset + daysInYear){
+        cells.push('<span class="heat-cell lv0"></span>');
+        continue;
+      }
+      var dayIdx = k - offset;
+      var d = new Date(year, 0, dayIdx + 1);
+      var ds = localDateStr(d);
+      var n = dc[ds] || 0;
+      cells.push('<span class="heat-cell lv' + heatLevel(n) + '" title="' + ds
+        + (n ? ' · ' + n + ' 条记录' : '') + '"></span>');
+    }
+    return '<div class="heat-months">' + monthLabels.join('') + '</div>'
+      + '<div class="heat-grid" style="grid-template-columns:repeat(' + cols + ',1fr)">'
+      + cells.join('') + '</div>';
+  }
+
+  // ===== 条形书架（em 单位，随 .strip 字号整体缩放） =====
+  var STRIP_SLOTS = {
+    0:{x:0,rot:0,op:1,z:6},
+    '-1':{x:-10,rot:-6,op:.95,z:5},
+    1:{x:10,rot:6,op:.95,z:5},
+    '-2':{x:-17.5,rot:-9,op:.55,z:4},
+    2:{x:17.5,rot:9,op:.55,z:4},
+    '-3':{x:-23.5,rot:-11,op:.22,z:3},
+    3:{x:23.5,rot:11,op:.22,z:3}
+  };
+  var stripOffset = 0;
+  function defaultStripOffset(year){
+    var n = READING_DATA.yearInfo[year].ordered.length;
+    return Math.max(0, Math.floor((n - 1) / 2));
+  }
+  function stripStageHtml(year){
+    var ordered = READING_DATA.yearInfo[year].ordered;
+    return ordered.map(function(bookIdx, i){
+      var p = i - stripOffset;
+      var s = STRIP_SLOTS[p];
+      var b = READING_DATA.books[bookIdx];
+      var style = s
+        ? 'transform:translateX(' + s.x + 'em) rotate(' + s.rot + 'deg);opacity:' + s.op + ';z-index:' + s.z
+        : 'opacity:0;pointer-events:none;transform:translateX(0)';
+      return '<img class="strip-book" src="' + b.cover + '" alt="' + esc(b.displayTitle)
+        + ' 封面" loading="lazy" style="' + style + '" data-go="#/note/' + (bookIdx + 1) + '">';
+    }).join('');
+  }
+  function stripHtml(year){
+    return '<div class="strip" id="strip"><div class="strip-stage">' + stripStageHtml(year) + '</div></div>';
+  }
+
+  var journalYear = 0;
+  function journalYears(){ return Object.keys(READING_DATA.yearInfo).map(Number).sort(); }
+
+  function renderNoteJournal(){
+    var years = journalYears();
+    journalYear = years[years.length - 1];
+    stripOffset = defaultStripOffset(journalYear);
+    return '<article class="detail journal">'
+      + '<div class="detail-top"><a class="detail-back" href="#/">← ' + bi('首页','Home') + '</a>'
+      + '<div class="detail-actions">'
+      + '<a href="#/shelf">' + bi('书架','Shelf') + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div></div>'
+      + '<div class="journal-body" id="journalBody">' + journalBodyHtml(journalYear) + '</div>'
+      + '</article>';
+  }
+
+  function journalBodyHtml(year){
+    var info = READING_DATA.yearInfo[year];
+    if(!info) return '';
+    var s = info.stats;
+    var statDefs = [
+      [s.books, '本', '读过', 'Books read'],
+      [s.finished, '本', '读完', 'Finished'],
+      [s.days, '天', '阅读', 'Active days'],
+      [s.notes, '条', '笔记', 'Notes']
+    ];
+    var stats = statDefs.map(function(x){
+      return '<div class="j-stat"><b>' + x[0] + '<span class="j-unit">' + x[1]
+        + '</span></b><span class="j-rest">' + x[2]
+        + '<span class="bi-en">' + x[3] + '</span></span></div>';
+    }).join('');
+
+    return '<div class="j-hero">'
+      + '<div class="j-year-row"><b class="j-year" id="jYear" title="滚轮切换年份">'
+      + year + '</b></div>'
+      + '<h1 class="j-title">我的阅读手记</h1></div>'
+      + stripHtml(year)
+      + '<div class="j-stats">' + stats + '</div>'
+      + '<section class="j-calendar"><h3>' + bi('全年阅读日历','Reading Calendar') + '</h3>'
+      + yearHeatHtml(year) + '</section>';
+  }
+
+  function shelfCardHtml(b){
+    return '<a class="book-card" href="#/note/' + (b.idx + 1) + '" data-cat="'
+      + esc(b.cats[0] || '') + '">'
+      + '<img class="book-cover" src="' + b.cover + '" alt="' + esc(b.displayTitle) + ' 封面" loading="lazy">'
+      + '<span class="book-meta"><span class="book-title">' + esc(b.shortTitle) + '</span> '
+      + '<span class="book-author">' + esc(b.displayAuthor) + '</span>'
+      + '<span class="book-stats"><meter min="0" max="100" value="' + b.progress + '"></meter></span></span></a>';
+  }
+
+  function renderShelf(){
+    var cards = READING_DATA.books.map(shelfCardHtml).join('');
+    return '<article class="detail">'
+      + '<div class="detail-top"><a class="detail-back" href="#/notes">← ' + bi('笔记','Notes') + '</a>'
+      + '<a class="detail-close" href="#/">' + bi('关闭','Close') + ' ✕</a></div>'
+      + '<h2 class="list-title">' + bi('书架','Shelf') + '</h2>'
+      + '<div class="shelf-grid" id="shelfGrid">' + cards + '</div></article>';
+  }
+
+  var RENDER_LIST = { photos:renderPhotoList, poems:renderPoemList, projects:renderProjectList, notes:renderNoteJournal, shelf:renderShelf, calendar:renderCalendar, collections:renderCollections, equipment:renderEquipment, poemCollections:renderPoemCollections };
+
+  function wheelLock(ms){
+    var last = 0;
+    return function(){
+      var now = Date.now();
+      if(now - last < ms) return false;
+      last = now;
+      return true;
+    };
+  }
+
+  function wireJournal(){
+    var body = document.getElementById('journalBody');
+    var yearEl = document.getElementById('jYear');
+    var years = journalYears();
+    var yearLock = wheelLock(420);
+    var stripLock = wheelLock(280);
+
+    if(yearEl){
+      yearEl.addEventListener('wheel', function(e){
+        e.preventDefault();
+        if(!yearLock()) return;
+        var pos = years.indexOf(journalYear);
+        var np = pos + (e.deltaY > 0 ? 1 : -1);
+        if(np < 0 || np >= years.length) return;
+        body.style.opacity = 0;
+        setTimeout(function(){
+          journalYear = years[np];
+          stripOffset = defaultStripOffset(journalYear);
+          body.innerHTML = journalBodyHtml(journalYear);
+          wireJournal();
+          body.style.opacity = 1;
+        }, 300);
+      }, {passive:false});
+    }
+
+    var strip = document.getElementById('strip');
+    if(strip){
+      strip.addEventListener('wheel', function(e){
+        e.preventDefault();
+        if(!stripLock()) return;
+        var max = Math.max(0, READING_DATA.yearInfo[journalYear].ordered.length - 1);
+        var nv = stripOffset + (e.deltaY > 0 ? 1 : -1);
+        if(nv < 0 || nv > max) return;
+        stripOffset = nv;
+        document.querySelector('#strip .strip-stage').innerHTML = stripStageHtml(journalYear);
+      }, {passive:false});
+
+      strip.addEventListener('click', function(e){
+        var img = e.target.closest('.strip-book');
+        if(img && img.dataset.go) location.hash = img.dataset.go;
+      });
+    }
+  }
 
   function route(){
     var home = document.getElementById('view-home');
@@ -1097,11 +1482,12 @@
       window.scrollTo(0, 0);
       return;
     }
-    var lm = h.match(/^#\/(photos|poems|projects|notes|collections|equipment)$/);
+    var lm = h.match(/^#\/(photos|poems|projects|notes|shelf|collections|equipment)$/);
     if(lm){
       home.hidden = true;
       detail.hidden = false;
       detail.innerHTML = RENDER_LIST[lm[1]]();
+      if(lm[1] === 'notes') wireJournal();
       window.scrollTo(0, 0);
       return;
     }
@@ -1129,7 +1515,9 @@
 
   document.addEventListener('keydown', function(e){
     if(/^#\/(poem|photo)\/\d+/.test(location.hash) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')){
-      var a = document.querySelector('a.side-arrow.' + (e.key === 'ArrowLeft' ? 'prev' : 'next'));
+      var sel = 'a.' + (e.key === 'ArrowLeft' ? 'prev' : 'next');
+      var a = document.querySelector('.detail-pager ' + sel)
+        || document.querySelector('a.side-arrow.' + (e.key === 'ArrowLeft' ? 'prev' : 'next'));
       if(a){ e.preventDefault(); a.click(); }
     }
   });

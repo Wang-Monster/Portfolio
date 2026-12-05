@@ -1,0 +1,46 @@
+{
+  "bookId": "825036",
+  "title": "一句顶一万句",
+  "author": "刘震云",
+  "cover": "https://wfqqreader-1252317822.image.myqcloud.com/cover/36/825036/t6_825036.jpg",
+  "readerLink": "https://weread.qq.com/web/reader/0a0326d05c96cc0a0c08b72",
+  "deepLink": "https://weread.qq.com/book-detail?type=1&v=0a0326d05c96cc0a0c08b72",
+  "category": "精品小说-年代小说；精品小说-影视原著",
+  "readingProgress": 100,
+  "markedStatus": 4,
+  "bookmarkCount": 0,
+  "exportTime": "2026-12-04 16:02:18",
+  "highlights": [
+    {
+      "bookmarkId": "825036_2_0-23",
+      "chapterUid": 2,
+      "chapterName": "",
+      "text": "杨百顺他爹是个卖豆腐的。别人叫他卖豆腐的老杨。",
+      "colorStyle": null,
+      "createTime": "2017-12-13"
+    }
+  ],
+  "thoughts": [
+    {
+      "reviewId": "2835190_6VWwvHUl6",
+      "kind": "整本书评",
+      "chapterUid": null,
+      "chapterName": null,
+      "abstract": null,
+      "content": "人活着既然是要说话的，就要去找能和自己说到一起的，活一辈子也就是说一辈子。\n",
+      "star": 4,
+      "createTime": "2017-12-24",
+      "starRaw": 80
+    },
+    {
+      "reviewId": "2835190_6VFCY6AsO",
+      "kind": "划线想法",
+      "chapterUid": 2,
+      "chapterName": null,
+      "abstract": "杨百顺他爹是个卖豆腐的。别人叫他卖豆腐的老杨。",
+      "content": "一句一个句号，很有当面讲故事的感觉。\n",
+      "star": null,
+      "createTime": "2017-12-13"
+    }
+  ]
+}

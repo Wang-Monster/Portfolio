@@ -1,0 +1,77 @@
+{
+  "bookId": "908959",
+  "title": "一言力",
+  "author": "川上彻也",
+  "cover": "https://cdn.weread.qq.com/weread/cover/32/YueWen_908959/t6_YueWen_908959.jpg",
+  "readerLink": "https://weread.qq.com/web/reader/356326305dde9f3567c6b8f",
+  "deepLink": "https://weread.qq.com/book-detail?type=1&v=356326305dde9f3567c6b8f",
+  "category": "个人成长-沟通表达",
+  "readingProgress": 23,
+  "markedStatus": 3,
+  "bookmarkCount": 0,
+  "exportTime": "2026-12-04 16:01:57",
+  "highlights": [
+    {
+      "bookmarkId": "908959_10_517-632",
+      "chapterUid": 10,
+      "chapterName": "通过压缩产生力量",
+      "text": "根据京都大学研究生院下田宏教授的研究成果表明，人类在不转动眼球的情况下能够一次性辨认的文字数大约为9～13个字。至于文字方向是从左到右还是从上到下对研究结果并没有产生影响。\n",
+      "colorStyle": null,
+      "createTime": "2018-11-15"
+    },
+    {
+      "bookmarkId": "908959_6_1000-1080",
+      "chapterUid": 6,
+      "chapterName": "这场谈话，最终结果如何？",
+      "text": "这种完全按照时间顺序的转述，如流水账一般没有重点，迟迟听不到结论的报告应该是世界上最惹人心烦的东西了。\n",
+      "colorStyle": null,
+      "createTime": "2018-11-15"
+    },
+    {
+      "bookmarkId": "908959_5_1052-1141",
+      "chapterUid": 5,
+      "chapterName": "结论是什么？你的结论呢？",
+      "text": "能力出众的经营者或是在世界上举足轻重的领导人通常都是十分忙碌的，很多人不会有那个耐心去听你的长篇大论，他们要的只是结论。\n",
+      "colorStyle": null,
+      "createTime": "2018-11-15"
+    },
+    {
+      "bookmarkId": "908959_3_3708-3784",
+      "chapterUid": 3,
+      "chapterName": "前言",
+      "text": "“希望你能明白，我不希望在这场选举中把年龄变成争论的焦点。换句话说，我并不打算让大家把注意力都集中到对方候选人（蒙代尔）是多么年轻和稚嫩这一点上来。”\n",
+      "colorStyle": null,
+      "createTime": "2018-11-15"
+    },
+    {
+      "bookmarkId": "908959_3_795-851",
+      "chapterUid": 3,
+      "chapterName": "前言",
+      "text": "日本人相信，语言中寄宿着神灵的力量，并称之为“言灵”。\n",
+      "colorStyle": null,
+      "createTime": "2018-11-08"
+    }
+  ],
+  "thoughts": [
+    {
+      "reviewId": "2835190_73W8BNCWH",
+      "kind": "划线想法",
+      "chapterUid": 6,
+      "chapterName": null,
+      "abstract": "这种完全按照时间顺序的转述，如流水账一般没有重点，迟迟听不到结论的报告应该是世界上最惹人心烦的东西了。",
+      "content": "时间顺序用于讲故事还行，作汇报的话是最糟糕的啦。",
+      "star": null,
+      "createTime": "2018-11-15"
+    },
+    {
+      "reviewId": "2835190_73W79irZP",
+      "kind": "划线想法",
+      "chapterUid": 3,
+      "chapterName": null,
+      "abstract": "“希望你能明白，我不希望在这场选举中把年龄变成争论的焦点。换句话说，我并不打算让大家把注意力都集中到对方候选人（蒙代尔）是多么年轻和稚嫩这一点上来。”",
+      "content": "话题提问的是我，但涉及的是你我，何不为对方着想一下呢？",
+      "star": null,
+      "createTime": "2018-11-15"
+    }
+  ]
+}

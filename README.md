@@ -7,11 +7,14 @@
 ```
 .
 ├── index.html              # 发布入口，全部逻辑与样式内联
+├── publish.ps1             # 一键发布到 GitHub 的脚本（手动执行）
 ├── assets/
-│   ├── covers/             # 唱片封面母版（35 张，1000×1000 透明 PNG）
-│   ├── animals/            # 体裁动物图标（4 张，1000×1000 透明 PNG）
-│   ├── colors/             # 卡片配色参考表 xlsx、card-colors.json、旧色库备份
-│   └── poems/              # 诗歌数据源：诗歌合集.txt、诗歌分组管理.xlsx、poems.json、原始照片
+│   ├── covers/             # 唱片封面母版（35 张，1000×1000 透明 PNG；现已改用豆包 CDN 外链，本地副本留档）
+│   ├── animals/            # 体裁动物图标（4 张，1000×1000 透明 PNG，运行时引用）
+│   ├── colors/             # 卡片配色：card-colors.json（构建输入）、配色参考表 xlsx（人工维护源）
+│   ├── pictures/           # 诗歌配图素材（96 张，16:9 WebP）+ poem-pictures.json（配图映射）
+│   ├── poems/              # 诗歌数据源：诗歌合集.txt、诗歌分组管理.xlsx、poems.json
+│   └── books/              # 微信读书导出：index.json（书籍索引）、json/（64 本划线/想法，运行时详情 fetch）、markdown/（导出附带的 markdown 副本）、export-summary.md、reading-data.json（构建中间产物）
 ├── tests/
 │   ├── smoke-test.js       # 渲染/数据/CSS 断言
 │   └── route-test.js       # 路由断言
@@ -28,7 +31,10 @@
 | `export-poem-json.py` | xlsx 导出 `poems.json` |
 | `process-animals.py` | 动物图标去底、统一 1000×1000 透明画布 |
 | `build-color-table.py` | 补全配色参考表并生成示例 |
-| `randomize-card-themes.py` | 固定种子洗牌，从参考表随机取 42 对卡片配色 |
+| `randomize-card-themes.py` | 固定种子洗牌，按诗歌数量从参考表随机取卡片配色 |
+| `build-reading-notes.js` | 读取 `assets/books` 微信读书导出，生成阅读数据并写入网页（概览/热力/书架） |
+| `assign-poem-pictures.js` | （旧）固定种子洗牌，为每首诗随机分配配图；因 txt 首行 BOM 问题会漏掉「居屋」，已被下方脚本取代 |
+| `reassign-poem-pictures.js` | 以 `index.html` 内嵌的 `DATA.poems`（43 首）为权威顺序，固定种子洗牌随机分配配图，结果写入 `index.html` 与 `poem-pictures.json`，重跑保持不变 |
 
 ## 本地预览
 
@@ -44,7 +50,17 @@ node tests/smoke-test.js
 node tests/route-test.js
 ```
 
-## 发布到 GitHub（一键脚本）
+## 发布到 GitHub（手动）
+
+> 发布为**手动操作**，不自动触发。执行前建议先跑一遍本地预览与测试确认无误。
+
+**发布前检查清单：**
+
+1. 本地预览：`node tools/static-server.js`，浏览器打开 http://localhost:8791，确认各页面（尤其诗歌配图、阅读笔记详情）正常。
+2. 跑测试：`node tests/smoke-test.js`、`node tests/route-test.js` 全绿。
+3. 确认 `index.html` 与 `assets/pictures/poem-pictures.json` 的配图映射一致（若改过配图需先跑 `node tools/reassign-poem-pictures.js`）。
+
+确认无误后，手动执行发布脚本：
 
 ```powershell
 .\publish.ps1 "本次改动说明"
@@ -74,10 +90,11 @@ lark-cli apps +release-get --app-id app_17k1z2gkep6 --release-id <上一步返�
 - **诗歌数据**：43 首真实诗歌（数据源为用户核对的 `诗歌合集.txt` 与 `诗歌分组管理.xlsx`），5 个合集（闲且志、片景、心潮、金子组诗、怀柔组诗），3 个体裁（现代诗 22、古体诗 19、短句 2），体裁固定按现代诗、古体诗、短句排列。
 - **现代诗分段**：按 txt 中的空行渲染诗节间距；古体诗与短句保持紧凑。
 - **卡片配色**：以 `卡片背景与字体颜色搭配参考表.xlsx` 为唯一来源，`randomize-card-themes.py` 固定种子洗牌后随机取 42 对，背景色全部唯一且刷新后稳定；旧 758 色库已移除并备份。
-- **卡片排序**：All Poems、合集详情、体裁详情的标题行右侧均有正/倒序切换（无框双箭头 ↑↓，深色箭头指示当前排序，默认倒序），选择写入 `localStorage`（键 `poem.sort.v1`），三个页面共用。
+- **卡片排序**：All Poems、合集详情、体裁详情的标题行右侧均有正/倒序切换（无框双箭头 ↑↓，深色箭头指示当前排序，默认倒序），选择写入 `localStorage`（键 `poem.sort.v1`），三个页面共用；诗歌详情页的左右切换箭头按同一顺序遍历——倒序时向右（→）进入时间更久远的一首，正序时向右进入更新的一首。
 - **合集唱片封面**：已分配封面的合集永久固定，更新网页不重新洗牌；仅新增合集时从剩余封面随机抽取并持久化（键 `vcoll.assignment.v2`），hover 显示合集名称。
 - **体裁动物图标**：同样随机分配且不重复，结果写入 `localStorage`（键 `genre.assignment.v2`），图标按 80% 显示，hover 显示体裁名称。
 - **键盘操作**：照片与诗歌详情页支持 ← / → 方向键切换。
 - **版面稳定**：`scrollbar-gutter: stable` 预留滚动条位置，切换页面时页眉与标题不位移。
 - **日历**：4:5 格子，无照片日显示日期，首尾空缺格用斜线补齐；封面图等比 contain 并留内边距。
-- **占位内容**：照片、活动、笔记、器材仍为占位素材，待后续替换。
+- **阅读笔记**：数据源为微信读书导出的 64 本书（`assets/books`，含 4000 条划线、1439 条想法、50 条整本书评）。`#/notes` 为年度阅读手记：年份大数字本身是时间滚轴（鼠标滚轮在年份上切换 2017–2026，带淡入淡出）；衬线大标题「我的阅读手记」；年度书籍以条形叠放陈列——默认居中，当前一本完整居中，左右各本以条带状交叠、轻微倾斜并逐级降低透明度，所有封面固定同一高度（宽度随原图比例自适应、不裁切），在条带上滚轮可向左右逐本切换，点击任意封面进入详情；四项年度统计无外框，量词与数字同行；下方为通栏红色渐变热力图（前后补齐为完整矩形、无图例）。书架独立为 `#/shelf` 路由（64 本书固定网格；封面固定统一高度、宽度随原图比例自适应、不裁切；书名显示分三级统一：书架页只显示主标题（去评注再截冒号前部分）；详情页标题与翻页标签去除圆/方括号评注但保留完整主副标题，作者始终完整显示；书名与作者之间留空格；进度条仅保留图形、不显示数字）。书籍详情页封面固定高度、宽度按原比例缩放、不裁切；想法与划线段落两端对齐；整本书评在想法区置顶；正文区想法在前、划线在后。诗歌详情页与书籍详情页共用同一 `.prose` 容器与阅读宽度（42rem）；诗歌左右切换改为顶部静态翻页标签（与书籍详情同款，无动态显隐）。每首诗歌详情页在关闭栏与翻页标签之间插入一张配图：由 `tools/reassign-poem-pictures.js` 以固定种子从 `assets/pictures`（96 张，均为 16:9 WebP）洗牌随机分配，43 张互不重复，结果同时写入 `index.html` 的 POEM_PICTURES 常量与 `assets/pictures/poem-pictures.json`，重跑保持不变（「第一次抽选后固定不变」由固定种子保证）。
+- **占位内容**：照片、活动、器材仍为占位素材，待后续替换。
