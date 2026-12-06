@@ -20,6 +20,7 @@
    "cats": [
     "文学-古代诗词"
    ],
+   "finished": false,
    "progress": 50,
    "h": 65,
    "t": 3,
@@ -38,6 +39,7 @@
     "文学-文学鉴赏",
     "文学-古代诗词"
    ],
+   "finished": true,
    "progress": 100,
    "h": 123,
    "t": 5,
@@ -57,6 +59,7 @@
     "精品小说-社会小说",
     "文学-经典作品"
    ],
+   "finished": true,
    "progress": 100,
    "h": 38,
    "t": 17,
@@ -74,6 +77,7 @@
    "cats": [
     "文学-现代诗歌"
    ],
+   "finished": true,
    "progress": 100,
    "h": 32,
    "t": 32,
@@ -92,7 +96,8 @@
     "精品小说-悬疑推理",
     "精品小说-影视原著"
    ],
-   "progress": 0,
+   "finished": true,
+   "progress": 100,
    "h": 0,
    "t": 1,
    "json": "json/728514.json"
@@ -110,7 +115,8 @@
     "精品小说-悬疑推理",
     "精品小说-影视原著"
    ],
-   "progress": 0,
+   "finished": true,
+   "progress": 100,
    "h": 0,
    "t": 1,
    "json": "json/728495.json"
@@ -127,6 +133,7 @@
    "cats": [
     "文学-散文杂著"
    ],
+   "finished": true,
    "progress": 100,
    "h": 46,
    "t": 94,
@@ -144,7 +151,8 @@
    "cats": [
     "精品小说-悬疑推理"
    ],
-   "progress": 0,
+   "finished": true,
+   "progress": 100,
    "h": 0,
    "t": 1,
    "json": "json/732182.json"
@@ -161,7 +169,8 @@
    "cats": [
     "精品小说-悬疑推理"
    ],
-   "progress": 0,
+   "finished": true,
+   "progress": 100,
    "h": 0,
    "t": 1,
    "json": "json/24058395.json"
@@ -178,6 +187,7 @@
    "cats": [
     "科学技术-科学科普"
    ],
+   "finished": false,
    "progress": 49,
    "h": 127,
    "t": 30,
@@ -195,6 +205,7 @@
    "cats": [
     "历史-世界史"
    ],
+   "finished": false,
    "progress": 2,
    "h": 1,
    "t": 1,
@@ -213,7 +224,8 @@
     "精品小说-悬疑推理",
     "精品小说-影视原著"
    ],
-   "progress": 0,
+   "finished": true,
+   "progress": 100,
    "h": 0,
    "t": 1,
    "json": "json/728497.json"
@@ -230,6 +242,7 @@
    "cats": [
     "经济理财-财经"
    ],
+   "finished": false,
    "progress": 6,
    "h": 5,
    "t": 0,
@@ -247,7 +260,8 @@
    "cats": [
     "文学-古代诗词"
    ],
-   "progress": 95,
+   "finished": true,
+   "progress": 100,
    "h": 98,
    "t": 38,
    "json": "json/29793579.json"
@@ -264,7 +278,8 @@
    "cats": [
     "文学-现代诗歌"
    ],
-   "progress": 99,
+   "finished": true,
+   "progress": 100,
    "h": 15,
    "t": 41,
    "json": "json/3300056625.json"
@@ -283,7 +298,8 @@
     "文学-经典作品",
     "文学-世界名著"
    ],
-   "progress": 0,
+   "finished": true,
+   "progress": 100,
    "h": 0,
    "t": 1,
    "json": "json/24242499.json"
@@ -300,7 +316,8 @@
    "cats": [
     "文学-外国文学"
    ],
-   "progress": 0,
+   "finished": true,
+   "progress": 100,
    "h": 0,
    "t": 1,
    "json": "json/26001263.json"
@@ -318,7 +335,8 @@
     "历史-历史小说",
     "精品小说-影视原著"
    ],
-   "progress": 0,
+   "finished": true,
+   "progress": 100,
    "h": 0,
    "t": 1,
    "json": "json/3300003224.json"
@@ -335,6 +353,7 @@
    "cats": [
     "个人成长-人生哲学"
    ],
+   "finished": false,
    "progress": 40,
    "h": 70,
    "t": 5,
@@ -352,6 +371,7 @@
    "cats": [
     "文学-现代诗歌"
    ],
+   "finished": true,
    "progress": 100,
    "h": 26,
    "t": 3,
@@ -369,7 +389,8 @@
    "cats": [
     "政治军事-政治"
    ],
-   "progress": 95,
+   "finished": true,
+   "progress": 100,
    "h": 138,
    "t": 2,
    "json": "json/25059365.json"
@@ -386,6 +407,7 @@
    "cats": [
     "精品小说-年代小说"
    ],
+   "finished": true,
    "progress": 100,
    "h": 2,
    "t": 1,
@@ -403,6 +425,7 @@
    "cats": [
     "文学-古典文学"
    ],
+   "finished": true,
    "progress": 100,
    "h": 249,
    "t": 100,
@@ -420,6 +443,7 @@
    "cats": [
     "文学-古代诗词"
    ],
+   "finished": false,
    "progress": 2,
    "h": 6,
    "t": 0,
@@ -437,6 +461,7 @@
    "cats": [
     "精品小说-科幻小说"
    ],
+   "finished": false,
    "progress": 25,
    "h": 15,
    "t": 9,
@@ -454,6 +479,7 @@
    "cats": [
     "文学-古代诗词"
    ],
+   "finished": false,
    "progress": 35,
    "h": 4,
    "t": 21,
@@ -471,6 +497,7 @@
    "cats": [
     "政治军事-政治"
    ],
+   "finished": true,
    "progress": 100,
    "h": 246,
    "t": 76,
@@ -488,6 +515,7 @@
    "cats": [
     "经济理财-财经"
    ],
+   "finished": true,
    "progress": 100,
    "h": 205,
    "t": 27,
@@ -506,6 +534,7 @@
     "精品小说-纪实小说",
     "文学-纪实文学"
    ],
+   "finished": true,
    "progress": 100,
    "h": 138,
    "t": 50,
@@ -523,6 +552,7 @@
    "cats": [
     "文学-经典作品"
    ],
+   "finished": true,
    "progress": 100,
    "h": 94,
    "t": 79,
@@ -540,6 +570,7 @@
    "cats": [
     "精品小说-悬疑推理"
    ],
+   "finished": true,
    "progress": 100,
    "h": 3,
    "t": 3,
@@ -557,6 +588,7 @@
    "cats": [
     "历史-历史读物"
    ],
+   "finished": true,
    "progress": 100,
    "h": 111,
    "t": 37,
@@ -575,6 +607,7 @@
     "政治军事-政治",
     "人物传记-军政领袖"
    ],
+   "finished": true,
    "progress": 100,
    "h": 284,
    "t": 5,
@@ -592,6 +625,7 @@
    "cats": [
     "政治军事-政治"
    ],
+   "finished": true,
    "progress": 100,
    "h": 35,
    "t": 6,
@@ -609,6 +643,7 @@
    "cats": [
     "文学-纪实文学"
    ],
+   "finished": true,
    "progress": 100,
    "h": 62,
    "t": 24,
@@ -626,7 +661,8 @@
    "cats": [
     "历史-中国古代"
    ],
-   "progress": 79,
+   "finished": true,
+   "progress": 100,
    "h": 43,
    "t": 3,
    "json": "json/857896.json"
@@ -643,7 +679,8 @@
    "cats": [
     "科学技术-科学科普"
    ],
-   "progress": 74,
+   "finished": true,
+   "progress": 100,
    "h": 85,
    "t": 6,
    "json": "json/27172939.json"
@@ -660,6 +697,7 @@
    "cats": [
     "精品小说-科幻小说"
    ],
+   "finished": true,
    "progress": 100,
    "h": 12,
    "t": 9,
@@ -677,6 +715,7 @@
    "cats": [
     "历史-历史典籍"
    ],
+   "finished": true,
    "progress": 100,
    "h": 64,
    "t": 72,
@@ -694,6 +733,7 @@
    "cats": [
     "文学-民间文学"
    ],
+   "finished": true,
    "progress": 100,
    "h": 47,
    "t": 27,
@@ -711,6 +751,7 @@
    "cats": [
     "哲学宗教-东方哲学"
    ],
+   "finished": false,
    "progress": 11,
    "h": 51,
    "t": 12,
@@ -729,6 +770,7 @@
     "精品小说-社会小说",
     "文学-经典作品"
    ],
+   "finished": true,
    "progress": 100,
    "h": 102,
    "t": 12,
@@ -746,6 +788,7 @@
    "cats": [
     "精品小说-科幻小说"
    ],
+   "finished": true,
    "progress": 100,
    "h": 21,
    "t": 16,
@@ -763,6 +806,7 @@
    "cats": [
     "精品小说-科幻小说"
    ],
+   "finished": true,
    "progress": 100,
    "h": 4,
    "t": 3,
@@ -780,6 +824,7 @@
    "cats": [
     "历史-中国古代"
    ],
+   "finished": true,
    "progress": 100,
    "h": 21,
    "t": 1,
@@ -798,6 +843,7 @@
     "精品小说-科幻小说",
     "文学-经典作品"
    ],
+   "finished": true,
    "progress": 100,
    "h": 106,
    "t": 56,
@@ -815,6 +861,7 @@
    "cats": [
     "个人成长-沟通表达"
    ],
+   "finished": false,
    "progress": 23,
    "h": 5,
    "t": 2,
@@ -832,6 +879,7 @@
    "cats": [
     "经济理财-理财"
    ],
+   "finished": false,
    "progress": 26,
    "h": 69,
    "t": 5,
@@ -849,6 +897,7 @@
    "cats": [
     "文学-古典文学"
    ],
+   "finished": true,
    "progress": 100,
    "h": 326,
    "t": 100,
@@ -866,6 +915,7 @@
    "cats": [
     "文学-古代诗词"
    ],
+   "finished": false,
    "progress": 5,
    "h": 4,
    "t": 0,
@@ -883,6 +933,7 @@
    "cats": [
     "精品小说-悬疑推理"
    ],
+   "finished": true,
    "progress": 100,
    "h": 10,
    "t": 9,
@@ -900,6 +951,7 @@
    "cats": [
     "社会文化-文化"
    ],
+   "finished": true,
    "progress": 100,
    "h": 13,
    "t": 4,
@@ -917,6 +969,7 @@
    "cats": [
     "经济理财-财经"
    ],
+   "finished": true,
    "progress": 100,
    "h": 155,
    "t": 95,
@@ -934,6 +987,7 @@
    "cats": [
     "政治军事-政治"
    ],
+   "finished": true,
    "progress": 100,
    "h": 174,
    "t": 7,
@@ -951,6 +1005,7 @@
    "cats": [
     "漫画-经典改编"
    ],
+   "finished": true,
    "progress": 100,
    "h": 0,
    "t": 1,
@@ -968,6 +1023,7 @@
    "cats": [
     "漫画-经典改编"
    ],
+   "finished": true,
    "progress": 100,
    "h": 0,
    "t": 1,
@@ -986,6 +1042,7 @@
     "精品小说-影视原著",
     "漫画-经典改编"
    ],
+   "finished": true,
    "progress": 100,
    "h": 0,
    "t": 1,
@@ -1005,6 +1062,7 @@
     "精品小说-社会小说",
     "文学-经典作品"
    ],
+   "finished": true,
    "progress": 100,
    "h": 145,
    "t": 100,
@@ -1022,6 +1080,7 @@
    "cats": [
     "精品小说-社会小说"
    ],
+   "finished": true,
    "progress": 100,
    "h": 79,
    "t": 30,
@@ -1039,6 +1098,7 @@
    "cats": [
     "社会文化-文化"
    ],
+   "finished": false,
    "progress": 27,
    "h": 2,
    "t": 1,
@@ -1056,6 +1116,7 @@
    "cats": [
     "历史-历史典籍"
    ],
+   "finished": true,
    "progress": 100,
    "h": 128,
    "t": 66,
@@ -1073,6 +1134,7 @@
    "cats": [
     "文学-经典作品"
    ],
+   "finished": true,
    "progress": 100,
    "h": 95,
    "t": 80,
@@ -1091,6 +1153,7 @@
     "精品小说-年代小说",
     "精品小说-影视原著"
    ],
+   "finished": true,
    "progress": 100,
    "h": 1,
    "t": 2,
@@ -1110,6 +1173,7 @@
     "精品小说-影视原著",
     "文学-经典作品"
    ],
+   "finished": true,
    "progress": 100,
    "h": 0,
    "t": 1,
@@ -1914,7 +1978,7 @@
   "2019": {
    "stats": {
     "books": 7,
-    "finished": 5,
+    "finished": 6,
     "days": 128,
     "notes": 516
    },
@@ -1936,7 +2000,7 @@
   "2020": {
    "stats": {
     "books": 9,
-    "finished": 6,
+    "finished": 8,
     "days": 89,
     "notes": 1173
    },
@@ -1946,9 +2010,9 @@
     31,
     27,
     37,
+    36,
     32,
     35,
-    36,
     25
    ],
    "top3": [
@@ -1976,74 +2040,74 @@
   "2022": {
    "stats": {
     "books": 6,
-    "finished": 2,
+    "finished": 3,
     "days": 78,
     "notes": 442
    },
    "ordered": [
     22,
-    21,
     20,
+    21,
     9,
     24,
     23
    ],
    "top3": [
     22,
-    21,
-    20
+    20,
+    21
    ]
   },
   "2023": {
    "stats": {
     "books": 8,
-    "finished": 1,
+    "finished": 6,
     "days": 31,
     "notes": 259
    },
    "ordered": [
-    19,
     14,
     13,
-    9,
-    18,
+    19,
     15,
     16,
-    17
+    17,
+    9,
+    18
    ],
    "top3": [
-    19,
     14,
-    13
+    13,
+    19
    ]
   },
   "2024": {
    "stats": {
     "books": 8,
-    "finished": 1,
+    "finished": 5,
     "days": 51,
     "notes": 253
    },
    "ordered": [
     6,
     13,
-    9,
-    12,
-    10,
     7,
     8,
-    11
+    11,
+    9,
+    12,
+    10
    ],
    "top3": [
     6,
     13,
-    9
+    7
    ]
   },
   "2025": {
    "stats": {
     "books": 5,
-    "finished": 3,
+    "finished": 5,
     "days": 32,
     "notes": 136
    },

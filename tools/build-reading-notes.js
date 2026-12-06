@@ -53,7 +53,8 @@ const books = index.books.map(function (b, i) {
       .split(/\s+/)[0],
     cover: b.cover,
     cats: b.category.split(/[；;]/).map(function (s) { return s.trim(); }).filter(Boolean),
-    progress: b.readingProgress,
+    finished: full.markedStatus === 4,
+    progress: full.markedStatus === 4 ? 100 : b.readingProgress,
     h: b.highlightCount,
     t: b.thoughtCount,
     json: b.json
@@ -71,7 +72,7 @@ Object.keys(yearBook).sort().forEach(function (year) {
   Object.keys(dayCounts).forEach(function (d) {
     if (d.slice(0, 4) === year) { days += 1; notes += dayCounts[d]; }
   });
-  const finished = active.filter(function (i) { return books[i].progress >= 100; }).length;
+  const finished = active.filter(function (i) { return books[i].finished; }).length;
   // 年度书籍排序：进度优先，其次想法数，再次当年记录数
   const ordered = active.slice().sort(function (a, b) {
     if (books[b].progress !== books[a].progress) return books[b].progress - books[a].progress;

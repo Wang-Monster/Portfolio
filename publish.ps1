@@ -29,8 +29,8 @@ function Invoke-Git {
     }
 }
 
-# 1. 同步文件（排除 .git 与 PyCharm 配置目录；robocopy 退出码 0-7 均为成功）
-robocopy $Source $Repo /MIR /XD '.git' '.idea' /XF 'Thumbs.db' /R:1 /W:1 /NFL /NDL /NJH /NP | Out-Null
+# 1. 同步文件（排除 .git、PyCharm 配置、本地运维依赖与工作记忆目录；robocopy 退出码 0-7 均为成功）
+robocopy $Source $Repo /MIR /XD '.git' '.idea' 'pkgs' '.workbuddy' /XF 'Thumbs.db' /R:1 /W:1 /NFL /NDL /NJH /NP | Out-Null
 if ($LASTEXITCODE -ge 8) {
     throw "文件同步失败，robocopy 退出码：$LASTEXITCODE"
 }

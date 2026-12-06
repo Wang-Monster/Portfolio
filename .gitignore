@@ -2,3 +2,5 @@
 *.swp
 Thumbs.db
 .DS_Store
+pkgs/
+.workbuddy/
