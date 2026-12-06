@@ -53,6 +53,7 @@
   nav.primary{display:flex;gap:1.1rem;font-family:var(--font-mono);font-size:.8rem}
   nav.primary a{color:var(--muted);transition:color .15s}
   nav.primary a:hover{color:var(--ink)}
+  nav.primary .nav-sep{color:var(--muted);opacity:.5;user-select:none}
   @media(max-width:540px){nav.primary{display:none}}
 
   /* ===== Hero ===== */
@@ -328,6 +329,8 @@
 <header class="site">
   <div class="header-inner">
     <nav class="primary" aria-label="Primary">
+      <a href="#/">首页<span class="bi-en">Home</span></a>
+      <span class="nav-sep">|</span>
       <a href="#/photos">摄影<span class="bi-en">Photography</span></a>
       <a href="#/notes">笔记<span class="bi-en">Notes</span></a>
       <a href="#/poems">诗歌<span class="bi-en">Poetry</span></a>
@@ -343,7 +346,7 @@
 
     <!-- Hero -->
     <section class="hero reveal">
-      <h1>Hey, I am BroadSights.</h1>
+      <h1>Hey, I am BroadSight.</h1>
       <h1>你好，我是风物长宜。</h1>
       <p class="tag">一位在图像、语言与安静观察交汇处焦虑的研究员。</p>
       <div class="bio">
@@ -506,7 +509,7 @@
           </a>
         </li>
         <li>
-          <a href="#">
+          <a href="https://weibo.com/u/5286936761" target="_blank" rel="noopener">
             <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 36c-52 0-88 34-88 78 0 24 13 45 34 59l-8 31 35-17c8 2 17 3 27 3 52 0 88-34 88-78S180 36 128 36Zm-24 88c-8 0-14-6-14-14s6-14 14-14 14 6 14 14-6 14-14 14Zm48 0c-8 0-14-6-14-14s6-14 14-14 14 6 14 14-6 14-14 14Z"/></svg>
             <span>新浪微博<span class="bi-en">Weibo</span></span><small>@长白山野生丁香茶 ↗</small>
           </a>
