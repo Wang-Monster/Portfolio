@@ -1,0 +1,13 @@
+# Cloudflare Pages 重定向配置
+# 放在静态输出根目录，随构建自动生效（无需在控制台点按钮）
+#
+# 说明：
+#   - 你的站点是 hash 路由（#/poem/27），SPA 无需额外的 history 路由回退。
+#   - 下面提供 www -> 裸域 的跳转规则，按需保留或删除。
+#   - 若以后有旧路径迁移，按「旧路径  新路径  状态码」格式追加即可。
+
+# www 子域跳转到裸域（如需启用，请确认域名解析了 www 记录）
+# https://www.broadsight.me/*  https://broadsight.me/:splat  301
+
+# 裸域强制 https（Cloudflare 已默认强制，此条仅为显式声明，可留空）
+# https://broadsight.me/*  https://broadsight.me/:splat  301

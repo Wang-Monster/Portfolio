@@ -1,0 +1,45 @@
+# Cloudflare Pages 响应头配置
+# 放在静态输出根目录，随构建自动生效（无需在控制台点按钮）
+#
+# 缓存策略说明：
+#   - 插图 WebP 文件名是内容寻址的（cutN.WebP，改图会换文件名），
+#     因此可设 immutable 永久缓存 —— 这是解决插图加载卡顿的核心。
+#   - HTML 短缓存 + must-revalidate，保证更新后能及时生效。
+#   - 其余静态资源（json/png）长缓存，带 ETag 兜底。
+
+# ===== 首页 HTML：短缓存，保证更新及时 =====
+/
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://miaoda.feishu.cn; font-src https://miaoda.feishu.cn; img-src 'self' data: https:; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Cache-Control: public, max-age=0, must-revalidate
+
+# ===== 诗歌插图（WebP）：内容寻址，永久缓存 =====
+/assets/pictures/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+# ===== 动物图标（PNG）：长缓存 =====
+/assets/animals/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+# ===== 读书笔记详情（JSON）：长缓存，带校验 =====
+/assets/books/json/*
+  Cache-Control: public, max-age=86400
+  Content-Type: application/json; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+# ===== 兜底：其余静态资源 =====
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

@@ -7,6 +7,8 @@
 ```
 .
 ├── index.html              # 发布入口，全部逻辑与样式内联
+├── _headers                # Cloudflare Pages 缓存与安全头（随构建自动生效）
+├── _redirects              # Cloudflare Pages 重定向规则（随构建自动生效）
 ├── publish.ps1             # 一键发布到 GitHub 的脚本（手动执行）
 ├── .gitignore              # 忽略 .idea、pkgs、.workbuddy 等
 ├── assets/
@@ -79,6 +81,7 @@ node tests/route-test.js
 1. 本地预览：`node tools/static-server.js`，浏览器打开 http://localhost:8791，确认各页面（尤其诗歌配图、阅读笔记详情）正常。
 2. 跑测试：`node tests/smoke-test.js`、`node tests/route-test.js` 全绿。
 3. 确认 `index.html` 与 `assets/pictures/poem-pictures.json` 的配图映射一致（若改过配图需先跑 `node tools/reassign-poem-pictures.js`）。
+4. 若改过缓存/安全头，确认根目录 `_headers`、`_redirects` 内容无误。
 
 确认无误后，手动执行发布脚本：
 
@@ -96,10 +99,38 @@ git config https.proxy http://127.0.0.1:7897
 # 取消代理：git config --unset http.proxy; git config --unset https.proxy
 ```
 
-## 关键实现备注
+## Cloudflare Pages 部署与缓存（域名 broadsight.me）
+
+站点采用 **GitHub 仓库 + Cloudflare Pages 原生 Git 集成**：代码存 GitHub，Cloudflare 监听 push 后在 Cloudflare 侧构建、托管与边缘分发。域名 `broadsight.me` 已绑定并配置 SSL。
+
+**项目为纯静态站点**（无构建步骤），Cloudflare Pages 配置：
+
+- Build command：留空（或 `exit 0`）
+- Output directory：`/`（仓库根目录，即 `index.html` 所在处）
+
+### `_headers` / `_redirects`（根目录，随构建自动生效）
+
+两个文件放在仓库根目录，与 `index.html` 同级，推送后 Cloudflare Pages 自动读取，**无需在控制台点按钮**：
+
+- **`_headers`**：缓存与安全头。核心是给插图设 `Cache-Control: public, max-age=31536000, immutable`（插图文件名 `cutN.WebP` 为内容寻址，改图即换名，永久缓存安全），解决插图首次加载慢、卡顿的问题。首页 HTML 设 `max-age=0, must-revalidate` 保证更新及时。其余含安全头（`X-Frame-Options`、`X-Content-Type-Options`、`Referrer-Policy`、`Permissions-Policy`、`Content-Security-Policy`）。
+- **`_redirects`**：重定向规则（`www` → 裸域等），当前以注释形式提供模板，按需启用。
+
+> 注意：`_headers` 中的 CSP 已放行内联脚本/样式（`'unsafe-inline'`）与外链字体/图片域名，勿随意收紧，否则页面会白屏或字体/封面失效。HSTS（`Strict-Transport-Security`）建议在 Cloudflare 控制台 **SSL/TLS → Edge Certificates → HSTS** 配置，而非写入 `_headers`。
+
+**发布后验证：**
+
+```powershell
+# 首页正常返回
+curl -sI https://broadsight.me/ | findstr "HTTP CF-Cache-Status"
+
+# 插图缓存头（应看到 immutable 与 CF-Cache-Status: HIT）
+curl -sI https://broadsight.me/assets/pictures/cut9.WebP | findstr "Cache-Control CF-Cache-Status"
+```
+
+> 插图首次访问为 `CF-Cache-Status: MISS`（回源），之后再访问应为 `HIT`，即缓存生效、加载不再卡顿。
 
 <!--
-
+## 关键实现备注
 - **诗歌数据**：43 首真实诗歌（数据源为用户核对的 `诗歌合集.txt` 与 `诗歌分组管理.xlsx`），5 个合集（闲且志、片景、心潮、金子组诗、怀柔组诗），3 个体裁（现代诗 22、古体诗 19、短句 2），体裁固定按现代诗、古体诗、短句排列。
 - **现代诗分段**：按 txt 中的空行渲染诗节间距；古体诗与短句保持紧凑。
 - **卡片配色**：以 `卡片背景与字体颜色搭配参考表.xlsx` 为唯一来源，`randomize-card-themes.py` 固定种子洗牌后随机取 42 对，背景色全部唯一且刷新后稳定；旧 758 色库已移除并备份。
