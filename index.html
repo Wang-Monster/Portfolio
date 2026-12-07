@@ -250,7 +250,9 @@
   .poem-detail .pd-stanza span{display:block}
   .poem-detail .pd-stanza.break{margin-top:1.5rem}
   .poem-detail .pd-body.tight .pd-stanza{margin-top:0}
-  .pd-picture{width:100%;height:auto;border-radius:10px;margin-bottom:1.6rem;display:block}
+  .pd-picture{width:100%;height:auto;border-radius:10px;margin-bottom:1.6rem;display:block;opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
+  .pd-picture.pd-loaded{opacity:1;transform:translateY(0)}
+  @media(prefers-reduced-motion:reduce){.pd-picture{opacity:1;transform:none;transition:none}}
   /* Card colors are embedded as POEM_CARD_THEMES, sourced from the color reference workbook */
   .poem-card{border-color:rgba(0,0,0,.12)}
 
@@ -262,6 +264,10 @@
   .agoll-cover{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
   .agoll-cover img{width:80%;height:80%;object-fit:contain;transition:transform .35s ease}
   .agoll-card:hover .agoll-cover img{transform:translateY(-.35rem) scale(1.03)}
+  .vcoll-cover img.reveal-img,.agoll-cover img.reveal-img{opacity:0;transform:scale(.88)}
+  .vcoll-cover img.reveal-img.reveal-on,.agoll-cover img.reveal-img.reveal-on{animation:revealZoom 1s cubic-bezier(.22,.61,.36,1) forwards}
+  @keyframes revealZoom{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+  @media(prefers-reduced-motion:reduce){.vcoll-cover img.reveal-img,.agoll-cover img.reveal-img{opacity:1;transform:none}}
   .agoll-title{font-family:var(--font-serif);font-weight:600;font-size:1.05rem;margin-top:.9rem;opacity:0;transform:translateY(.4rem);transition:opacity .3s ease,transform .3s ease;text-align:center}
   .agoll-card:hover .agoll-title,.agoll-card:focus-visible .agoll-title{opacity:1;transform:translateY(0)}
   .vcoll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem 1.6rem;margin-top:1.6rem}
@@ -1194,7 +1200,7 @@
     var cards = DATA.poemCollections.map(function(c){
       var cover = assignment[c.id];
       return '<a class="vcoll-card" href="#/poem-collection/' + c.id + '">'
-        + '<span class="vcoll-cover"><img src="' + cover + '" alt="' + esc(c.title) + ' 唱片封面"></span>'
+        + '<span class="vcoll-cover"><img class="reveal-img" src="' + cover + '" alt="' + esc(c.title) + ' 唱片封面"></span>'
         + '<span class="vcoll-title">' + esc(c.title) + '</span></a>';
     }).join('');
     return listShell('poemCollections', '<div class="vcoll-grid">' + cards + '</div>');
@@ -1252,7 +1258,7 @@
     var cards = genreOrder().map(function(g){
       var cover = assignment[g];
       return '<a class="agoll-card" href="#/genre/' + encodeURIComponent(g) + '">'
-        + '<span class="agoll-cover"><img src="' + cover + '" alt="' + esc(g) + ' 动物图标"></span>'
+        + '<span class="agoll-cover"><img class="reveal-img" src="' + cover + '" alt="' + esc(g) + ' 动物图标"></span>'
         + '<span class="agoll-title">' + esc(g) + '</span></a>';
     }).join('');
     return '<article class="detail">'
@@ -1584,6 +1590,30 @@
     window.scrollTo(0, 0);
   }
 
+  // ===== 诗歌配图滑入显现：图片加载完成后再触发 =====
+  function wirePoemPictures(){
+    var imgs = document.querySelectorAll('img.pd-picture, img.reveal-img');
+    imgs.forEach(function(img){
+      if(img.dataset.pdWired) return;
+      img.dataset.pdWired = '1';
+      var shown = false;
+      function show(){
+        if(shown) return;
+        shown = true;
+        if(img.classList.contains('pd-picture')){ img.classList.add('pd-loaded'); }
+        else { img.classList.add('reveal-on'); }
+      }
+      img.addEventListener('load', show);
+      img.addEventListener('error', show);
+      // 缓存命中时 load 可能在监听器挂载前已派发，用 rAF 轮询 complete 兜底
+      (function poll(){
+        if(shown) return;
+        if(img.complete && img.naturalWidth > 0){ show(); return; }
+        requestAnimationFrame(poll);
+      })();
+    });
+  }
+
   document.addEventListener('keydown', function(e){
     if(/^#\/(poem|photo)\/\d+/.test(location.hash) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')){
       var sel = 'a.' + (e.key === 'ArrowLeft' ? 'prev' : 'next');
@@ -1592,8 +1622,14 @@
       if(a){ e.preventDefault(); a.click(); }
     }
   });
-  window.addEventListener('hashchange', route);
-  window.addEventListener('DOMContentLoaded', route);
+  window.addEventListener('hashchange', function(){
+    route();
+    wirePoemPictures();
+  });
+  window.addEventListener('DOMContentLoaded', function(){
+    route();
+    wirePoemPictures();
+  });
 
   // ===== Random photo =====
   document.addEventListener('click', function(e){

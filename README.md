@@ -137,6 +137,7 @@ curl -sI https://broadsight.me/assets/pictures/cut9.WebP | findstr "Cache-Contro
 - **卡片排序**：All Poems、合集详情、体裁详情的标题行右侧均有正/倒序切换（无框双箭头 ↑↓，深色箭头指示当前排序，默认倒序），选择写入 `localStorage`（键 `poem.sort.v1`），三个页面共用；诗歌详情页的左右切换箭头按同一顺序遍历——倒序时向右（→）进入时间更久远的一首，正序时向右进入更新的一首。
 - **合集唱片封面**：已分配封面的合集永久固定，更新网页不重新洗牌；仅新增合集时从剩余封面随机抽取并持久化（键 `vcoll.assignment.v2`），hover 显示合集名称。
 - **体裁动物图标**：同样随机分配且不重复，结果写入 `localStorage`（键 `genre.assignment.v2`），图标按 80% 显示，hover 显示体裁名称。
+- **合集/体裁图标动效**：封面（`.vcoll-cover`）与体裁图标（`.agoll-cover`）的 `<img>` 带 `reveal-img` 类，加载完成后以「淡入 + 轻微缩放」入场（`revealZoom` 动画，起始 `scale(.88)`，时长 1s，缓动 `cubic-bezier(.22,.61,.36,1)`）；由 `wirePoemPictures` 统一监听 load/error + rAF 轮询 `complete` 兜底缓存竞态，确保命中缓存时动效也稳定触发。
 - **键盘操作**：照片与诗歌详情页支持 ← / → 方向键切换。
 - **版面稳定**：`scrollbar-gutter: stable` 预留滚动条位置，切换页面时页眉与标题不位移。
 - **日历**：4:5 格子，无照片日显示日期，首尾空缺格用斜线补齐；封面图等比 contain 并留内边距。
