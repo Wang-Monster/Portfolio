@@ -39,7 +39,7 @@ check('vinyl covers unique', new Set(VINYL_COVERS).size === 14);
 
 // 3. Poem collection detail
 const pcd = renderPoemCollection(1);
-check('poem collection 1 has 13 poem cards', (pcd.match(/class="poem-card"/g)||[]).length === 13);
+check('poem collection 1 has 14 poem cards', (pcd.match(/class="poem-card"/g)||[]).length === 14);
 check('poem collection 1 back link', pcd.includes('#/poem-collections'));
 check('poem collection 5 not null', renderPoemCollection(5) !== null);
 check('poem collection 99 is null', renderPoemCollection(99) === null);
@@ -49,7 +49,7 @@ const gl = renderGenres();
 check('genre list renders 3 cards', (gl.match(/agoll-card/g)||[]).length === 3);
 check('genre animal covers unique', new Set(Object.values(genreCovers())).size === 3);
 check('genre detail 现代诗 has 22 cards', (renderGenre('现代诗').match(/class="poem-card"/g)||[]).length === 22);
-check('genre detail 古体诗 has 19 cards', (renderGenre('古体诗').match(/class="poem-card"/g)||[]).length === 19);
+check('genre detail 古体诗 has 20 cards', (renderGenre('古体诗').match(/class="poem-card"/g)||[]).length === 20);
 check('genre detail 短句 has 2 cards', (renderGenre('短句').match(/class="poem-card"/g)||[]).length === 2);
 
 // 4. Poem detail: static top pager, wrapped in prose like book detail
